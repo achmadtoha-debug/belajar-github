@@ -100,3 +100,42 @@ li:hover {
         width: 100%;
     }
 }
+
+/* Pengaturan tata letak utama */
+.layout {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Pengaturan sidebar */
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.sidebar ul {
+    width: 100%;
+}
+
+/* Pengaturan isi dashboard */
+.konten {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 600px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .konten {
+        width: 100%;
+    }
+}
+
