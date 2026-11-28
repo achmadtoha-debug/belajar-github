@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* Pengaturan dasar website */
 * {
@@ -7,9 +8,15 @@
 body {
     margin: 0;
     padding: 40px;
-    font-family: Montserrat, Poppins;
+    font-family: 'Poppins', sans-serif;
     background-color: #f1f5f9;
     color: #334155;
+}
+
+/* Pengaturan font judul */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
 }
 
 /* Judul utama */
