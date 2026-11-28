@@ -59,7 +59,7 @@ hr {
 ul {
     list-style: none;
     padding: 0;
-    width: 320px;
+    width: 260px;
     max-width: 100%;
 }
 
@@ -67,10 +67,10 @@ ul {
 li {
     background-color: #104b47;
     color: white;
-    padding: 15px 20px;
-    margin-bottom: 8px;
-    border-radius: 6px;
-    border-left: 4px solid #d9bb73;
+    padding: 13px 13px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    border-left: 12px solid #d9bb73;
     cursor: pointer;
     transition: 0.3s;
 }
