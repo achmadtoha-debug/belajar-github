@@ -1,0 +1,91 @@
+
+/* Pengaturan dasar website */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: Montserrat, Poppins;
+    background-color: #f1f5f9;
+    color: #334155;
+}
+
+/* Judul utama */
+h1 {
+    background-color: #104b47;
+    color: white;
+    padding: 25px;
+    margin: 0;
+    border-radius: 10px 10px 0 0;
+    font-size: 26px;
+    text-align: center;
+}
+
+/* Judul kedua */
+h2 {
+    color: #104b47;
+    font-size: 20px;
+}
+
+/* Subjudul */
+h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Paragraf */
+p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Garis pemisah */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #d1d5db;
+    margin: 25px 0;
+}
+
+/* Daftar menu */
+ul {
+    list-style: none;
+    padding: 0;
+    width: 320px;
+    max-width: 100%;
+}
+
+/* Desain setiap menu */
+li {
+    background-color: #104b47;
+    color: white;
+    padding: 15px 20px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #d9bb73;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Efek saat kursor diarahkan */
+li:hover {
+    background-color: #28736c;
+    transform: translateX(5px);
+}
+
+/* Tampilan perangkat kecil */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    ul {
+        width: 100%;
+    }
+}
