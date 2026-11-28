@@ -74,6 +74,11 @@ li {
     cursor: pointer;
     transition: 0.3s;
 }
+/* Desain menu aktif */
+.menu-aktif {
+    background-color: #1e40af;
+    font-weight: 600;
+}
 
 /* Efek saat kursor diarahkan */
 li:hover {
