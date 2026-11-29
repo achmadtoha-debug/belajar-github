@@ -346,3 +346,14 @@ li:hover {
         grid-template-columns: 1fr;
     }
 }
+/* Desain total belanja */
+.tabel-persediaan tfoot td {
+    background-color: #104b47;
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+}
+
+#total-belanja {
+    text-align: right;
+}
