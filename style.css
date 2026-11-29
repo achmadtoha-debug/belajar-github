@@ -139,3 +139,41 @@ li:hover {
     }
 }
 
+/* Susunan kartu dashboard */
+.kartu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Desain setiap kartu */
+.kartu {
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #104b47;
+}
+
+/* Judul kartu */
+.kartu h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Nilai informasi kartu */
+.kartu p {
+    font-size: 20px;
+    font-weight: 600;
+    color: #104b47;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan pada layar kecil */
+@media (max-width: 1000px) {
+    .kartu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
