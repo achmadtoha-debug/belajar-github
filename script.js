@@ -75,3 +75,65 @@ jumlahBarang.form.addEventListener("reset", function () {
 
 // Menghitung nilai awal
 hitungTotal();
+
+// Mengambil tombol simpan dan tabel
+const tombolSimpan = document.querySelector(".tombol-simpan");
+const tabelPenerimaan = document.getElementById("daftar-penerimaan");
+
+// Fungsi menyimpan barang ke tabel
+function simpanBarang() {
+
+    // Membaca data formulir
+    const tanggal = document.getElementById("tanggal").value;
+    const nama = document.getElementById("nama-barang").value.trim();
+    const satuan = document.getElementById("satuan").value;
+    const jumlah = jumlahBarang.valueAsNumber;
+    const hargaSen = bacaHarga(hargaSatuan.value);
+
+    // Memeriksa kelengkapan data
+    if (!tanggal || !nama || !satuan ||
+        !Number.isFinite(jumlah) || jumlah <= 0 ||
+        !Number.isSafeInteger(hargaSen) || hargaSen < 0) {
+
+        alert("Mohon lengkapi data barang dengan benar.");
+        return;
+    }
+
+    // Menghitung jumlah harga
+    const totalSen = Math.round(jumlah * hargaSen);
+
+    if (!Number.isSafeInteger(totalSen)) {
+        alert("Nilai belanja terlalu besar.");
+        return;
+    }
+
+    const desimal = hargaSatuan.value.includes(",");
+
+    // Membuat format rupiah
+    function formatRupiah(sen) {
+        return "Rp " + (sen / 100).toLocaleString("id-ID", {
+            minimumFractionDigits:
+                desimal || sen % 100 !== 0 ? 2 : 0,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Menambahkan baris baru
+    const baris = tabelPenerimaan.insertRow();
+
+    baris.insertCell(0).textContent = tabelPenerimaan.rows.length;
+    baris.insertCell(1).textContent = nama;
+    baris.insertCell(2).textContent = tanggal;
+    baris.insertCell(3).textContent = satuan;
+    baris.insertCell(4).textContent = jumlah;
+    baris.insertCell(5).textContent = formatRupiah(hargaSen);
+    baris.insertCell(6).textContent = formatRupiah(totalSen);
+
+    // Mengosongkan kembali formulir
+    jumlahBarang.form.reset();
+
+}
+
+// Menjalankan fungsi ketika tombol diklik
+tombolSimpan.addEventListener("click", simpanBarang);
+
