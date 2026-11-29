@@ -166,9 +166,68 @@
     </table>
 
     <p>Data simulasi pembelajaran.</p>
-
 </div>
+     
+<!-- Formulir penerimaan barang -->
+<div class="form-persediaan">
 
+    <h2>Input Penerimaan Barang</h2>
+
+    <form>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="tanggal">Tanggal Penerimaan</label>
+                <input type="date" id="tanggal">
+            </div>
+
+            <div class="form-group">
+                <label for="nama-barang">Nama Barang</label>
+                <input type="text" id="nama-barang"
+                    placeholder="Masukkan nama barang">
+            </div>
+
+            <div class="form-group">
+                <label for="satuan">Satuan</label>
+                <select id="satuan">
+                    <option value="">Pilih Satuan</option>
+                    <option>Rim</option>
+                    <option>Buah</option>
+                    <option>Unit</option>
+                    <option>Kotak</option>
+                    <option>Pak</option>
+                    <option>Liter</option>
+                    <option>Meter</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jumlah">Jumlah Barang</label>
+                <input type="number" id="jumlah"
+                    min="0" step="any" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label for="harga">Harga Satuan (Rp)</label>
+                <input type="number" id="harga"
+                    min="0" step="any" placeholder="0">
+            </div>
+
+        </div>
+
+        <div class="form-tombol">
+            <button type="button" class="tombol-simpan">
+                Simpan Barang
+            </button>
+
+            <button type="reset" class="tombol-reset">
+                Reset
+            </button>
+        </div>
+
+    </form>
+ 
 </div>
 </div>
 <hr>
