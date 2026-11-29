@@ -254,3 +254,95 @@ li:hover {
 .tabel-persediaan td:nth-child(2) {
     text-align: left;
 }
+
+/* Wadah formulir persediaan */
+.form-persediaan {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+}
+
+/* Susunan kolom formulir */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Kelompok isian */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Judul kolom isian */
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #104b47;
+}
+
+/* Desain kolom input dan dropdown */
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: white;
+    color: #334155;
+}
+
+/* Efek ketika kolom dipilih */
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #28736c;
+    border-color: #104b47;
+}
+
+/* Wadah tombol */
+.form-tombol {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* Tombol simpan */
+.tombol-simpan {
+    background-color: #104b47;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tombol-simpan:hover {
+    background-color: #28736c;
+}
+
+/* Tombol reset */
+.tombol-reset {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 1000px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
