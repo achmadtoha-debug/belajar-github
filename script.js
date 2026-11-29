@@ -130,6 +130,25 @@ function simpanBarang() {
     baris.insertCell(4).textContent = jumlah;
     baris.insertCell(5).textContent = formatRupiah(hargaSen);
     baris.insertCell(6).textContent = formatRupiah(totalSen);
+    
+// Membuat kolom aksi
+const kolomAksi = baris.insertCell(7);
+
+// Membuat tombol hapus
+const tombolHapus = document.createElement("button");
+
+tombolHapus.textContent = "Hapus";
+tombolHapus.className = "tombol-hapus";
+tombolHapus.type = "button";
+
+// Menjalankan fungsi hapus
+tombolHapus.addEventListener("click", function () {
+    hapusBarang(baris);
+});
+
+// Memasukkan tombol ke tabel
+kolomAksi.appendChild(tombolHapus);
+
 
     // Mengosongkan kembali formulir
     jumlahBarang.form.reset();
@@ -171,6 +190,33 @@ function hitungTotalBelanja() {
                 gunakanDesimal || totalBelanjaSen % 100 !== 0 ? 2 : 0,
             maximumFractionDigits: 2
         });
+
+}
+
+// Fungsi menghapus barang
+function hapusBarang(baris) {
+
+    const konfirmasi = confirm(
+        "Apakah Anda yakin ingin menghapus barang ini?"
+    );
+
+    if (!konfirmasi) {
+        return;
+    }
+
+    // Menghapus baris yang dipilih
+    baris.remove();
+
+    // Memperbarui nomor urut
+    let nomor = 1;
+
+    for (const data of tabelPenerimaan.rows) {
+        data.cells[0].textContent = nomor;
+        nomor++;
+    }
+
+    // Menghitung ulang total belanja
+    hitungTotalBelanja();
 
 }
 
