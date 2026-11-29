@@ -212,5 +212,45 @@ li:hover {
     cursor: pointer;
 }
 
+/* Wadah tabel persediaan */
+.tabel-persediaan {
+    margin-top: 30px;
+    overflow-x: auto;
+}
 
+/* Pengaturan tabel */
+.tabel-persediaan table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
 
+/* Judul kolom tabel */
+.tabel-persediaan th {
+    background-color: #104b47;
+    color: white;
+    padding: 3px;
+    text-align: center;
+}
+
+/* Isi tabel */
+.tabel-persediaan td {
+    padding: 3px;
+    border-bottom: none solid #cbd5e1;
+    text-align: center;
+}
+
+/* Warna baris genap */
+.tabel-persediaan tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+/* Efek ketika kursor diarahkan */
+.tabel-persediaan tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+/* Perataan nama barang */
+.tabel-persediaan td:nth-child(2) {
+    text-align: left;
+}
