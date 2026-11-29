@@ -120,6 +120,8 @@ function simpanBarang() {
 
     // Menambahkan baris baru
     const baris = tabelPenerimaan.insertRow();
+    baris.dataset.totalSen = totalSen;
+    baris.dataset.desimal = desimal;
 
     baris.insertCell(0).textContent = tabelPenerimaan.rows.length;
     baris.insertCell(1).textContent = nama;
@@ -131,9 +133,44 @@ function simpanBarang() {
 
     // Mengosongkan kembali formulir
     jumlahBarang.form.reset();
+    hitungTotalBelanja();
 
 }
 
 // Menjalankan fungsi ketika tombol diklik
 tombolSimpan.addEventListener("click", simpanBarang);
+
+// Fungsi menghitung seluruh belanja
+function hitungTotalBelanja() {
+
+    let totalBelanjaSen = 0;
+    let gunakanDesimal = false;
+
+    // Membaca setiap baris penerimaan
+    for (const baris of tabelPenerimaan.rows) {
+
+        totalBelanjaSen += Number(baris.dataset.totalSen);
+
+        if (baris.dataset.desimal === "true") {
+            gunakanDesimal = true;
+        }
+
+    }
+
+    const kolomTotal = document.getElementById("total-belanja");
+
+    if (!Number.isSafeInteger(totalBelanjaSen)) {
+        kolomTotal.textContent = "Nilai tidak valid";
+        return;
+    }
+
+    // Menampilkan total belanja
+    kolomTotal.textContent =
+        "Rp " + (totalBelanjaSen / 100).toLocaleString("id-ID", {
+            minimumFractionDigits:
+                gunakanDesimal || totalBelanjaSen % 100 !== 0 ? 2 : 0,
+            maximumFractionDigits: 2
+        });
+
+}
 
