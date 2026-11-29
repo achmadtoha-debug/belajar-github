@@ -176,4 +176,41 @@ li:hover {
     }
 }
 
+/* Pengaturan periode laporan */
+.periode {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* Wadah masing-masing pilihan */
+.pilihan-periode {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Judul pilihan */
+.pilihan-periode label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #104b47;
+}
+
+/* Desain dropdown */
+.pilihan-periode select {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    padding: 3px 15px;
+    width: 180px;
+    max-width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 15px;
+    color: #334155;
+    cursor: pointer;
+}
+
+
 
