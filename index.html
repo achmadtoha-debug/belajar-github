@@ -240,6 +240,47 @@
                 <input type="date" id="tanggal">
             </div>
 
+<!-- Nomor surat belanja -->
+<div class="form-group">
+
+    <label for="nomor-surat">
+        Nomor Surat Belanja
+    </label>
+
+    <input type="text"
+        id="nomor-surat"
+        placeholder="Masukkan nomor surat belanja">
+
+</div>
+
+
+<!-- Dokumen faktur -->
+<div class="form-group">
+
+    <label for="dokumen-faktur">
+        Dokumen Faktur
+    </label>
+
+    <input type="text"
+        id="dokumen-faktur"
+        placeholder="Contoh: INV-20261130-001">
+
+</div>
+
+
+<!-- Dasar penerimaan -->
+<div class="form-group">
+
+    <label for="dasar-penerimaan">
+        Dasar Penerimaan
+    </label>
+
+    <input type="text"
+        id="dasar-penerimaan"
+        placeholder="Contoh: BAP-001/XI/2026">
+
+</div>
+
             <div class="form-group">
                 <label for="nama-barang">Nama Barang</label>
                 <input type="text" id="nama-barang"
@@ -278,6 +319,20 @@
     <input type="text" id="total"
         value="Rp 0" readonly>
 </div>
+
+<!-- Keterangan belanja -->
+<div class="form-group">
+
+    <label for="keterangan">
+        Keterangan
+    </label>
+
+    <input type="text"
+        id="keterangan"
+        placeholder="Masukkan keterangan belanja">
+
+</div>
+
         </div>
 
         <div class="form-tombol">
@@ -293,35 +348,27 @@
     </form>
 
 <!-- Daftar penerimaan barang -->
-<div class="tabel-persediaan">
 
-    <h2>Daftar Penerimaan Barang</h2>
+<thead>
 
-    <table>
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Nama Barang</th>
-                <th>Tanggal</th>
-                <th>Satuan</th>
-                <th>Jumlah</th>
-                <th>Harga Satuan</th>
-                <th>Jumlah Harga</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
+    <tr>
 
-        <tbody id="daftar-penerimaan">
+        <th>No.</th>
+        <th>Nama Barang</th>
+        <th>Tanggal Penerimaan</th>
+        <th>Satuan</th>
+        <th>Jumlah</th>
+        <th>Harga Satuan</th>
+        <th>Jumlah Harga</th>
+        <th>Nomor Surat Belanja</th>
+        <th>Dokumen Faktur</th>
+        <th>Dasar Penerimaan</th>
+        <th>Keterangan</th>
+        <th>Aksi</th>
 
-        </tbody>
-     <tfoot>
-        <tr>
-            <td colspan="6">TOTAL BELANJA</td>
-            <td id="total-belanja">Rp 0</td>
-            <td></td>
     </tr>
-</tfoot>
-    </table>
+
+</thead>
 
 <!-- Rekonsiliasi total belanja -->
 <div class="rekonsiliasi">
