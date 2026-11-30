@@ -975,3 +975,214 @@ li:hover {
     }
 
 }
+
+/* =====================================
+   PELAJARAN 20D.1
+   PRATINJAU LAPORAN BELANJA
+   ===================================== */
+
+
+/* Wadah laporan */
+
+.laporan-belanja {
+
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 25px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+}
+
+
+/* Judul utama laporan */
+
+.laporan-belanja h2 {
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #104b47;
+
+}
+
+
+/* Keterangan laporan */
+
+.laporan-belanja p {
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+
+    color: #64748b;
+
+}
+
+
+/* Kop laporan */
+
+.judul-laporan-belanja {
+
+    text-align: center;
+
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 20px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+
+}
+
+
+.judul-laporan-belanja h3 {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 16px;
+
+    color: #104b47;
+
+    margin: 5px 0;
+
+}
+
+
+.judul-laporan-belanja hr {
+
+    border: none;
+    border-top: 3px solid #104b47;
+
+    margin: 15px 0;
+
+}
+
+
+/* Wadah tabel dengan scroll horizontal */
+
+.tabel-laporan-scroll {
+
+    width: 100%;
+    overflow-x: auto;
+
+}
+
+
+/* Tabel laporan */
+
+.laporan-belanja table {
+
+    width: 100%;
+    min-width: 1400px;
+
+    border-collapse: collapse;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+
+}
+
+
+/* Kepala tabel */
+
+.laporan-belanja th {
+
+    background-color: #104b47;
+    color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    padding: 12px;
+
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+
+/* Isi tabel */
+
+.laporan-belanja td {
+
+    border: 1px solid #cbd5e1;
+
+    padding: 10px;
+
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+
+/* Kolom dokumen, nama dan keterangan */
+
+#data-laporan-belanja td:nth-child(3),
+#data-laporan-belanja td:nth-child(4),
+#data-laporan-belanja td:nth-child(5),
+#data-laporan-belanja td:nth-child(6),
+#data-laporan-belanja td:nth-child(11) {
+
+    text-align: left;
+
+}
+
+
+/* Kolom nominal rupiah */
+
+#data-laporan-belanja td:nth-child(9),
+#data-laporan-belanja td:nth-child(10) {
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* Warna baris bergantian */
+
+.laporan-belanja tbody tr:nth-child(even) {
+
+    background-color: #f1f5f9;
+
+}
+
+
+/* Total laporan */
+
+.laporan-belanja tfoot td {
+
+    background-color: #104b47;
+    color: #ffffff;
+
+    font-weight: 700;
+
+    padding: 15px;
+
+}
+
+
+#total-laporan-belanja {
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* Informasi jumlah rincian */
+
+#jumlah-data-laporan {
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+
+}
