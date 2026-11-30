@@ -1430,6 +1430,8 @@ function perbaruiFilterBelanja() {
             "Tanggal awal tidak boleh melebihi tanggal akhir.";
 
         totalHasil.textContent = "—";
+        totalHasil.textContent = "—";
+        
 
         return;
 
@@ -1648,3 +1650,281 @@ if (inputCariBelanja &&
     perbaruiFilterBelanja();
 
 }
+
+// =====================================
+// 14. PRATINJAU LAPORAN BELANJA
+// PELAJARAN 20D.1
+// =====================================
+
+
+// Mengubah format tanggal laporan
+
+function formatTanggalLaporan(tanggal) {
+
+    if (!tanggal) return "—";
+
+    const bagian = tanggal.split("-");
+
+    if (bagian.length !== 3) {
+        return tanggal;
+    }
+
+    return bagian[2] + "/" +
+        bagian[1] + "/" +
+        bagian[0];
+
+}
+
+
+// Membuat laporan belanja otomatis
+
+function perbaruiPratinjauLaporan() {
+
+    // Mengambil elemen laporan
+
+    const tabelLaporan =
+        document.getElementById(
+            "data-laporan-belanja"
+        );
+
+    const totalLaporan =
+        document.getElementById(
+            "total-laporan-belanja"
+        );
+
+    const periodeLaporan =
+        document.getElementById(
+            "periode-laporan-belanja"
+        );
+
+    const jumlahData =
+        document.getElementById(
+            "jumlah-data-laporan"
+        );
+
+
+    // Memastikan elemen tersedia
+
+    if (!tabelLaporan ||
+        !totalLaporan ||
+        !periodeLaporan ||
+        !jumlahData ||
+        !tabelPenerimaan) {
+
+        return;
+
+    }
+
+
+    // Mengosongkan laporan sebelumnya
+
+    tabelLaporan.replaceChildren();
+
+
+    // Membaca filter tanggal
+
+    const awal =
+        document.getElementById(
+            "filter-tanggal-awal"
+        ).value;
+
+    const akhir =
+        document.getElementById(
+            "filter-tanggal-akhir"
+        ).value;
+
+
+    // Memeriksa rentang tanggal
+
+    if (awal && akhir && awal > akhir) {
+
+        periodeLaporan.textContent =
+            "Rentang tanggal tidak valid";
+
+        jumlahData.textContent =
+            "Periksa kembali filter tanggal.";
+
+        totalLaporan.textContent = "—";
+
+        return;
+
+    }
+
+
+    // Menampilkan periode laporan
+
+    if (awal && akhir) {
+
+        periodeLaporan.textContent =
+            "Periode: " +
+            formatTanggalLaporan(awal) +
+            " - " +
+            formatTanggalLaporan(akhir);
+
+    } else if (awal) {
+
+        periodeLaporan.textContent =
+            "Periode mulai: " +
+            formatTanggalLaporan(awal);
+
+    } else if (akhir) {
+
+        periodeLaporan.textContent =
+            "Periode sampai: " +
+            formatTanggalLaporan(akhir);
+
+    } else {
+
+        periodeLaporan.textContent =
+            "Periode: Seluruh tanggal";
+
+    }
+
+
+    // Mengambil data yang sesuai filter
+
+    const daftarBarang = Array.from(
+        tabelPenerimaan.rows
+    ).filter(function (baris) {
+
+        return !baris.hidden;
+
+    });
+
+
+    // Mengurutkan berdasarkan tanggal
+
+    daftarBarang.sort(function (a, b) {
+
+        return a.cells[2].textContent.localeCompare(
+            b.cells[2].textContent
+        );
+
+    });
+
+
+    let nomor = 1;
+
+    let totalSen = 0;
+
+
+    // Menampilkan seluruh data laporan
+
+    for (const sumber of daftarBarang) {
+
+        const baris =
+            tabelLaporan.insertRow();
+
+
+        // Kolom 1 - Nomor urut
+
+        baris.insertCell().textContent =
+            nomor++;
+
+
+        // Kolom 2 - Tanggal penerimaan
+
+        baris.insertCell().textContent =
+            formatTanggalLaporan(
+                sumber.cells[2].textContent
+            );
+
+
+        // Kolom 3 - Nomor surat belanja
+
+        baris.insertCell().textContent =
+            sumber.cells[7].textContent;
+
+
+        // Kolom 4 - Dokumen faktur
+
+        baris.insertCell().textContent =
+            sumber.cells[8].textContent;
+
+
+        // Kolom 5 - Dasar penerimaan
+
+        baris.insertCell().textContent =
+            sumber.cells[9].textContent;
+
+
+        // Kolom 6 - Nama barang
+
+        baris.insertCell().textContent =
+            sumber.cells[1].textContent;
+
+
+        // Kolom 7 - Satuan
+
+        baris.insertCell().textContent =
+            sumber.cells[3].textContent;
+
+
+        // Kolom 8 - Jumlah barang
+
+        baris.insertCell().textContent =
+            sumber.cells[4].textContent;
+
+
+        // Kolom 9 - Harga satuan
+
+        baris.insertCell().textContent =
+            sumber.cells[5].textContent;
+
+
+        // Kolom 10 - Jumlah harga
+
+        baris.insertCell().textContent =
+            sumber.cells[6].textContent;
+
+
+        // Kolom 11 - Keterangan
+
+        baris.insertCell().textContent =
+            sumber.cells[10].textContent;
+
+
+        // Menjumlahkan nilai belanja
+
+        totalSen +=
+            Number(sumber.dataset.totalSen);
+
+    }
+
+
+    // Apabila tidak ditemukan data
+
+    if (daftarBarang.length === 0) {
+
+        const kolom =
+            tabelLaporan.insertRow().insertCell();
+
+        kolom.colSpan = 11;
+
+        kolom.textContent =
+            "Tidak ada data laporan yang sesuai.";
+
+    }
+
+
+    // Menampilkan jumlah rincian
+
+    jumlahData.textContent =
+        "Jumlah rincian: " +
+        daftarBarang.length;
+
+
+    // Menampilkan total laporan
+
+    totalLaporan.textContent =
+        Number.isSafeInteger(totalSen)
+            ? formatRupiah(totalSen, true)
+            : "Nilai tidak valid";
+    perbaruiPratinjauLaporan();
+
+}
+
+
+// Menampilkan laporan ketika aplikasi dibuka
+
+perbaruiPratinjauLaporan();
