@@ -1,5 +1,5 @@
 
-// Pengujian JavaScript
+// SIMPERSEDIAAN - Pelajaran 20B.2
 console.log("JavaScript SIMPERSEDIAAN berhasil terhubung");
 
 // Mengambil elemen HTML
@@ -11,28 +11,22 @@ const tabelPenerimaan = document.getElementById("daftar-penerimaan");
 const nominalSPJ = document.getElementById("nominal-spj");
 const selisihBelanja = document.getElementById("selisih-belanja");
 const statusBelanja = document.getElementById("status-belanja");
+const nomorSurat = document.getElementById("nomor-surat");
+const dokumenFaktur = document.getElementById("dokumen-faktur");
+const dasarPenerimaan = document.getElementById("dasar-penerimaan");
+const keteranganBelanja = document.getElementById("keterangan");
+const tombolNavigasi = document.querySelectorAll(".menu-navigasi button[data-target]");
+const daftarHalaman = document.querySelectorAll(".halaman");
 
 let barisDiedit = null;
-// Mengambil elemen dokumen belanja
-const nomorSurat =
-    document.getElementById("nomor-surat");
-
-const dokumenFaktur =
-    document.getElementById("dokumen-faktur");
-
-const dasarPenerimaan =
-    document.getElementById("dasar-penerimaan");
-
-const keteranganBelanja =
-    document.getElementById("keterangan");
-
-// Kunci penyimpanan SIMPERSEDIAAN
-const KUNCI_STORAGE = "belajar-github:sim-persediaan:v1";
 let penyimpananAktif = true;
+
+const KUNCI_STORAGE = "belajar-github:sim-persediaan:v1";
+const KUNCI_SPJ = "belajar-github:spj-dokumen:v1";
 
 
 // =====================================
-// MEMBACA HARGA RUPIAH
+// 1. MEMBACA DAN MEMFORMAT RUPIAH
 // =====================================
 
 function bacaHarga(teks) {
@@ -41,9 +35,7 @@ function bacaHarga(teks) {
 
     const pola = /^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/;
 
-    if (!pola.test(teks)) {
-        return NaN;
-    }
+    if (!pola.test(teks)) return NaN;
 
     const bagian = teks.replace(/\./g, "").split(",");
     const rupiah = Number(bagian[0]);
@@ -53,10 +45,6 @@ function bacaHarga(teks) {
 
 }
 
-
-// =====================================
-// FORMAT RUPIAH
-// =====================================
 
 function formatRupiah(sen, desimal = false) {
 
@@ -69,10 +57,6 @@ function formatRupiah(sen, desimal = false) {
 }
 
 
-// =====================================
-// MENGHITUNG JUMLAH HARGA
-// =====================================
-
 function hitungTotal() {
 
     const jumlah = Number(jumlahBarang.value) || 0;
@@ -84,42 +68,35 @@ function hitungTotal() {
     }
 
     if (!Number.isSafeInteger(hargaSen) || jumlah < 0) {
-
         jumlahHarga.value = "Format angka tidak valid";
         return;
-
     }
 
     const totalSen = Math.round(jumlah * hargaSen);
 
     if (!Number.isSafeInteger(totalSen)) {
-
         jumlahHarga.value = "Nilai terlalu besar";
         return;
-
     }
 
-    const desimal = hargaSatuan.value.includes(",");
-
-    jumlahHarga.value = formatRupiah(totalSen, desimal);
+    jumlahHarga.value = formatRupiah(
+        totalSen,
+        hargaSatuan.value.includes(",")
+    );
 
 }
 
 
 // =====================================
-// MENYIMPAN BARANG
+// 2. MENYIMPAN DAN MENAMPILKAN BARANG
 // =====================================
 
 function simpanBarang() {
 
     const tanggal = document.getElementById("tanggal").value;
-
     const nama = document.getElementById("nama-barang").value.trim();
-
     const satuan = document.getElementById("satuan").value;
-
     const jumlah = jumlahBarang.valueAsNumber;
-
     const hargaSen = bacaHarga(hargaSatuan.value);
 
     // Memeriksa kelengkapan data
@@ -132,9 +109,7 @@ function simpanBarang() {
 
     }
 
-    const totalSen = Math.round(jumlah * hargaSen);
-
-    if (!Number.isSafeInteger(totalSen)) {
+    if (!Number.isSafeInteger(Math.round(jumlah * hargaSen))) {
 
         alert("Nilai belanja terlalu besar.");
         return;
@@ -142,30 +117,29 @@ function simpanBarang() {
     }
 
     // Menampilkan barang ke tabel
-    
-tampilkanBarang({
-    tanggal,
-    nama,
-    satuan,
-    jumlah,
+    tampilkanBarang({
 
-    hargaInput: hargaSatuan.value,
+        tanggal,
+        nama,
+        satuan,
+        jumlah,
 
-    nomorSurat: nomorSurat.value.trim(),
+        hargaInput: hargaSatuan.value,
 
-    dokumenFaktur: dokumenFaktur.value.trim(),
+        nomorSurat: nomorSurat.value.trim(),
 
-    dasarPenerimaan: dasarPenerimaan.value.trim(),
+        dokumenFaktur: dokumenFaktur.value.trim(),
 
-    keterangan: keteranganBelanja.value.trim()
+        dasarPenerimaan: dasarPenerimaan.value.trim(),
 
-}, barisDiedit);
+        keterangan: keteranganBelanja.value.trim()
 
+    }, barisDiedit);
 
     // Menghitung total belanja
     hitungTotalBelanja();
 
-    // Menyimpan data ke LocalStorage
+    // Menyimpan data
     simpanDataLokal();
 
     // Mengosongkan formulir
@@ -173,10 +147,6 @@ tampilkanBarang({
 
 }
 
-
-// =====================================
-// MENAMPILKAN DATA BARANG KE TABEL
-// =====================================
 
 function tampilkanBarang(data, barisLama = null) {
 
@@ -193,17 +163,15 @@ function tampilkanBarang(data, barisLama = null) {
     } = data;
 
     const hargaSen = bacaHarga(hargaInput);
-
     const totalSen = Math.round(jumlah * hargaSen);
-
     const desimal = hargaInput.includes(",");
 
-    // Menentukan baris baru atau baris lama
+    // Menentukan baris baru atau lama
     const baris = barisLama || tabelPenerimaan.insertRow();
 
-    // Membuat kolom untuk barang baru
     if (barisLama === null) {
 
+        // Membuat 12 kolom tabel
         for (let i = 0; i < 12; i++) {
             baris.insertCell();
         }
@@ -215,11 +183,10 @@ function tampilkanBarang(data, barisLama = null) {
         tombolEdit.className = "tombol-edit";
         tombolEdit.type = "button";
 
-        tombolEdit.addEventListener("click", function () {
-
-            editBarang(baris);
-
-        });
+        tombolEdit.addEventListener(
+            "click",
+            () => editBarang(baris)
+        );
 
         // Membuat tombol Hapus
         const tombolHapus = document.createElement("button");
@@ -228,24 +195,23 @@ function tampilkanBarang(data, barisLama = null) {
         tombolHapus.className = "tombol-hapus";
         tombolHapus.type = "button";
 
-        tombolHapus.addEventListener("click", function () {
+        tombolHapus.addEventListener(
+            "click",
+            () => hapusBarang(baris)
+        );
 
-            hapusBarang(baris);
-
-        });
-
-        // Menambahkan tombol ke kolom Aksi
+        // Memasukkan tombol ke kolom Aksi
         baris.cells[11].appendChild(tombolEdit);
         baris.cells[11].appendChild(tombolHapus);
 
     }
 
-    // Menyimpan nilai asli perhitungan
+    // Menyimpan nilai asli
     baris.dataset.totalSen = totalSen;
     baris.dataset.desimal = desimal;
     baris.dataset.hargaInput = hargaInput;
 
-    // Mengisi data tabel
+    // Menampilkan data barang
     baris.cells[0].textContent = baris.sectionRowIndex + 1;
     baris.cells[1].textContent = nama;
     baris.cells[2].textContent = tanggal;
@@ -257,13 +223,12 @@ function tampilkanBarang(data, barisLama = null) {
 
     baris.cells[6].textContent =
         formatRupiah(totalSen, desimal);
-    // Menampilkan dokumen belanja
-baris.cells[7].textContent = nomorSurat;
-baris.cells[8].textContent = dokumenFaktur;
-baris.cells[9].textContent = dasarPenerimaan;
-baris.cells[10].textContent = keterangan;
 
-return baris;
+    // Menampilkan dokumen belanja
+    baris.cells[7].textContent = nomorSurat;
+    baris.cells[8].textContent = dokumenFaktur;
+    baris.cells[9].textContent = dasarPenerimaan;
+    baris.cells[10].textContent = keterangan;
 
     return baris;
 
@@ -271,7 +236,7 @@ return baris;
 
 
 // =====================================
-// MENGHITUNG TOTAL SELURUH BELANJA
+// 3. TOTAL BELANJA, HAPUS DAN EDIT
 // =====================================
 
 function hitungTotalBelanja() {
@@ -279,15 +244,12 @@ function hitungTotalBelanja() {
     let totalBelanjaSen = 0;
     let gunakanDesimal = false;
 
-    // Membaca seluruh baris barang
     for (const baris of tabelPenerimaan.rows) {
 
         totalBelanjaSen += Number(baris.dataset.totalSen);
 
         if (baris.dataset.desimal === "true") {
-
             gunakanDesimal = true;
-
         }
 
     }
@@ -298,51 +260,37 @@ function hitungTotalBelanja() {
     if (!Number.isSafeInteger(totalBelanjaSen)) {
 
         kolomTotal.textContent = "Nilai tidak valid";
-
         hitungRekonsiliasi(NaN);
 
-        return;
+    } else {
+
+        kolomTotal.textContent = formatRupiah(
+            totalBelanjaSen,
+            gunakanDesimal
+        );
+
+        hitungRekonsiliasi(totalBelanjaSen);
 
     }
 
-    // Menampilkan total belanja
-    kolomTotal.textContent = formatRupiah(
-        totalBelanjaSen,
-        gunakanDesimal
-    );
-
-    // Menghitung selisih SPJ
-    hitungRekonsiliasi(totalBelanjaSen);
+    // Memperbarui ringkasan dokumen
     perbaruiRingkasanDokumen();
 
 }
 
 
-// =====================================
-// MENGHAPUS BARANG
-// =====================================
-
+// Fungsi menghapus barang
 function hapusBarang(baris) {
 
-    const konfirmasi = confirm(
+    if (!confirm(
         "Apakah Anda yakin ingin menghapus barang ini?"
-    );
-
-    // Membatalkan penghapusan
-    if (!konfirmasi) {
-
-        return;
-
-    }
+    )) return;
 
     // Membatalkan edit jika barang sedang diedit
     if (barisDiedit === baris) {
-
         jumlahBarang.form.reset();
-
     }
 
-    // Menghapus baris barang
     baris.remove();
 
     // Memperbarui nomor urut
@@ -350,30 +298,22 @@ function hapusBarang(baris) {
 
     for (const data of tabelPenerimaan.rows) {
 
-        data.cells[0].textContent = nomor;
-
-        nomor++;
+        data.cells[0].textContent = nomor++;
 
     }
 
-    // Menghitung kembali total belanja
     hitungTotalBelanja();
 
-    // Memperbarui penyimpanan LocalStorage
     simpanDataLokal();
 
 }
 
 
-// =====================================
-// MENGEDIT BARANG
-// =====================================
-
+// Fungsi mengedit barang
 function editBarang(baris) {
 
     barisDiedit = baris;
 
-    // Mengembalikan data ke formulir
     document.getElementById("nama-barang").value =
         baris.cells[1].textContent;
 
@@ -388,27 +328,23 @@ function editBarang(baris) {
 
     hargaSatuan.value =
         baris.dataset.hargaInput;
-    // Mengembalikan dokumen belanja ke formulir
 
-nomorSurat.value =
-    baris.cells[7].textContent;
+    nomorSurat.value =
+        baris.cells[7].textContent;
 
-dokumenFaktur.value =
-    baris.cells[8].textContent;
+    dokumenFaktur.value =
+        baris.cells[8].textContent;
 
-dasarPenerimaan.value =
-    baris.cells[9].textContent;
+    dasarPenerimaan.value =
+        baris.cells[9].textContent;
 
-keteranganBelanja.value =
-    baris.cells[10].textContent;
+    keteranganBelanja.value =
+        baris.cells[10].textContent;
 
-    // Menghitung kembali jumlah harga
     hitungTotal();
 
-    // Mengubah tulisan tombol
     tombolSimpan.textContent = "Simpan Perubahan";
 
-    // Mengarahkan pengguna ke formulir
     document.querySelector(".form-persediaan")
         .scrollIntoView({ behavior: "smooth" });
 
@@ -416,15 +352,14 @@ keteranganBelanja.value =
 
 
 // =====================================
-// REKONSILIASI BELANJA DAN SPJ
+// 4. REKONSILIASI BELANJA KESELURUHAN
 // =====================================
 
 function hitungRekonsiliasi(totalBelanjaSen) {
 
-    // Memeriksa validitas total belanja
-    if (!Number.isSafeInteger(totalBelanjaSen)) {
+    selisihBelanja.textContent = "—";
 
-        selisihBelanja.textContent = "—";
+    if (!Number.isSafeInteger(totalBelanjaSen)) {
 
         statusBelanja.textContent =
             "Total belanja tidak valid";
@@ -435,10 +370,7 @@ function hitungRekonsiliasi(totalBelanjaSen) {
 
     }
 
-    // Memeriksa nominal SPJ
     if (nominalSPJ.value.trim() === "") {
-
-        selisihBelanja.textContent = "—";
 
         statusBelanja.textContent =
             "Masukkan nominal SPJ";
@@ -451,10 +383,7 @@ function hitungRekonsiliasi(totalBelanjaSen) {
 
     const spjSen = bacaHarga(nominalSPJ.value);
 
-    // Memeriksa format angka SPJ
     if (!Number.isSafeInteger(spjSen)) {
-
-        selisihBelanja.textContent = "—";
 
         statusBelanja.textContent =
             "Format nominal tidak valid";
@@ -465,64 +394,46 @@ function hitungRekonsiliasi(totalBelanjaSen) {
 
     }
 
-    // Menghitung selisih
     const selisihSen = spjSen - totalBelanjaSen;
 
     selisihBelanja.textContent =
         formatRupiah(selisihSen, true);
 
-    // Menentukan status belanja
-    if (selisihSen === 0) {
+    statusBelanja.textContent =
+        selisihSen === 0
+            ? "Nominal belanja sesuai"
+            : selisihSen > 0
+                ? "Nominal belanja kurang"
+                : "Nominal belanja lebih";
 
-        statusBelanja.textContent =
-            "Nominal belanja sesuai";
-
-        statusBelanja.style.color = "#15803d";
-
-    } else if (selisihSen > 0) {
-
-        statusBelanja.textContent =
-            "Nominal belanja kurang";
-
-        statusBelanja.style.color = "#dc2626";
-
-    } else {
-
-        statusBelanja.textContent =
-            "Nominal belanja lebih";
-
-        statusBelanja.style.color = "#dc2626";
-
-    }
+    statusBelanja.style.color =
+        selisihSen === 0
+            ? "#15803d"
+            : "#dc2626";
 
 }
 
 
 // =====================================
-// FORMAT RUPIAH OTOMATIS
+// 5. FORMAT RUPIAH OTOMATIS
 // =====================================
 
 function formatInputRupiah(teks, lengkap = false) {
 
-    // Menghapus titik pemisah ribuan
     const angka = teks.replace(/\./g, "");
 
-    // Memeriksa format angka
     if (!/^\d+(,\d{0,2})?$/.test(angka)) {
 
         return teks;
 
     }
 
-    // Memisahkan rupiah dan desimal
     const bagian = angka.split(",");
 
-    // Menambahkan titik setiap tiga angka
     const rupiah = bagian[0].replace(
         /\B(?=(\d{3})+(?!\d))/g, "."
     );
 
-    // Melengkapi dua angka desimal
     if (lengkap) {
 
         return rupiah + "," +
@@ -536,7 +447,6 @@ function formatInputRupiah(teks, lengkap = false) {
 }
 
 
-// Mengaktifkan format rupiah otomatis
 function aktifkanFormatRupiah(kolom, hitungUlang) {
 
     kolom.addEventListener("input", function () {
@@ -547,9 +457,9 @@ function aktifkanFormatRupiah(kolom, hitungUlang) {
             .slice(0, posisi)
             .replace(/\./g, "").length;
 
-        kolom.value = formatInputRupiah(kolom.value);
+        kolom.value =
+            formatInputRupiah(kolom.value);
 
-        // Mempertahankan posisi kursor
         let kursor = 0;
         let jumlahKarakter = 0;
 
@@ -559,9 +469,7 @@ function aktifkanFormatRupiah(kolom, hitungUlang) {
         ) {
 
             if (kolom.value[kursor] !== ".") {
-
                 jumlahKarakter++;
-
             }
 
             kursor++;
@@ -572,11 +480,13 @@ function aktifkanFormatRupiah(kolom, hitungUlang) {
 
     }, true);
 
-    // Melengkapi desimal saat selesai mengetik
+
+    // Melengkapi dua desimal
     kolom.addEventListener("blur", function () {
 
         kolom.value = formatInputRupiah(
-            kolom.value, true
+            kolom.value,
+            true
         );
 
         hitungUlang();
@@ -587,12 +497,9 @@ function aktifkanFormatRupiah(kolom, hitungUlang) {
 
 
 // =====================================
-// PENYIMPANAN LOCALSTORAGE
-// PELAJARAN 18
+// 6. PENYIMPANAN LOCALSTORAGE BARANG
 // =====================================
 
-
-// Peringatan apabila penyimpanan gagal
 function gagalPenyimpanan(pesan, error) {
 
     console.error(pesan, error);
@@ -612,57 +519,45 @@ function gagalPenyimpanan(pesan, error) {
 }
 
 
-// Menyimpan seluruh data ke browser
+// Menyimpan seluruh data barang
 function simpanDataLokal() {
 
-    if (!penyimpananAktif) {
+    if (!penyimpananAktif) return;
 
-        return;
+    const barang = Array.from(
 
-    }
+        tabelPenerimaan.rows,
 
-    // Mengambil seluruh data pada tabel
-    
-const barang = Array.from(
+        baris => ({
 
-    tabelPenerimaan.rows,
+            nama: baris.cells[1].textContent,
 
-    baris => ({
+            tanggal: baris.cells[2].textContent,
 
-        nama: baris.cells[1].textContent,
+            satuan: baris.cells[3].textContent,
 
-        tanggal: baris.cells[2].textContent,
+            jumlah: Number(baris.cells[4].textContent),
 
-        satuan: baris.cells[3].textContent,
+            hargaInput: baris.dataset.hargaInput,
 
-        jumlah: Number(baris.cells[4].textContent),
+            nomorSurat: baris.cells[7].textContent,
 
-        hargaInput: baris.dataset.hargaInput,
+            dokumenFaktur: baris.cells[8].textContent,
 
-        nomorSurat: baris.cells[7].textContent,
+            dasarPenerimaan: baris.cells[9].textContent,
 
-        dokumenFaktur: baris.cells[8].textContent,
+            keterangan: baris.cells[10].textContent
 
-        dasarPenerimaan: baris.cells[9].textContent,
+        })
 
-        keterangan: baris.cells[10].textContent
+    );
 
-    })
-
-);
-
-    // Menggabungkan data barang dan SPJ
     const data = {
-
         versi: 1,
-
-        barang: barang,
-
+        barang,
         spj: nominalSPJ.value
-
     };
 
-    // Menyimpan data ke LocalStorage
     try {
 
         localStorage.setItem(
@@ -682,7 +577,7 @@ const barang = Array.from(
 }
 
 
-// Memeriksa kelengkapan data tersimpan
+// Memeriksa data barang tersimpan
 function dataBarangValid(data) {
 
     if (!data ||
@@ -711,27 +606,19 @@ function dataBarangValid(data) {
 }
 
 
-// Membaca kembali data ketika website dibuka
+// Memulihkan data tersimpan
 function muatDataLokal() {
 
     try {
 
-        // Mengambil data dari LocalStorage
         const teks = localStorage.getItem(
             KUNCI_STORAGE
         );
 
-        // Jika belum ada data
-        if (teks === null) {
+        if (teks === null) return;
 
-            return;
-
-        }
-
-        // Mengubah teks menjadi data
         const data = JSON.parse(teks);
 
-        // Memeriksa struktur data
         if (!data ||
             data.versi !== 1 ||
             !Array.isArray(data.barang) ||
@@ -744,19 +631,16 @@ function muatDataLokal() {
 
         }
 
-        // Menampilkan kembali seluruh barang
         for (const barang of data.barang) {
 
             tampilkanBarang(barang);
 
         }
 
-        // Mengembalikan nominal SPJ
         nominalSPJ.value = data.spj;
 
     } catch (error) {
 
-        // Melindungi data lama jika gagal dibaca
         gagalPenyimpanan(
             "Data lokal tidak dapat dimuat. " +
             "Data lama tidak ditimpa.",
@@ -769,127 +653,13 @@ function muatDataLokal() {
 
 
 // =====================================
-// EVENT LISTENER
-// =====================================
-
-// Perhitungan otomatis
-jumlahBarang.addEventListener(
-    "input",
-    hitungTotal
-);
-
-hargaSatuan.addEventListener(
-    "input",
-    hitungTotal
-);
-
-// Tombol simpan
-tombolSimpan.addEventListener(
-    "click",
-    simpanBarang
-);
-
-// Perhitungan rekonsiliasi
-nominalSPJ.addEventListener(
-    "input",
-    hitungTotalBelanja
-);
-
-
-// =====================================
-// RESET FORMULIR
-// =====================================
-
-jumlahBarang.form.addEventListener(
-    "reset",
-    function () {
-
-        jumlahHarga.value = "Rp 0";
-
-        barisDiedit = null;
-
-        tombolSimpan.textContent = "Simpan Barang";
-
-    }
-);
-
-
-// =====================================
-// MENGAKTIFKAN FORMAT RUPIAH
-// =====================================
-
-aktifkanFormatRupiah(
-    hargaSatuan,
-    hitungTotal
-);
-
-aktifkanFormatRupiah(
-    nominalSPJ,
-    hitungTotalBelanja
-);
-
-
-// =====================================
-// MENYIMPAN NOMINAL SPJ OTOMATIS
-// =====================================
-
-nominalSPJ.addEventListener(
-    "input",
-    simpanDataLokal
-);
-
-nominalSPJ.addEventListener(
-    "blur",
-    simpanDataLokal
-);
-
-
-// =====================================
-// MENJALANKAN PROGRAM PERTAMA KALI
-// =====================================
-
-// Memulihkan data tersimpan
-muatDataLokal();
-
-// Menghitung jumlah harga
-hitungTotal();
-
-// Menghitung total belanja dan rekonsiliasi
-hitungTotalBelanja();
-
-// =====================================
-// PELAJARAN 19
-// NAVIGASI MENU INTERAKTIF
-// =====================================
-
-
-// Mengambil seluruh tombol navigasi
-
-const tombolNavigasi = document.querySelectorAll(
-    ".menu-navigasi button[data-target]"
-);
-
-
-// Mengambil seluruh halaman aplikasi
-
-const daftarHalaman = document.querySelectorAll(
-    ".halaman"
-);
-
-
-// =====================================
-// FUNGSI MENAMPILKAN HALAMAN
+// 7. NAVIGASI MENU INTERAKTIF
 // =====================================
 
 function tampilkanHalaman(idHalaman) {
 
-    // Mencari halaman yang dipilih
-
-    const halamanTujuan = document.getElementById(
-        idHalaman
-    );
-
-    // Memastikan halaman tersedia
+    const halamanTujuan =
+        document.getElementById(idHalaman);
 
     if (!halamanTujuan ||
         !halamanTujuan.classList.contains("halaman")) {
@@ -903,24 +673,18 @@ function tampilkanHalaman(idHalaman) {
 
     }
 
-
     // Menyembunyikan seluruh halaman
-
-    daftarHalaman.forEach(function (halaman) {
+    daftarHalaman.forEach(halaman => {
 
         halaman.hidden = true;
 
     });
 
-
     // Menampilkan halaman yang dipilih
-
     halamanTujuan.hidden = false;
 
-
-    // Memperbarui status menu aktif
-
-    tombolNavigasi.forEach(function (tombol) {
+    // Memperbarui menu aktif
+    tombolNavigasi.forEach(tombol => {
 
         const menuAktif =
             tombol.dataset.target === idHalaman;
@@ -939,16 +703,11 @@ function tampilkanHalaman(idHalaman) {
 
         } else {
 
-            tombol.removeAttribute(
-                "aria-current"
-            );
+            tombol.removeAttribute("aria-current");
 
         }
 
     });
-
-
-    // Menampilkan informasi pada Console
 
     console.log(
         "Halaman aktif:",
@@ -959,36 +718,12 @@ function tampilkanHalaman(idHalaman) {
 
 
 // =====================================
-// MENGAKTIFKAN TOMBOL NAVIGASI
+// 8. PENGELOMPOKAN DOKUMEN BELANJA
 // =====================================
-
-tombolNavigasi.forEach(function (tombol) {
-
-    tombol.addEventListener("click", function () {
-
-        const halamanTujuan =
-            tombol.dataset.target;
-
-        tampilkanHalaman(halamanTujuan);
-
-    });
-
-});
-
-
-// =====================================
-// PELAJARAN 20B.1
-// PENGELOMPOKAN DOKUMEN BELANJA
-// =====================================
-
-
-// Fungsi membuat kelompok dokumen
 
 function buatKelompokDokumen() {
 
     const kelompok = new Map();
-
-    // Membaca seluruh rincian barang
 
     for (const baris of tabelPenerimaan.rows) {
 
@@ -1001,26 +736,20 @@ function buatKelompokDokumen() {
         const totalSen =
             Number(baris.dataset.totalSen);
 
-
-        // Membuat identitas kelompok dokumen
-
+        // Identitas kelompok dokumen
         const kunci = faktur
             ? JSON.stringify([surat, faktur])
             : "tanpa-faktur";
 
-
-        // Membuat kelompok jika belum tersedia
-
+        // Membuat kelompok baru
         if (!kelompok.has(kunci)) {
 
             kelompok.set(kunci, {
 
-                nomorSurat: faktur
-                    ? surat
-                    : "—",
+                nomorSurat: faktur ? surat : "—",
 
-                dokumenFaktur: faktur
-                    || "Belum memiliki faktur",
+                dokumenFaktur:
+                    faktur || "Belum memiliki faktur",
 
                 jumlahRincian: 0,
 
@@ -1030,18 +759,9 @@ function buatKelompokDokumen() {
 
         }
 
-
-        // Mengambil kelompok yang sudah dibuat
-
         const dokumen = kelompok.get(kunci);
 
-
-        // Menghitung jumlah rincian barang
-
         dokumen.jumlahRincian++;
-
-
-        // Menjumlahkan nilai belanja
 
         dokumen.totalSen += totalSen;
 
@@ -1053,7 +773,123 @@ function buatKelompokDokumen() {
 
 
 // =====================================
-// MENAMPILKAN RINGKASAN DOKUMEN DAN SPJ
+// 9. PENYIMPANAN SPJ PER DOKUMEN
+// =====================================
+
+function bacaSPJPerDokumen() {
+
+    const teks = localStorage.getItem(KUNCI_SPJ);
+
+    if (teks === null) {
+
+        return new Map();
+
+    }
+
+    const data = JSON.parse(teks);
+
+    // Memeriksa struktur data
+    if (!Array.isArray(data) ||
+        !data.every(item =>
+
+            Array.isArray(item) &&
+            item.length === 2 &&
+            typeof item[0] === "string" &&
+            Number.isSafeInteger(item[1]) &&
+            item[1] >= 0
+
+        )) {
+
+        throw new Error(
+            "Data SPJ dokumen tidak valid."
+        );
+
+    }
+
+    return new Map(data);
+
+}
+
+
+// Menyimpan nominal SPJ
+function simpanSPJPerDokumen(kunci, kolom) {
+
+    const nominal = kolom.value.trim();
+
+    const nominalSen = bacaHarga(nominal);
+
+    // Memeriksa format nominal
+    if (nominal !== "" &&
+        (!Number.isSafeInteger(nominalSen) ||
+        nominalSen < 0)) {
+
+        kolom.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        alert("Nominal SPJ tidak valid.");
+
+        return;
+
+    }
+
+    try {
+
+        const data = bacaSPJPerDokumen();
+
+        if (nominal === "") {
+
+            data.delete(kunci);
+
+        } else {
+
+            data.set(kunci, nominalSen);
+
+        }
+
+        // Menyimpan ke LocalStorage
+        localStorage.setItem(
+
+            KUNCI_SPJ,
+
+            JSON.stringify(
+                Array.from(data.entries())
+            )
+
+        );
+
+        kolom.removeAttribute("aria-invalid");
+
+        console.log(
+            "Nominal SPJ dokumen berhasil disimpan",
+            kunci
+        );
+
+    } catch (error) {
+
+        kolom.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        console.error(
+            "Gagal menyimpan nominal SPJ",
+            error
+        );
+
+        alert(
+            "Nominal SPJ gagal disimpan. " +
+            "Perubahan terakhir belum tersimpan."
+        );
+
+    }
+
+}
+
+
+// =====================================
+// 10. RINGKASAN DOKUMEN DAN KOLOM SPJ
 // =====================================
 
 function perbaruiRingkasanDokumen() {
@@ -1063,19 +899,16 @@ function perbaruiRingkasanDokumen() {
             "ringkasan-dokumen"
         );
 
-    if (!tabelDokumen) {
-        return;
-    }
+    if (!tabelDokumen) return;
 
-    // Mengosongkan tampilan sebelumnya
+    // Membersihkan tampilan lama
     tabelDokumen.replaceChildren();
 
-    // Mengambil kelompok dokumen
     const kelompok = buatKelompokDokumen();
 
-    // Membaca nominal SPJ tersimpan
     let dataSPJ;
 
+    // Membaca data SPJ tersimpan
     try {
 
         dataSPJ = bacaSPJPerDokumen();
@@ -1093,15 +926,14 @@ function perbaruiRingkasanDokumen() {
 
     let nomor = 1;
 
-
-    // Menampilkan seluruh kelompok dokumen
+    // Menampilkan setiap dokumen
     for (const [kunci, dokumen] of kelompok) {
 
         const baris = tabelDokumen.insertRow();
 
         // Nomor urut
         baris.insertCell().textContent =
-            nomor;
+            nomor++;
 
         // Nomor surat belanja
         baris.insertCell().textContent =
@@ -1111,23 +943,18 @@ function perbaruiRingkasanDokumen() {
         baris.insertCell().textContent =
             dokumen.dokumenFaktur;
 
-        // Jumlah rincian
+        // Jumlah rincian barang
         baris.insertCell().textContent =
             dokumen.jumlahRincian;
 
         // Subtotal belanja
         baris.insertCell().textContent =
             Number.isSafeInteger(dokumen.totalSen)
-                ? formatRupiah(
-                    dokumen.totalSen, true
-                )
+                ? formatRupiah(dokumen.totalSen, true)
                 : "Nilai tidak valid";
 
 
-        // =================================
-        // MEMBUAT KOLOM NOMINAL SPJ
-        // =================================
-
+        // Membuat kolom Nominal SPJ
         const kolomSPJ = baris.insertCell();
 
         const inputSPJ =
@@ -1165,41 +992,39 @@ function perbaruiRingkasanDokumen() {
 
         } else {
 
-            // Menampilkan nominal yang tersimpan
+            // Memulihkan nominal SPJ
             if (dataSPJ.has(kunci)) {
 
-                const nominalSen =
-                    dataSPJ.get(kunci);
-
-                inputSPJ.value =
-                    formatRupiah(
-                        nominalSen, true
-                    ).replace(/^Rp\s*/, "");
+                inputSPJ.value = formatRupiah(
+                    dataSPJ.get(kunci),
+                    true
+                ).replace(/^Rp\s*/, "");
 
             }
 
-            // Mengaktifkan format rupiah otomatis
+            // Format rupiah otomatis
             aktifkanFormatRupiah(
                 inputSPJ,
                 function () {}
             );
 
-            // Menyimpan nominal setelah selesai
+            // Menyimpan ketika selesai mengisi
             inputSPJ.addEventListener(
+
                 "blur",
-                function () {
 
-                    simpanSPJPerDokumen(
-                        kunci,
-                        inputSPJ
-                    );
+                () => simpanSPJPerDokumen(
+                    kunci,
+                    inputSPJ
+                )
 
-                }
             );
 
-            // Menyimpan dengan tombol Enter
+            // Menyimpan menggunakan tombol Enter
             inputSPJ.addEventListener(
+
                 "keydown",
+
                 function (event) {
 
                     if (event.key === "Enter") {
@@ -1211,18 +1036,18 @@ function perbaruiRingkasanDokumen() {
                     }
 
                 }
+
             );
 
         }
 
         kolomSPJ.appendChild(inputSPJ);
 
-        nomor++;
-
     }
 
 
-    // Jika belum ada dokumen
+    // Pesan apabila belum ada dokumen
+    // Bagian ini hanya ditulis satu kali
     if (kelompok.size === 0) {
 
         const baris = tabelDokumen.insertRow();
@@ -1238,135 +1063,107 @@ function perbaruiRingkasanDokumen() {
 
 }
 
-// Jika belum ada dokumen
-    if (kelompok.size === 0) {
 
-        const baris = tabelDokumen.insertRow();
+// =====================================
+// 11. EVENT LISTENER
+// =====================================
 
-        const kolom = baris.insertCell();
+// Perhitungan jumlah harga otomatis
+jumlahBarang.addEventListener(
+    "input",
+    hitungTotal
+);
 
-        kolom.colSpan = 6;
+hargaSatuan.addEventListener(
+    "input",
+    hitungTotal
+);
 
-        kolom.textContent =
-            "Belum ada dokumen belanja.";
+
+// Tombol Simpan Barang
+tombolSimpan.addEventListener(
+    "click",
+    simpanBarang
+);
+
+
+// Rekonsiliasi keseluruhan
+nominalSPJ.addEventListener(
+    "input",
+    hitungTotalBelanja
+);
+
+
+// Mengembalikan kondisi formulir
+jumlahBarang.form.addEventListener(
+
+    "reset",
+
+    function () {
+
+        jumlahHarga.value = "Rp 0";
+
+        barisDiedit = null;
+
+        tombolSimpan.textContent = "Simpan Barang";
 
     }
 
-}
-
-// =====================================
-// PELAJARAN 20B.2
-// PENYIMPANAN SPJ PER DOKUMEN
-// =====================================
+);
 
 
-// Membaca nominal SPJ yang tersimpan
-function bacaSPJPerDokumen() {
+// Mengaktifkan format rupiah otomatis
+aktifkanFormatRupiah(
+    hargaSatuan,
+    hitungTotal
+);
 
-    const teks = localStorage.getItem(
-        "belajar-github:spj-dokumen:v1"
+aktifkanFormatRupiah(
+    nominalSPJ,
+    hitungTotalBelanja
+);
+
+
+// Menyimpan nominal SPJ keseluruhan
+nominalSPJ.addEventListener(
+    "input",
+    simpanDataLokal
+);
+
+nominalSPJ.addEventListener(
+    "blur",
+    simpanDataLokal
+);
+
+
+// Mengaktifkan navigasi
+tombolNavigasi.forEach(tombol => {
+
+    tombol.addEventListener(
+
+        "click",
+
+        () => tampilkanHalaman(
+            tombol.dataset.target
+        )
+
     );
 
-    // Jika belum ada data
-    if (teks === null) {
-        return new Map();
-    }
+});
 
-    const data = JSON.parse(teks);
-
-    // Memeriksa struktur data
-    if (!Array.isArray(data) ||
-        !data.every(item =>
-            Array.isArray(item) &&
-            item.length === 2 &&
-            typeof item[0] === "string" &&
-            Number.isSafeInteger(item[1]) &&
-            item[1] >= 0
-        )) {
-
-        throw new Error(
-            "Data SPJ dokumen tidak valid."
-        );
-
-    }
-
-    return new Map(data);
-
-}
-
-
-// Menyimpan nominal SPJ berdasarkan dokumen
-function simpanSPJPerDokumen(kunci, kolom) {
-
-    const nominal = kolom.value.trim();
-    const nominalSen = bacaHarga(nominal);
-
-    // Memeriksa format nominal SPJ
-    if (nominal !== "" &&
-        (!Number.isSafeInteger(nominalSen) ||
-        nominalSen < 0)) {
-
-        kolom.setAttribute("aria-invalid", "true");
-
-        alert("Nominal SPJ tidak valid.");
-
-        return;
-
-    }
-
-    try {
-
-        const data = bacaSPJPerDokumen();
-
-        // Menghapus nominal jika dikosongkan
-        if (nominal === "") {
-
-            data.delete(kunci);
-
-        } else {
-
-            // Menyimpan atau memperbarui nominal
-            data.set(kunci, nominalSen);
-
-        }
-
-        // Menyimpan data ke LocalStorage
-        localStorage.setItem(
-            "belajar-github:spj-dokumen:v1",
-            JSON.stringify(
-                Array.from(data.entries())
-            )
-        );
-
-        kolom.removeAttribute("aria-invalid");
-
-        console.log(
-            "Nominal SPJ dokumen berhasil disimpan",
-            kunci
-        );
-
-    } catch (error) {
-
-        kolom.setAttribute("aria-invalid", "true");
-
-        console.error(
-            "Gagal menyimpan nominal SPJ",
-            error
-        );
-
-        alert(
-            "Nominal SPJ gagal disimpan. " +
-            "Perubahan terakhir belum tersimpan."
-        );
-
-    }
-
-}
 
 // =====================================
-// HALAMAN AWAL APLIKASI
+// 12. MENJALANKAN PROGRAM PERTAMA KALI
 // =====================================
 
-// Menampilkan Dashboard saat website dibuka
+// Memulihkan seluruh data barang
+muatDataLokal();
 
+// Menghitung jumlah harga
+hitungTotal();
+
+// Menghitung total dan ringkasan dokumen
+hitungTotalBelanja();
+
+// Menampilkan halaman awal
 tampilkanHalaman("halaman-dashboard");
