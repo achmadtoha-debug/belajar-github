@@ -1430,7 +1430,7 @@ function perbaruiFilterBelanja() {
             "Tanggal awal tidak boleh melebihi tanggal akhir.";
 
         totalHasil.textContent = "—";
-        totalHasil.textContent = "—";
+        perbaruiPratinjauLaporan();
         
 
         return;
@@ -1552,9 +1552,10 @@ function perbaruiFilterBelanja() {
         Number.isSafeInteger(totalFilterSen)
             ? formatRupiah(totalFilterSen, true)
             : "Nilai tidak valid";
-
+    
+// Memperbarui laporan belanja
+    perbaruiPratinjauLaporan();
 }
-
 
 // =====================================
 // MENGOSONGKAN FILTER TRANSAKSI
@@ -1920,7 +1921,6 @@ function perbaruiPratinjauLaporan() {
         Number.isSafeInteger(totalSen)
             ? formatRupiah(totalSen, true)
             : "Nilai tidak valid";
-    perbaruiPratinjauLaporan();
 
 }
 
