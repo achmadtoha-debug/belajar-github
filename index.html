@@ -353,6 +353,97 @@
 
     <h2>Daftar Penerimaan Barang</h2>
 
+<!-- =================================
+     PENCARIAN DAN FILTER BELANJA
+     ================================= -->
+
+<div class="filter-belanja">
+
+    <h3>Pencarian dan Filter Transaksi</h3>
+
+    <div class="filter-grid">
+
+        <!-- Pencarian transaksi -->
+        <div class="form-group">
+
+            <label for="cari-belanja">
+                Pencarian Transaksi
+            </label>
+
+            <input type="search"
+                id="cari-belanja"
+                placeholder="Cari barang atau nomor dokumen...">
+
+        </div>
+
+
+        <!-- Tanggal awal -->
+        <div class="form-group">
+
+            <label for="filter-tanggal-awal">
+                Dari Tanggal
+            </label>
+
+            <input type="date"
+                id="filter-tanggal-awal">
+
+        </div>
+
+
+        <!-- Tanggal akhir -->
+        <div class="form-group">
+
+            <label for="filter-tanggal-akhir">
+                Sampai Tanggal
+            </label>
+
+            <input type="date"
+                id="filter-tanggal-akhir">
+
+        </div>
+
+
+        <!-- Tombol reset filter -->
+        <div class="filter-tombol">
+
+            <button type="button"
+                id="reset-filter-belanja">
+
+                Reset Filter
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Informasi hasil pencarian -->
+    <div class="informasi-filter">
+
+        <p id="jumlah-hasil-filter"
+            role="status">
+
+            Menampilkan 0 rincian barang
+
+        </p>
+
+        <p>
+
+            Total Hasil Pencarian:
+
+            <strong id="total-hasil-filter">
+
+                Rp 0,00
+
+            </strong>
+
+        </p>
+
+    </div>
+
+</div>
+
     <table>
 <thead>
 
