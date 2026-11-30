@@ -795,3 +795,130 @@ hitungTotal();
 
 // Menghitung total belanja dan rekonsiliasi
 hitungTotalBelanja();
+
+// =====================================
+// PELAJARAN 19
+// NAVIGASI MENU INTERAKTIF
+// =====================================
+
+
+// Mengambil seluruh tombol navigasi
+
+const tombolNavigasi = document.querySelectorAll(
+    ".menu-navigasi button[data-target]"
+);
+
+
+// Mengambil seluruh halaman aplikasi
+
+const daftarHalaman = document.querySelectorAll(
+    ".halaman"
+);
+
+
+// =====================================
+// FUNGSI MENAMPILKAN HALAMAN
+// =====================================
+
+function tampilkanHalaman(idHalaman) {
+
+    // Mencari halaman yang dipilih
+
+    const halamanTujuan = document.getElementById(
+        idHalaman
+    );
+
+    // Memastikan halaman tersedia
+
+    if (!halamanTujuan ||
+        !halamanTujuan.classList.contains("halaman")) {
+
+        console.error(
+            "Halaman tidak ditemukan:",
+            idHalaman
+        );
+
+        return;
+
+    }
+
+
+    // Menyembunyikan seluruh halaman
+
+    daftarHalaman.forEach(function (halaman) {
+
+        halaman.hidden = true;
+
+    });
+
+
+    // Menampilkan halaman yang dipilih
+
+    halamanTujuan.hidden = false;
+
+
+    // Memperbarui status menu aktif
+
+    tombolNavigasi.forEach(function (tombol) {
+
+        const menuAktif =
+            tombol.dataset.target === idHalaman;
+
+        tombol.parentElement.classList.toggle(
+            "menu-aktif",
+            menuAktif
+        );
+
+        if (menuAktif) {
+
+            tombol.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+        } else {
+
+            tombol.removeAttribute(
+                "aria-current"
+            );
+
+        }
+
+    });
+
+
+    // Menampilkan informasi pada Console
+
+    console.log(
+        "Halaman aktif:",
+        idHalaman
+    );
+
+}
+
+
+// =====================================
+// MENGAKTIFKAN TOMBOL NAVIGASI
+// =====================================
+
+tombolNavigasi.forEach(function (tombol) {
+
+    tombol.addEventListener("click", function () {
+
+        const halamanTujuan =
+            tombol.dataset.target;
+
+        tampilkanHalaman(halamanTujuan);
+
+    });
+
+});
+
+
+// =====================================
+// HALAMAN AWAL APLIKASI
+// =====================================
+
+// Menampilkan Dashboard saat website dibuka
+
+tampilkanHalaman("halaman-dashboard");
