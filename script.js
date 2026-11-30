@@ -1238,15 +1238,14 @@ function perbaruiRingkasanDokumen() {
 
 }
 
-    // Menampilkan keterangan jika belum ada data
-
+// Jika belum ada dokumen
     if (kelompok.size === 0) {
 
         const baris = tabelDokumen.insertRow();
 
         const kolom = baris.insertCell();
 
-        kolom.colSpan = 5;
+        kolom.colSpan = 6;
 
         kolom.textContent =
             "Belum ada dokumen belanja.";
