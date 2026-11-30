@@ -767,3 +767,211 @@ li:hover {
 .form-persediaan .tabel-persediaan {
     overflow-x: auto;
 }
+
+/* =====================================
+   PELAJARAN 20C
+   PENCARIAN DAN FILTER TRANSAKSI
+   ===================================== */
+
+
+/* Wadah utama filter */
+
+.filter-belanja {
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    margin-top: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* Judul filter */
+
+.filter-belanja h3 {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #104b47;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Susunan kolom filter */
+
+.filter-grid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr auto;
+
+    gap: 15px;
+
+    align-items: end;
+
+}
+
+
+/* Kolom pencarian dan tanggal */
+
+.filter-grid input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 6px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    background-color: #ffffff;
+
+    color: #334155;
+
+}
+
+
+/* Efek ketika kolom dipilih */
+
+.filter-grid input:focus {
+
+    outline: none;
+
+    border-color: #104b47;
+
+    box-shadow: 0 0 0 2px rgba(16, 75, 71, 0.15);
+
+}
+
+
+/* Tombol reset filter */
+
+#reset-filter-belanja {
+
+    background-color: #e2e8f0;
+
+    color: #334155;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 6px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+
+#reset-filter-belanja:hover {
+
+    background-color: #cbd5e1;
+
+}
+
+
+/* Informasi hasil pencarian */
+
+.informasi-filter {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background-color: #f1f5f9;
+
+    border-radius: 6px;
+
+}
+
+
+.informasi-filter p {
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    margin: 0;
+
+}
+
+
+#total-hasil-filter {
+
+    color: #104b47;
+
+    font-weight: 700;
+
+}
+
+
+/* Menyembunyikan baris yang tidak sesuai */
+
+#daftar-penerimaan tr[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Penyesuaian untuk layar lebih kecil */
+
+@media (max-width: 1200px) {
+
+    .filter-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .filter-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
