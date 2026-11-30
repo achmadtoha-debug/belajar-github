@@ -375,3 +375,23 @@ li:hover {
 .tombol-hapus:hover {
     background-color: #991b1b;
 }
+
+/* Desain tombol edit */
+.tombol-edit {
+    background-color: #1e40af;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 5px;
+    margin-bottom: 3px;
+}
+
+/* Efek tombol edit */
+.tombol-edit:hover {
+    background-color: #1e3a8a;
+}
