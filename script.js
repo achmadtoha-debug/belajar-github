@@ -892,6 +892,12 @@ function simpanSPJPerDokumen(kunci, kolom) {
 // 10. RINGKASAN DOKUMEN DAN KOLOM SPJ
 // =====================================
 
+
+// =====================================
+// 10. RINGKASAN DOKUMEN DAN VALIDASI SPJ
+// PELAJARAN 20B.3
+// =====================================
+
 function perbaruiRingkasanDokumen() {
 
     const tabelDokumen =
@@ -901,14 +907,15 @@ function perbaruiRingkasanDokumen() {
 
     if (!tabelDokumen) return;
 
-    // Membersihkan tampilan lama
+    // Membersihkan tampilan sebelumnya
     tabelDokumen.replaceChildren();
 
+    // Mengambil kelompok dokumen
     const kelompok = buatKelompokDokumen();
 
     let dataSPJ;
 
-    // Membaca data SPJ tersimpan
+    // Membaca nominal SPJ tersimpan
     try {
 
         dataSPJ = bacaSPJPerDokumen();
@@ -926,35 +933,41 @@ function perbaruiRingkasanDokumen() {
 
     let nomor = 1;
 
+
     // Menampilkan setiap dokumen
     for (const [kunci, dokumen] of kelompok) {
 
         const baris = tabelDokumen.insertRow();
 
-        // Nomor urut
+        // Kolom 1 - Nomor urut
         baris.insertCell().textContent =
             nomor++;
 
-        // Nomor surat belanja
+        // Kolom 2 - Nomor surat belanja
         baris.insertCell().textContent =
             dokumen.nomorSurat || "—";
 
-        // Dokumen faktur
+        // Kolom 3 - Dokumen faktur
         baris.insertCell().textContent =
             dokumen.dokumenFaktur;
 
-        // Jumlah rincian barang
+        // Kolom 4 - Jumlah rincian
         baris.insertCell().textContent =
             dokumen.jumlahRincian;
 
-        // Subtotal belanja
+        // Kolom 5 - Subtotal belanja
         baris.insertCell().textContent =
             Number.isSafeInteger(dokumen.totalSen)
-                ? formatRupiah(dokumen.totalSen, true)
+                ? formatRupiah(
+                    dokumen.totalSen, true
+                )
                 : "Nilai tidak valid";
 
 
-        // Membuat kolom Nominal SPJ
+        // =================================
+        // KOLOM 6 - NOMINAL SPJ
+        // =================================
+
         const kolomSPJ = baris.insertCell();
 
         const inputSPJ =
@@ -973,8 +986,150 @@ function perbaruiRingkasanDokumen() {
             "Nominal SPJ " + dokumen.dokumenFaktur
         );
 
+        kolomSPJ.appendChild(inputSPJ);
 
-        // Memeriksa kelengkapan dokumen
+
+        // =================================
+        // KOLOM 7 DAN 8
+        // SELISIH DAN STATUS VALIDASI
+        // =================================
+
+        const kolomSelisih = baris.insertCell();
+
+        const kolomStatus = baris.insertCell();
+
+
+        // Fungsi validasi setiap dokumen
+        function validasi(belumSimpan = false) {
+
+            kolomSelisih.textContent = "—";
+
+            kolomStatus.className =
+                "status-dokumen status-netral";
+
+
+            // Memeriksa kelengkapan dokumen
+            if (inputSPJ.disabled) {
+
+                kolomStatus.textContent =
+                    inputSPJ.placeholder;
+
+                return;
+
+            }
+
+
+            // Memeriksa subtotal belanja
+            if (!Number.isSafeInteger(
+                dokumen.totalSen
+            )) {
+
+                kolomStatus.textContent =
+                    "Total tidak valid";
+
+                return;
+
+            }
+
+
+            // Membaca nominal SPJ
+            const teks =
+                inputSPJ.value.trim();
+
+            const spjSen = bacaHarga(teks);
+
+
+            // Memeriksa format nominal
+            if (teks !== "" &&
+                (!Number.isSafeInteger(spjSen) ||
+                spjSen < 0)) {
+
+                kolomStatus.textContent =
+                    "Nominal tidak valid";
+
+                kolomStatus.className =
+                    "status-dokumen status-selisih";
+
+                return;
+
+            }
+
+
+            // Memeriksa keberhasilan penyimpanan
+            if (!belumSimpan &&
+                inputSPJ.getAttribute(
+                    "aria-invalid"
+                ) === "true") {
+
+                kolomStatus.textContent =
+                    "Gagal disimpan";
+
+                kolomStatus.className =
+                    "status-dokumen status-selisih";
+
+                return;
+
+            }
+
+
+            // Jika nominal belum diisi
+            if (teks === "") {
+
+                kolomStatus.textContent =
+                    belumSimpan
+                        ? "Belum disimpan"
+                        : "Belum diisi";
+
+                return;
+
+            }
+
+
+            // Menghitung selisih SPJ
+            const selisihSen =
+                spjSen - dokumen.totalSen;
+
+
+            // Menampilkan selisih
+            kolomSelisih.textContent =
+                formatRupiah(
+                    selisihSen, true
+                );
+
+
+            // Menentukan status validasi
+            const status =
+                selisihSen === 0
+                    ? "Sesuai"
+                    : selisihSen > 0
+                        ? "Belanja kurang"
+                        : "Belanja lebih";
+
+
+            kolomStatus.textContent =
+                belumSimpan
+                    ? status + " (belum disimpan)"
+                    : status;
+
+
+            // Menentukan warna status
+            kolomStatus.className =
+                "status-dokumen " +
+                (
+                    belumSimpan
+                        ? "status-netral"
+                        : selisihSen === 0
+                            ? "status-sesuai"
+                            : "status-selisih"
+                );
+
+        }
+
+
+        // =================================
+        // MEMERIKSA KELENGKAPAN DOKUMEN
+        // =================================
+
         if (kunci === "tanpa-faktur" ||
             !dokumen.nomorSurat) {
 
@@ -992,33 +1147,59 @@ function perbaruiRingkasanDokumen() {
 
         } else {
 
-            // Memulihkan nominal SPJ
+            // Memulihkan nominal SPJ tersimpan
             if (dataSPJ.has(kunci)) {
 
                 inputSPJ.value = formatRupiah(
+
                     dataSPJ.get(kunci),
+
                     true
+
                 ).replace(/^Rp\s*/, "");
 
             }
 
-            // Format rupiah otomatis
+
+            // Mengaktifkan format rupiah otomatis
             aktifkanFormatRupiah(
                 inputSPJ,
                 function () {}
             );
 
-            // Menyimpan ketika selesai mengisi
+
+            // Menghitung selisih saat mengetik
+            inputSPJ.addEventListener(
+
+                "input",
+
+                function () {
+
+                    validasi(true);
+
+                }
+
+            );
+
+
+            // Menyimpan dan memvalidasi SPJ
             inputSPJ.addEventListener(
 
                 "blur",
 
-                () => simpanSPJPerDokumen(
-                    kunci,
-                    inputSPJ
-                )
+                function () {
+
+                    simpanSPJPerDokumen(
+                        kunci,
+                        inputSPJ
+                    );
+
+                    validasi();
+
+                }
 
             );
+
 
             // Menyimpan menggunakan tombol Enter
             inputSPJ.addEventListener(
@@ -1041,20 +1222,23 @@ function perbaruiRingkasanDokumen() {
 
         }
 
-        kolomSPJ.appendChild(inputSPJ);
+
+        // Menampilkan hasil validasi awal
+        validasi();
 
     }
 
 
-    // Pesan apabila belum ada dokumen
-    // Bagian ini hanya ditulis satu kali
+    // =================================
+    // JIKA BELUM ADA DOKUMEN BELANJA
+    // =================================
+
     if (kelompok.size === 0) {
 
-        const baris = tabelDokumen.insertRow();
+        const kolom =
+            tabelDokumen.insertRow().insertCell();
 
-        const kolom = baris.insertCell();
-
-        kolom.colSpan = 6;
+        kolom.colSpan = 8;
 
         kolom.textContent =
             "Belum ada dokumen belanja.";
@@ -1062,7 +1246,6 @@ function perbaruiRingkasanDokumen() {
     }
 
 }
-
 
 // =====================================
 // 11. EVENT LISTENER
