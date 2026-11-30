@@ -275,7 +275,7 @@ function hitungTotalBelanja() {
 
     // Memperbarui ringkasan dokumen
     perbaruiRingkasanDokumen();
-    perbaruiFilerBelanja();
+    perbaruiFilterBelanja();
 
 }
 
