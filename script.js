@@ -79,6 +79,7 @@ hitungTotal();
 // Mengambil tombol simpan dan tabel
 const tombolSimpan = document.querySelector(".tombol-simpan");
 const tabelPenerimaan = document.getElementById("daftar-penerimaan");
+let barisDiedit = null;
 
 // Fungsi menyimpan barang ke tabel
 function simpanBarang() {
@@ -118,36 +119,58 @@ function simpanBarang() {
         });
     }
 
-    // Menambahkan baris baru
-    const baris = tabelPenerimaan.insertRow();
-    baris.dataset.totalSen = totalSen;
-    baris.dataset.desimal = desimal;
+ 
+// Menentukan baris baru atau baris yang diedit
+const baris = barisDiedit || tabelPenerimaan.insertRow();
 
-    baris.insertCell(0).textContent = tabelPenerimaan.rows.length;
-    baris.insertCell(1).textContent = nama;
-    baris.insertCell(2).textContent = tanggal;
-    baris.insertCell(3).textContent = satuan;
-    baris.insertCell(4).textContent = jumlah;
-    baris.insertCell(5).textContent = formatRupiah(hargaSen);
-    baris.insertCell(6).textContent = formatRupiah(totalSen);
-    
-// Membuat kolom aksi
-const kolomAksi = baris.insertCell(7);
+// Membuat kolom jika menambahkan barang baru
+if (barisDiedit === null) {
 
-// Membuat tombol hapus
-const tombolHapus = document.createElement("button");
+    for (let i = 0; i < 8; i++) {
+        baris.insertCell();
+    }
 
-tombolHapus.textContent = "Hapus";
-tombolHapus.className = "tombol-hapus";
-tombolHapus.type = "button";
+    // Membuat tombol edit
+    const tombolEdit = document.createElement("button");
 
-// Menjalankan fungsi hapus
-tombolHapus.addEventListener("click", function () {
-    hapusBarang(baris);
-});
+    tombolEdit.textContent = "Edit";
+    tombolEdit.className = "tombol-edit";
+    tombolEdit.type = "button";
 
-// Memasukkan tombol ke tabel
-kolomAksi.appendChild(tombolHapus);
+    tombolEdit.addEventListener("click", function () {
+        editBarang(baris);
+    });
+
+    // Membuat tombol hapus
+    const tombolHapus = document.createElement("button");
+
+    tombolHapus.textContent = "Hapus";
+    tombolHapus.className = "tombol-hapus";
+    tombolHapus.type = "button";
+
+    tombolHapus.addEventListener("click", function () {
+        hapusBarang(baris);
+    });
+
+    // Memasukkan kedua tombol ke kolom aksi
+    baris.cells[7].appendChild(tombolEdit);
+    baris.cells[7].appendChild(tombolHapus);
+
+}
+
+// Menyimpan nilai asli perhitungan
+baris.dataset.totalSen = totalSen;
+baris.dataset.desimal = desimal;
+baris.dataset.hargaInput = hargaSatuan.value;
+
+// Mengisi atau memperbarui data tabel
+baris.cells[0].textContent = baris.sectionRowIndex + 1;
+baris.cells[1].textContent = nama;
+baris.cells[2].textContent = tanggal;
+baris.cells[3].textContent = satuan;
+baris.cells[4].textContent = jumlah;
+baris.cells[5].textContent = formatRupiah(hargaSen);
+baris.cells[6].textContent = formatRupiah(totalSen);
 
 
     // Mengosongkan kembali formulir
@@ -200,8 +223,8 @@ function hapusBarang(baris) {
         "Apakah Anda yakin ingin menghapus barang ini?"
     );
 
-    if (!konfirmasi) {
-        return;
+    if (barisDiedit === baris) {
+        jumlahBarang.form.reset();
     }
 
     // Menghapus baris yang dipilih
@@ -219,4 +242,45 @@ function hapusBarang(baris) {
     hitungTotalBelanja();
 
 }
+
+// Fungsi mengedit barang
+function editBarang(baris) {
+
+    // Menentukan baris yang sedang diedit
+    barisDiedit = baris;
+
+    // Mengembalikan data ke formulir
+    document.getElementById("nama-barang").value =
+        baris.cells[1].textContent;
+
+    document.getElementById("tanggal").value =
+        baris.cells[2].textContent;
+
+    document.getElementById("satuan").value =
+        baris.cells[3].textContent;
+
+    jumlahBarang.value = baris.cells[4].textContent;
+
+    hargaSatuan.value = baris.dataset.hargaInput;
+
+    // Menghitung kembali jumlah harga
+    hitungTotal();
+
+    // Mengubah tulisan tombol simpan
+    tombolSimpan.textContent = "Simpan Perubahan";
+
+    // Mengarahkan pengguna ke formulir
+    document.querySelector(".form-persediaan")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+// Mengembalikan kondisi awal setelah reset
+jumlahBarang.form.addEventListener("reset", function () {
+
+    barisDiedit = null;
+
+    tombolSimpan.textContent = "Simpan Barang";
+
+});
 
