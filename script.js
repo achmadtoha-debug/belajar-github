@@ -348,3 +348,93 @@ jumlahBarang.form.addEventListener("reset", function () {
 // Menampilkan kondisi awal
 hitungTotal();
 hitungTotalBelanja();
+
+// =====================================
+// FORMAT RUPIAH OTOMATIS
+// =====================================
+
+// Fungsi mengatur format angka rupiah
+function formatInputRupiah(teks, lengkap = false) {
+
+    // Menghilangkan titik pemisah ribuan
+    const angka = teks.replace(/\./g, "");
+
+    // Memeriksa format angka
+    if (!/^\d+(,\d{0,2})?$/.test(angka)) {
+        return teks;
+    }
+
+    // Memisahkan rupiah dan desimal
+    const bagian = angka.split(",");
+
+    // Menambahkan titik setiap tiga angka
+    const rupiah = bagian[0].replace(
+        /\B(?=(\d{3})+(?!\d))/g, "."
+    );
+
+    // Melengkapi dua angka desimal
+    if (lengkap) {
+        return rupiah + "," +
+            (bagian[1] || "").padEnd(2, "0");
+    }
+
+    // Mempertahankan desimal saat mengetik
+    return rupiah +
+        (bagian.length === 2 ? "," + bagian[1] : "");
+
+}
+
+
+// Mengaktifkan format otomatis pada kolom
+function aktifkanFormatRupiah(kolom, hitungUlang) {
+
+    // Format angka ketika pengguna mengetik
+    kolom.addEventListener("input", function () {
+
+        const posisi = kolom.selectionStart;
+
+        const panjang = kolom.value
+            .slice(0, posisi)
+            .replace(/\./g, "").length;
+
+        kolom.value = formatInputRupiah(kolom.value);
+
+        // Mempertahankan posisi kursor
+        let kursor = 0;
+        let jumlahKarakter = 0;
+
+        while (
+            kursor < kolom.value.length &&
+            jumlahKarakter < panjang
+        ) {
+            if (kolom.value[kursor] !== ".") {
+                jumlahKarakter++;
+            }
+
+            kursor++;
+        }
+
+        kolom.setSelectionRange(kursor, kursor);
+
+    }, true);
+
+    // Melengkapi desimal ketika selesai mengisi
+    kolom.addEventListener("blur", function () {
+
+        kolom.value = formatInputRupiah(
+            kolom.value, true
+        );
+
+        hitungUlang();
+
+    });
+
+}
+
+
+// Mengaktifkan format pada Harga Satuan
+aktifkanFormatRupiah(hargaSatuan, hitungTotal);
+
+
+// Mengaktifkan format pada Nominal SPJ
+aktifkanFormatRupiah(nominalSPJ, hitungTotalBelanja);
