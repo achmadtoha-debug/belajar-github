@@ -691,3 +691,79 @@ li:hover {
     white-space: nowrap;
     color: #104b47;
 }
+
+/* =====================================
+   PELAJARAN 20B.3
+   VALIDASI SPJ PER DOKUMEN
+   ===================================== */
+
+
+/* Lebar tabel ringkasan */
+
+.ringkasan-dokumen table {
+    min-width: 1100px;
+}
+
+
+/* Kolom selisih belanja */
+
+.ringkasan-dokumen td:nth-child(7) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #104b47;
+}
+
+
+/* Kolom status validasi */
+
+.ringkasan-dokumen td.status-dokumen {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: normal;
+    min-width: 130px;
+}
+
+
+/* Status nominal sesuai */
+
+.ringkasan-dokumen td.status-sesuai {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* Status terdapat selisih */
+
+.ringkasan-dokumen td.status-selisih {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* Status belum diisi atau belum disimpan */
+
+.ringkasan-dokumen td.status-netral {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+
+/* Mencegah nominal rupiah terpotong */
+
+#total-belanja {
+    white-space: nowrap;
+}
+
+#daftar-penerimaan td:nth-child(6),
+#daftar-penerimaan td:nth-child(7) {
+    white-space: nowrap;
+}
+
+
+/* Memberikan ruang untuk tabel penerimaan */
+
+.form-persediaan .tabel-persediaan {
+    overflow-x: auto;
+}
