@@ -13,6 +13,18 @@ const selisihBelanja = document.getElementById("selisih-belanja");
 const statusBelanja = document.getElementById("status-belanja");
 
 let barisDiedit = null;
+// Mengambil elemen dokumen belanja
+const nomorSurat =
+    document.getElementById("nomor-surat");
+
+const dokumenFaktur =
+    document.getElementById("dokumen-faktur");
+
+const dasarPenerimaan =
+    document.getElementById("dasar-penerimaan");
+
+const keteranganBelanja =
+    document.getElementById("keterangan");
 
 // Kunci penyimpanan SIMPERSEDIAAN
 const KUNCI_STORAGE = "belajar-github:sim-persediaan:v1";
@@ -130,13 +142,25 @@ function simpanBarang() {
     }
 
     // Menampilkan barang ke tabel
-    tampilkanBarang({
-        tanggal,
-        nama,
-        satuan,
-        jumlah,
-        hargaInput: hargaSatuan.value
-    }, barisDiedit);
+    
+tampilkanBarang({
+    tanggal,
+    nama,
+    satuan,
+    jumlah,
+
+    hargaInput: hargaSatuan.value,
+
+    nomorSurat: nomorSurat.value.trim(),
+
+    dokumenFaktur: dokumenFaktur.value.trim(),
+
+    dasarPenerimaan: dasarPenerimaan.value.trim(),
+
+    keterangan: keteranganBelanja.value.trim()
+
+}, barisDiedit);
+
 
     // Menghitung total belanja
     hitungTotalBelanja();
@@ -161,7 +185,11 @@ function tampilkanBarang(data, barisLama = null) {
         nama,
         satuan,
         jumlah,
-        hargaInput
+        hargaInput,
+        nomorSurat = "",
+        dokumenFaktur = "",
+        dasarPenerimaan = "",
+        keterangan = ""
     } = data;
 
     const hargaSen = bacaHarga(hargaInput);
@@ -176,7 +204,7 @@ function tampilkanBarang(data, barisLama = null) {
     // Membuat kolom untuk barang baru
     if (barisLama === null) {
 
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 12; i++) {
             baris.insertCell();
         }
 
@@ -207,8 +235,8 @@ function tampilkanBarang(data, barisLama = null) {
         });
 
         // Menambahkan tombol ke kolom Aksi
-        baris.cells[7].appendChild(tombolEdit);
-        baris.cells[7].appendChild(tombolHapus);
+        baris.cells[11].appendChild(tombolEdit);
+        baris.cells[11].appendChild(tombolHapus);
 
     }
 
@@ -229,6 +257,13 @@ function tampilkanBarang(data, barisLama = null) {
 
     baris.cells[6].textContent =
         formatRupiah(totalSen, desimal);
+    // Menampilkan dokumen belanja
+baris.cells[7].textContent = nomorSurat;
+baris.cells[8].textContent = dokumenFaktur;
+baris.cells[9].textContent = dasarPenerimaan;
+baris.cells[10].textContent = keterangan;
+
+return baris;
 
     return baris;
 
@@ -352,6 +387,19 @@ function editBarang(baris) {
 
     hargaSatuan.value =
         baris.dataset.hargaInput;
+    // Mengembalikan dokumen belanja ke formulir
+
+nomorSurat.value =
+    baris.cells[7].textContent;
+
+dokumenFaktur.value =
+    baris.cells[8].textContent;
+
+dasarPenerimaan.value =
+    baris.cells[9].textContent;
+
+keteranganBelanja.value =
+    baris.cells[10].textContent;
 
     // Menghitung kembali jumlah harga
     hitungTotal();
@@ -573,22 +621,34 @@ function simpanDataLokal() {
     }
 
     // Mengambil seluruh data pada tabel
-    const barang = Array.from(
-        tabelPenerimaan.rows,
-        baris => ({
+    
+const barang = Array.from(
 
-            nama: baris.cells[1].textContent,
+    tabelPenerimaan.rows,
 
-            tanggal: baris.cells[2].textContent,
+    baris => ({
 
-            satuan: baris.cells[3].textContent,
+        nama: baris.cells[1].textContent,
 
-            jumlah: Number(baris.cells[4].textContent),
+        tanggal: baris.cells[2].textContent,
 
-            hargaInput: baris.dataset.hargaInput
+        satuan: baris.cells[3].textContent,
 
-        })
-    );
+        jumlah: Number(baris.cells[4].textContent),
+
+        hargaInput: baris.dataset.hargaInput,
+
+        nomorSurat: baris.cells[7].textContent,
+
+        dokumenFaktur: baris.cells[8].textContent,
+
+        dasarPenerimaan: baris.cells[9].textContent,
+
+        keterangan: baris.cells[10].textContent
+
+    })
+
+);
 
     // Menggabungkan data barang dan SPJ
     const data = {
