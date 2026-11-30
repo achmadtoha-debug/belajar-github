@@ -212,6 +212,7 @@ function hitungTotalBelanja() {
             minimumFractionDigits:
                 gunakanDesimal || totalBelanjaSen % 100 !== 0 ? 2 : 0,
             maximumFractionDigits: 2
+            hitungRekonsiliasi(totalBelanjaSen);
         });
 
 }
@@ -283,4 +284,71 @@ jumlahBarang.form.addEventListener("reset", function () {
     tombolSimpan.textContent = "Simpan Barang";
 
 });
+
+// Mengambil kolom rekonsiliasi
+const nominalSPJ = document.getElementById("nominal-spj");
+const selisihBelanja = document.getElementById("selisih-belanja");
+const statusBelanja = document.getElementById("status-belanja");
+
+// Fungsi rekonsiliasi belanja
+function hitungRekonsiliasi(totalBelanjaSen) {
+
+    // Memeriksa apakah nominal SPJ sudah diisi
+    if (nominalSPJ.value.trim() === "") {
+
+        selisihBelanja.textContent = "—";
+        statusBelanja.textContent = "Masukkan nominal SPJ";
+        statusBelanja.style.color = "#64748b";
+
+        return;
+    }
+
+    // Membaca nominal SPJ
+    const spjSen = bacaHarga(nominalSPJ.value);
+
+    // Memeriksa format angka
+    if (!Number.isSafeInteger(spjSen)) {
+
+        selisihBelanja.textContent = "—";
+        statusBelanja.textContent = "Format nominal tidak valid";
+        statusBelanja.style.color = "#dc2626";
+
+        return;
+    }
+
+    // Menghitung selisih
+    const selisihSen = spjSen - totalBelanjaSen;
+
+    // Menampilkan hasil
+    selisihBelanja.textContent =
+        "Rp " + (selisihSen / 100).toLocaleString("id-ID", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    // Menentukan status belanja
+    if (selisihSen === 0) {
+
+        statusBelanja.textContent = "Nominal belanja sesuai";
+        statusBelanja.style.color = "#15803d";
+
+    } else if (selisihSen > 0) {
+
+        statusBelanja.textContent = "Nominal belanja kurang";
+        statusBelanja.style.color = "#dc2626";
+
+    } else {
+
+        statusBelanja.textContent = "Nominal belanja lebih";
+        statusBelanja.style.color = "#dc2626";
+
+    }
+
+}
+
+// Menghitung ketika nominal SPJ berubah
+nominalSPJ.addEventListener("input", hitungTotalBelanja);
+
+// Menampilkan kondisi awal
+hitungTotalBelanja();
 
