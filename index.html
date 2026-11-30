@@ -35,20 +35,47 @@
 
         <h2>Menu Utama</h2>
 
-        <ul>
-            <li class="menu-aktif">Dashboard</li>
-            <li>Laporan Belanja Persediaan</li>
-            <li>Rekapitulasi Kartu Persediaan</li>
-            <li>Rekapitulasi Jenis Barang</li>
-            <li>Laporan Triwulan</li>
-            <li>Laporan Semester</li>
-            <li>Laporan Tahunan</li>
-            <li>Pengaturan</li>
-        </ul>
+    
+<ul>
 
+    <li class="menu-aktif" data-halaman="dashboard">
+        Dashboard
+    </li>
+
+    <li data-halaman="belanja">
+        Laporan Belanja Persediaan
+    </li>
+
+    <li data-halaman="kartu">
+        Rekapitulasi Kartu Persediaan
+    </li>
+
+    <li data-halaman="jenis">
+        Rekapitulasi Jenis Barang
+    </li>
+
+    <li data-halaman="triwulan">
+        Laporan Triwulan
+    </li>
+
+    <li data-halaman="semester">
+        Laporan Semester
+    </li>
+
+    <li data-halaman="tahunan">
+        Laporan Tahunan
+    </li>
+
+    <li data-halaman="pengaturan">
+        Pengaturan
+    </li>
+
+</ul>
+ 
     </div>
 
     <div class="konten">
+    <section class="halaman halaman-aktif" id="halaman-dashboard">
 
         <h2>Dashboard</h2>
 
@@ -167,7 +194,14 @@
 
     <p>Data simulasi pembelajaran.</p>
 </div>
-     
+</section>
+
+<section class="halaman" id="halaman-belanja">
+
+    <h2>Laporan Belanja Persediaan</h2>
+
+    <p>Pengelolaan data penerimaan dan belanja barang persediaan.</p>
+ 
 <!-- Formulir penerimaan barang -->
 <div class="form-persediaan">
 
