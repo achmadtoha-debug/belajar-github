@@ -434,3 +434,134 @@ li:hover {
     font-size: 14px;
     font-weight: 600;
 }
+
+/* =====================================
+   NAVIGASI MENU SIMPERSEDIAAN
+   ===================================== */
+
+
+/* Daftar menu navigasi */
+
+.menu-navigasi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Wadah menu */
+
+.sidebar .menu-navigasi li {
+    padding: 0;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+
+/* Tombol navigasi */
+
+.menu-navigasi button {
+    width: 100%;
+    display: block;
+    padding: 13px 15px;
+
+    background-color: transparent;
+    color: #ffffff;
+
+    border: none;
+    border-left: 4px solid transparent;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* Efek ketika kursor diarahkan */
+
+.menu-navigasi button:hover {
+    background-color: #19635e;
+}
+
+
+/* Menu yang sedang aktif */
+
+.sidebar .menu-navigasi li.menu-aktif {
+    background-color: #1e40af;
+}
+
+
+/* Tampilan tombol aktif */
+
+.menu-navigasi .menu-aktif button {
+    background-color: #1e40af;
+    border-left: 4px solid #d9bb73;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+/* Fokus navigasi keyboard */
+
+.menu-navigasi button:focus-visible {
+    outline: 2px solid #d9bb73;
+    outline-offset: -3px;
+}
+
+
+/* =====================================
+   HALAMAN APLIKASI
+   ===================================== */
+
+
+/* Halaman yang ditampilkan */
+
+.halaman {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Menyembunyikan halaman tidak aktif */
+
+.halaman[hidden] {
+    display: none !important;
+}
+
+
+/* Halaman sementara */
+
+.halaman-placeholder {
+    margin-top: 20px;
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* Judul halaman sementara */
+
+.halaman-placeholder h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #104b47;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+
+/* Isi halaman sementara */
+
+.halaman-placeholder p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
