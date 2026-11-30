@@ -1,3 +1,4 @@
+
 // Pengujian JavaScript
 console.log("JavaScript SIMPERSEDIAAN berhasil terhubung");
 
@@ -5,32 +6,49 @@ console.log("JavaScript SIMPERSEDIAAN berhasil terhubung");
 const jumlahBarang = document.getElementById("jumlah");
 const hargaSatuan = document.getElementById("harga");
 const jumlahHarga = document.getElementById("total");
+const tombolSimpan = document.querySelector(".tombol-simpan");
+const tabelPenerimaan = document.getElementById("daftar-penerimaan");
+const nominalSPJ = document.getElementById("nominal-spj");
+const selisihBelanja = document.getElementById("selisih-belanja");
+const statusBelanja = document.getElementById("status-belanja");
+
+let barisDiedit = null;
+
 
 // Mengubah format rupiah menjadi satuan sen
 function bacaHarga(teks) {
-
     teks = teks.trim();
 
-    // Memeriksa format angka Indonesia
     const pola = /^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/;
 
     if (!pola.test(teks)) {
         return NaN;
     }
 
-    let bagian = teks.replace(/\./g, "").split(",");
-
-    let rupiah = Number(bagian[0]);
-    let sen = Number(((bagian[1] || "") + "00").slice(0, 2));
+    const bagian = teks.replace(/\./g, "").split(",");
+    const rupiah = Number(bagian[0]);
+    const sen = Number(((bagian[1] || "") + "00").slice(0, 2));
 
     return rupiah * 100 + sen;
 }
 
-// Fungsi menghitung jumlah harga
+
+// Membuat format rupiah
+function formatRupiah(sen, desimal = false) {
+
+    return "Rp " + (sen / 100).toLocaleString("id-ID", {
+        minimumFractionDigits: desimal || sen % 100 !== 0 ? 2 : 0,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// Menghitung jumlah harga satu barang
 function hitungTotal() {
 
-    let jumlah = Number(jumlahBarang.value) || 0;
-    let hargaSen = bacaHarga(hargaSatuan.value);
+    const jumlah = Number(jumlahBarang.value) || 0;
+    const hargaSen = bacaHarga(hargaSatuan.value);
 
     if (hargaSatuan.value.trim() === "") {
         jumlahHarga.value = "Rp 0";
@@ -42,49 +60,23 @@ function hitungTotal() {
         return;
     }
 
-    // Menghitung total dalam satuan sen
-    let totalSen = Math.round(jumlah * hargaSen);
+    const totalSen = Math.round(jumlah * hargaSen);
 
     if (!Number.isSafeInteger(totalSen)) {
         jumlahHarga.value = "Nilai terlalu besar";
         return;
     }
 
-    let total = totalSen / 100;
+    const desimal = hargaSatuan.value.includes(",");
 
-    // Menentukan penggunaan angka desimal
-    let desimal = hargaSatuan.value.includes(",")
-        || totalSen % 100 !== 0;
-
-    // Menampilkan hasil format rupiah
-    jumlahHarga.value = "Rp " + total.toLocaleString("id-ID", {
-        minimumFractionDigits: desimal ? 2 : 0,
-        maximumFractionDigits: 2
-    });
+    jumlahHarga.value = formatRupiah(totalSen, desimal);
 
 }
 
-// Menjalankan perhitungan otomatis
-jumlahBarang.addEventListener("input", hitungTotal);
-hargaSatuan.addEventListener("input", hitungTotal);
 
-// Mengembalikan nilai ketika di-reset
-jumlahBarang.form.addEventListener("reset", function () {
-    jumlahHarga.value = "Rp 0";
-});
-
-// Menghitung nilai awal
-hitungTotal();
-
-// Mengambil tombol simpan dan tabel
-const tombolSimpan = document.querySelector(".tombol-simpan");
-const tabelPenerimaan = document.getElementById("daftar-penerimaan");
-let barisDiedit = null;
-
-// Fungsi menyimpan barang ke tabel
+// Menyimpan barang baru atau perubahan barang
 function simpanBarang() {
 
-    // Membaca data formulir
     const tanggal = document.getElementById("tanggal").value;
     const nama = document.getElementById("nama-barang").value.trim();
     const satuan = document.getElementById("satuan").value;
@@ -98,97 +90,84 @@ function simpanBarang() {
 
         alert("Mohon lengkapi data barang dengan benar.");
         return;
+
     }
 
-    // Menghitung jumlah harga
     const totalSen = Math.round(jumlah * hargaSen);
 
     if (!Number.isSafeInteger(totalSen)) {
+
         alert("Nilai belanja terlalu besar.");
         return;
+
     }
 
     const desimal = hargaSatuan.value.includes(",");
 
-    // Membuat format rupiah
-    function formatRupiah(sen) {
-        return "Rp " + (sen / 100).toLocaleString("id-ID", {
-            minimumFractionDigits:
-                desimal || sen % 100 !== 0 ? 2 : 0,
-            maximumFractionDigits: 2
+    // Menentukan baris baru atau baris yang diedit
+    const baris = barisDiedit || tabelPenerimaan.insertRow();
+
+    // Membuat kolom dan tombol untuk barang baru
+    if (barisDiedit === null) {
+
+        for (let i = 0; i < 8; i++) {
+            baris.insertCell();
+        }
+
+        // Membuat tombol edit
+        const tombolEdit = document.createElement("button");
+
+        tombolEdit.textContent = "Edit";
+        tombolEdit.className = "tombol-edit";
+        tombolEdit.type = "button";
+
+        tombolEdit.addEventListener("click", function () {
+            editBarang(baris);
         });
+
+        // Membuat tombol hapus
+        const tombolHapus = document.createElement("button");
+
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.className = "tombol-hapus";
+        tombolHapus.type = "button";
+
+        tombolHapus.addEventListener("click", function () {
+            hapusBarang(baris);
+        });
+
+        baris.cells[7].appendChild(tombolEdit);
+        baris.cells[7].appendChild(tombolHapus);
+
     }
 
- 
-// Menentukan baris baru atau baris yang diedit
-const baris = barisDiedit || tabelPenerimaan.insertRow();
+    // Menyimpan nilai asli perhitungan
+    baris.dataset.totalSen = totalSen;
+    baris.dataset.desimal = desimal;
+    baris.dataset.hargaInput = hargaSatuan.value;
 
-// Membuat kolom jika menambahkan barang baru
-if (barisDiedit === null) {
+    // Mengisi atau memperbarui data tabel
+    baris.cells[0].textContent = baris.sectionRowIndex + 1;
+    baris.cells[1].textContent = nama;
+    baris.cells[2].textContent = tanggal;
+    baris.cells[3].textContent = satuan;
+    baris.cells[4].textContent = jumlah;
+    baris.cells[5].textContent = formatRupiah(hargaSen, desimal);
+    baris.cells[6].textContent = formatRupiah(totalSen, desimal);
 
-    for (let i = 0; i < 8; i++) {
-        baris.insertCell();
-    }
-
-    // Membuat tombol edit
-    const tombolEdit = document.createElement("button");
-
-    tombolEdit.textContent = "Edit";
-    tombolEdit.className = "tombol-edit";
-    tombolEdit.type = "button";
-
-    tombolEdit.addEventListener("click", function () {
-        editBarang(baris);
-    });
-
-    // Membuat tombol hapus
-    const tombolHapus = document.createElement("button");
-
-    tombolHapus.textContent = "Hapus";
-    tombolHapus.className = "tombol-hapus";
-    tombolHapus.type = "button";
-
-    tombolHapus.addEventListener("click", function () {
-        hapusBarang(baris);
-    });
-
-    // Memasukkan kedua tombol ke kolom aksi
-    baris.cells[7].appendChild(tombolEdit);
-    baris.cells[7].appendChild(tombolHapus);
-
-}
-
-// Menyimpan nilai asli perhitungan
-baris.dataset.totalSen = totalSen;
-baris.dataset.desimal = desimal;
-baris.dataset.hargaInput = hargaSatuan.value;
-
-// Mengisi atau memperbarui data tabel
-baris.cells[0].textContent = baris.sectionRowIndex + 1;
-baris.cells[1].textContent = nama;
-baris.cells[2].textContent = tanggal;
-baris.cells[3].textContent = satuan;
-baris.cells[4].textContent = jumlah;
-baris.cells[5].textContent = formatRupiah(hargaSen);
-baris.cells[6].textContent = formatRupiah(totalSen);
-
-
-    // Mengosongkan kembali formulir
-    jumlahBarang.form.reset();
+    // Menghitung ulang total dan mengosongkan formulir
     hitungTotalBelanja();
+    jumlahBarang.form.reset();
 
 }
 
-// Menjalankan fungsi ketika tombol diklik
-tombolSimpan.addEventListener("click", simpanBarang);
 
-// Fungsi menghitung seluruh belanja
+// Menghitung seluruh belanja
 function hitungTotalBelanja() {
 
     let totalBelanjaSen = 0;
     let gunakanDesimal = false;
 
-    // Membaca setiap baris penerimaan
     for (const baris of tabelPenerimaan.rows) {
 
         totalBelanjaSen += Number(baris.dataset.totalSen);
@@ -202,27 +181,35 @@ function hitungTotalBelanja() {
     const kolomTotal = document.getElementById("total-belanja");
 
     if (!Number.isSafeInteger(totalBelanjaSen)) {
+
         kolomTotal.textContent = "Nilai tidak valid";
+        hitungRekonsiliasi(NaN);
         return;
+
     }
 
-    // Menampilkan total belanja
-    kolomTotal.textContent =
-        "Rp " + (totalBelanjaSen / 100).toLocaleString("id-ID", {
-            minimumFractionDigits:
-                gunakanDesimal || totalBelanjaSen % 100 !== 0 ? 2 : 0,
-            maximumFractionDigits: 2
-            hitungRekonsiliasi(totalBelanjaSen);
-        });
+    kolomTotal.textContent = formatRupiah(
+        totalBelanjaSen,
+        gunakanDesimal
+    );
+
+    // Menghitung selisih SPJ
+    hitungRekonsiliasi(totalBelanjaSen);
 
 }
 
-// Fungsi menghapus barang
+
+// Menghapus barang
 function hapusBarang(baris) {
 
     const konfirmasi = confirm(
         "Apakah Anda yakin ingin menghapus barang ini?"
     );
+
+    // Membatalkan penghapusan jika pengguna memilih Batal
+    if (!konfirmasi) {
+        return;
+    }
 
     if (barisDiedit === baris) {
         jumlahBarang.form.reset();
@@ -239,15 +226,14 @@ function hapusBarang(baris) {
         nomor++;
     }
 
-    // Menghitung ulang total belanja
     hitungTotalBelanja();
 
 }
 
-// Fungsi mengedit barang
+
+// Mengedit barang
 function editBarang(baris) {
 
-    // Menentukan baris yang sedang diedit
     barisDiedit = baris;
 
     // Mengembalikan data ke formulir
@@ -261,7 +247,6 @@ function editBarang(baris) {
         baris.cells[3].textContent;
 
     jumlahBarang.value = baris.cells[4].textContent;
-
     hargaSatuan.value = baris.dataset.hargaInput;
 
     // Menghitung kembali jumlah harga
@@ -276,22 +261,20 @@ function editBarang(baris) {
 
 }
 
-// Mengembalikan kondisi awal setelah reset
-jumlahBarang.form.addEventListener("reset", function () {
 
-    barisDiedit = null;
-
-    tombolSimpan.textContent = "Simpan Barang";
-
-});
-
-// Mengambil kolom rekonsiliasi
-const nominalSPJ = document.getElementById("nominal-spj");
-const selisihBelanja = document.getElementById("selisih-belanja");
-const statusBelanja = document.getElementById("status-belanja");
-
-// Fungsi rekonsiliasi belanja
+// Menghitung rekonsiliasi belanja
 function hitungRekonsiliasi(totalBelanjaSen) {
+
+    // Memeriksa validitas total belanja
+    if (!Number.isSafeInteger(totalBelanjaSen)) {
+
+        selisihBelanja.textContent = "—";
+        statusBelanja.textContent = "Total belanja tidak valid";
+        statusBelanja.style.color = "#dc2626";
+
+        return;
+
+    }
 
     // Memeriksa apakah nominal SPJ sudah diisi
     if (nominalSPJ.value.trim() === "") {
@@ -301,6 +284,7 @@ function hitungRekonsiliasi(totalBelanjaSen) {
         statusBelanja.style.color = "#64748b";
 
         return;
+
     }
 
     // Membaca nominal SPJ
@@ -314,17 +298,14 @@ function hitungRekonsiliasi(totalBelanjaSen) {
         statusBelanja.style.color = "#dc2626";
 
         return;
+
     }
 
     // Menghitung selisih
     const selisihSen = spjSen - totalBelanjaSen;
 
-    // Menampilkan hasil
-    selisihBelanja.textContent =
-        "Rp " + (selisihSen / 100).toLocaleString("id-ID", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+    // Menampilkan hasil selisih
+    selisihBelanja.textContent = formatRupiah(selisihSen, true);
 
     // Menentukan status belanja
     if (selisihSen === 0) {
@@ -346,9 +327,24 @@ function hitungRekonsiliasi(totalBelanjaSen) {
 
 }
 
-// Menghitung ketika nominal SPJ berubah
+
+// Menjalankan fungsi ketika isian berubah atau tombol diklik
+jumlahBarang.addEventListener("input", hitungTotal);
+hargaSatuan.addEventListener("input", hitungTotal);
+tombolSimpan.addEventListener("click", simpanBarang);
 nominalSPJ.addEventListener("input", hitungTotalBelanja);
 
-// Menampilkan kondisi awal
-hitungTotalBelanja();
 
+// Mengembalikan kondisi formulir setelah reset
+jumlahBarang.form.addEventListener("reset", function () {
+
+    jumlahHarga.value = "Rp 0";
+    barisDiedit = null;
+    tombolSimpan.textContent = "Simpan Barang";
+
+});
+
+
+// Menampilkan kondisi awal
+hitungTotal();
+hitungTotalBelanja();
