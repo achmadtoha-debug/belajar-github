@@ -1053,7 +1053,7 @@ function buatKelompokDokumen() {
 
 
 // =====================================
-// MENAMPILKAN RINGKASAN DOKUMEN
+// MENAMPILKAN RINGKASAN DOKUMEN DAN SPJ
 // =====================================
 
 function perbaruiRingkasanDokumen() {
@@ -1063,46 +1063,59 @@ function perbaruiRingkasanDokumen() {
             "ringkasan-dokumen"
         );
 
-
-    // Memastikan tabel tersedia
-
     if (!tabelDokumen) {
-
         return;
-
     }
 
-
-    // Mengosongkan tampilan ringkasan sebelumnya
-
+    // Mengosongkan tampilan sebelumnya
     tabelDokumen.replaceChildren();
 
-
     // Mengambil kelompok dokumen
-
     const kelompok = buatKelompokDokumen();
+
+    // Membaca nominal SPJ tersimpan
+    let dataSPJ;
+
+    try {
+
+        dataSPJ = bacaSPJPerDokumen();
+
+    } catch (error) {
+
+        console.error(
+            "Data SPJ dokumen gagal dimuat",
+            error
+        );
+
+        dataSPJ = null;
+
+    }
 
     let nomor = 1;
 
 
-    // Menampilkan setiap kelompok
-
-    for (const dokumen of kelompok.values()) {
+    // Menampilkan seluruh kelompok dokumen
+    for (const [kunci, dokumen] of kelompok) {
 
         const baris = tabelDokumen.insertRow();
 
+        // Nomor urut
         baris.insertCell().textContent =
             nomor;
 
+        // Nomor surat belanja
         baris.insertCell().textContent =
             dokumen.nomorSurat || "—";
 
+        // Dokumen faktur
         baris.insertCell().textContent =
             dokumen.dokumenFaktur;
 
+        // Jumlah rincian
         baris.insertCell().textContent =
             dokumen.jumlahRincian;
 
+        // Subtotal belanja
         baris.insertCell().textContent =
             Number.isSafeInteger(dokumen.totalSen)
                 ? formatRupiah(
@@ -1110,10 +1123,120 @@ function perbaruiRingkasanDokumen() {
                 )
                 : "Nilai tidak valid";
 
+
+        // =================================
+        // MEMBUAT KOLOM NOMINAL SPJ
+        // =================================
+
+        const kolomSPJ = baris.insertCell();
+
+        const inputSPJ =
+            document.createElement("input");
+
+        inputSPJ.type = "text";
+
+        inputSPJ.inputMode = "decimal";
+
+        inputSPJ.className = "input-spj-dokumen";
+
+        inputSPJ.placeholder = "Masukkan nominal";
+
+        inputSPJ.setAttribute(
+            "aria-label",
+            "Nominal SPJ " + dokumen.dokumenFaktur
+        );
+
+
+        // Memeriksa kelengkapan dokumen
+        if (kunci === "tanpa-faktur" ||
+            !dokumen.nomorSurat) {
+
+            inputSPJ.disabled = true;
+
+            inputSPJ.placeholder =
+                "Lengkapi dokumen";
+
+        } else if (dataSPJ === null) {
+
+            inputSPJ.disabled = true;
+
+            inputSPJ.placeholder =
+                "Penyimpanan bermasalah";
+
+        } else {
+
+            // Menampilkan nominal yang tersimpan
+            if (dataSPJ.has(kunci)) {
+
+                const nominalSen =
+                    dataSPJ.get(kunci);
+
+                inputSPJ.value =
+                    formatRupiah(
+                        nominalSen, true
+                    ).replace(/^Rp\s*/, "");
+
+            }
+
+            // Mengaktifkan format rupiah otomatis
+            aktifkanFormatRupiah(
+                inputSPJ,
+                function () {}
+            );
+
+            // Menyimpan nominal setelah selesai
+            inputSPJ.addEventListener(
+                "blur",
+                function () {
+
+                    simpanSPJPerDokumen(
+                        kunci,
+                        inputSPJ
+                    );
+
+                }
+            );
+
+            // Menyimpan dengan tombol Enter
+            inputSPJ.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        inputSPJ.blur();
+
+                    }
+
+                }
+            );
+
+        }
+
+        kolomSPJ.appendChild(inputSPJ);
+
         nomor++;
 
     }
 
+
+    // Jika belum ada dokumen
+    if (kelompok.size === 0) {
+
+        const baris = tabelDokumen.insertRow();
+
+        const kolom = baris.insertCell();
+
+        kolom.colSpan = 6;
+
+        kolom.textContent =
+            "Belum ada dokumen belanja.";
+
+    }
+
+}
 
     // Menampilkan keterangan jika belum ada data
 
@@ -1127,6 +1250,115 @@ function perbaruiRingkasanDokumen() {
 
         kolom.textContent =
             "Belum ada dokumen belanja.";
+
+    }
+
+}
+
+// =====================================
+// PELAJARAN 20B.2
+// PENYIMPANAN SPJ PER DOKUMEN
+// =====================================
+
+
+// Membaca nominal SPJ yang tersimpan
+function bacaSPJPerDokumen() {
+
+    const teks = localStorage.getItem(
+        "belajar-github:spj-dokumen:v1"
+    );
+
+    // Jika belum ada data
+    if (teks === null) {
+        return new Map();
+    }
+
+    const data = JSON.parse(teks);
+
+    // Memeriksa struktur data
+    if (!Array.isArray(data) ||
+        !data.every(item =>
+            Array.isArray(item) &&
+            item.length === 2 &&
+            typeof item[0] === "string" &&
+            Number.isSafeInteger(item[1]) &&
+            item[1] >= 0
+        )) {
+
+        throw new Error(
+            "Data SPJ dokumen tidak valid."
+        );
+
+    }
+
+    return new Map(data);
+
+}
+
+
+// Menyimpan nominal SPJ berdasarkan dokumen
+function simpanSPJPerDokumen(kunci, kolom) {
+
+    const nominal = kolom.value.trim();
+    const nominalSen = bacaHarga(nominal);
+
+    // Memeriksa format nominal SPJ
+    if (nominal !== "" &&
+        (!Number.isSafeInteger(nominalSen) ||
+        nominalSen < 0)) {
+
+        kolom.setAttribute("aria-invalid", "true");
+
+        alert("Nominal SPJ tidak valid.");
+
+        return;
+
+    }
+
+    try {
+
+        const data = bacaSPJPerDokumen();
+
+        // Menghapus nominal jika dikosongkan
+        if (nominal === "") {
+
+            data.delete(kunci);
+
+        } else {
+
+            // Menyimpan atau memperbarui nominal
+            data.set(kunci, nominalSen);
+
+        }
+
+        // Menyimpan data ke LocalStorage
+        localStorage.setItem(
+            "belajar-github:spj-dokumen:v1",
+            JSON.stringify(
+                Array.from(data.entries())
+            )
+        );
+
+        kolom.removeAttribute("aria-invalid");
+
+        console.log(
+            "Nominal SPJ dokumen berhasil disimpan",
+            kunci
+        );
+
+    } catch (error) {
+
+        kolom.setAttribute("aria-invalid", "true");
+
+        console.error(
+            "Gagal menyimpan nominal SPJ",
+            error
+        );
+
+        alert(
+            "Nominal SPJ gagal disimpan. " +
+            "Perubahan terakhir belum tersimpan."
+        );
 
     }
 
