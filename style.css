@@ -626,3 +626,68 @@ li:hover {
     white-space: nowrap;
     color: #104b47;
 }
+
+/* =====================================
+   INPUT NOMINAL SPJ PER DOKUMEN
+   ===================================== */
+
+.ringkasan-dokumen table {
+    min-width: 850px;
+}
+
+.input-spj-dokumen {
+    width: 100%;
+    min-width: 150px;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #104b47;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+/* Tampilan ketika kolom dipilih */
+
+.input-spj-dokumen:focus {
+    outline: none;
+    border-color: #104b47;
+    box-shadow: 0 0 0 2px rgba(16, 75, 71, 0.15);
+}
+
+
+/* Dokumen belum lengkap */
+
+.input-spj-dokumen:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* Nominal tidak valid */
+
+.input-spj-dokumen[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+
+/* Tampilan subtotal belanja */
+
+.ringkasan-dokumen td:nth-child(5) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #104b47;
+}
