@@ -313,6 +313,7 @@ function hitungTotalBelanja() {
 
     // Menghitung selisih SPJ
     hitungRekonsiliasi(totalBelanjaSen);
+    perbaruiRingkasanDokumen();
 
 }
 
@@ -974,6 +975,162 @@ tombolNavigasi.forEach(function (tombol) {
 
 });
 
+
+// =====================================
+// PELAJARAN 20B.1
+// PENGELOMPOKAN DOKUMEN BELANJA
+// =====================================
+
+
+// Fungsi membuat kelompok dokumen
+
+function buatKelompokDokumen() {
+
+    const kelompok = new Map();
+
+    // Membaca seluruh rincian barang
+
+    for (const baris of tabelPenerimaan.rows) {
+
+        const surat =
+            baris.cells[7].textContent.trim();
+
+        const faktur =
+            baris.cells[8].textContent.trim();
+
+        const totalSen =
+            Number(baris.dataset.totalSen);
+
+
+        // Membuat identitas kelompok dokumen
+
+        const kunci = faktur
+            ? JSON.stringify([surat, faktur])
+            : "tanpa-faktur";
+
+
+        // Membuat kelompok jika belum tersedia
+
+        if (!kelompok.has(kunci)) {
+
+            kelompok.set(kunci, {
+
+                nomorSurat: faktur
+                    ? surat
+                    : "—",
+
+                dokumenFaktur: faktur
+                    || "Belum memiliki faktur",
+
+                jumlahRincian: 0,
+
+                totalSen: 0
+
+            });
+
+        }
+
+
+        // Mengambil kelompok yang sudah dibuat
+
+        const dokumen = kelompok.get(kunci);
+
+
+        // Menghitung jumlah rincian barang
+
+        dokumen.jumlahRincian++;
+
+
+        // Menjumlahkan nilai belanja
+
+        dokumen.totalSen += totalSen;
+
+    }
+
+    return kelompok;
+
+}
+
+
+// =====================================
+// MENAMPILKAN RINGKASAN DOKUMEN
+// =====================================
+
+function perbaruiRingkasanDokumen() {
+
+    const tabelDokumen =
+        document.getElementById(
+            "ringkasan-dokumen"
+        );
+
+
+    // Memastikan tabel tersedia
+
+    if (!tabelDokumen) {
+
+        return;
+
+    }
+
+
+    // Mengosongkan tampilan ringkasan sebelumnya
+
+    tabelDokumen.replaceChildren();
+
+
+    // Mengambil kelompok dokumen
+
+    const kelompok = buatKelompokDokumen();
+
+    let nomor = 1;
+
+
+    // Menampilkan setiap kelompok
+
+    for (const dokumen of kelompok.values()) {
+
+        const baris = tabelDokumen.insertRow();
+
+        baris.insertCell().textContent =
+            nomor;
+
+        baris.insertCell().textContent =
+            dokumen.nomorSurat || "—";
+
+        baris.insertCell().textContent =
+            dokumen.dokumenFaktur;
+
+        baris.insertCell().textContent =
+            dokumen.jumlahRincian;
+
+        baris.insertCell().textContent =
+            Number.isSafeInteger(dokumen.totalSen)
+                ? formatRupiah(
+                    dokumen.totalSen, true
+                )
+                : "Nilai tidak valid";
+
+        nomor++;
+
+    }
+
+
+    // Menampilkan keterangan jika belum ada data
+
+    if (kelompok.size === 0) {
+
+        const baris = tabelDokumen.insertRow();
+
+        const kolom = baris.insertCell();
+
+        kolom.colSpan = 5;
+
+        kolom.textContent =
+            "Belum ada dokumen belanja.";
+
+    }
+
+}
 
 // =====================================
 // HALAMAN AWAL APLIKASI
