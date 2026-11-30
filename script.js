@@ -275,6 +275,7 @@ function hitungTotalBelanja() {
 
     // Memperbarui ringkasan dokumen
     perbaruiRingkasanDokumen();
+    perbaruiFilerBelanja();
 
 }
 
@@ -1350,3 +1351,300 @@ hitungTotalBelanja();
 
 // Menampilkan halaman awal
 tampilkanHalaman("halaman-dashboard");
+
+// =====================================
+// 13. PENCARIAN DAN FILTER TRANSAKSI
+// PELAJARAN 20C
+// =====================================
+
+
+// Fungsi menjalankan pencarian dan filter
+
+function perbaruiFilterBelanja() {
+
+    // Mengambil elemen pencarian
+
+    const kolomCari =
+        document.getElementById("cari-belanja");
+
+    const tanggalAwal =
+        document.getElementById("filter-tanggal-awal");
+
+    const tanggalAkhir =
+        document.getElementById("filter-tanggal-akhir");
+
+    const jumlahHasil =
+        document.getElementById("jumlah-hasil-filter");
+
+    const totalHasil =
+        document.getElementById("total-hasil-filter");
+
+
+    // Memastikan seluruh elemen tersedia
+
+    if (!kolomCari ||
+        !tanggalAwal ||
+        !tanggalAkhir ||
+        !jumlahHasil ||
+        !totalHasil) {
+
+        return;
+
+    }
+
+
+    // Membaca kata kunci pencarian
+
+    const kataKunci =
+        kolomCari.value.trim().toLowerCase();
+
+
+    // Membaca rentang tanggal
+
+    const mulai = tanggalAwal.value;
+
+    const selesai = tanggalAkhir.value;
+
+
+    // Menghitung jumlah data
+
+    let jumlahTampil = 0;
+
+    let totalFilterSen = 0;
+
+    const jumlahSemua =
+        tabelPenerimaan.rows.length;
+
+
+    // Memeriksa rentang tanggal
+
+    if (mulai && selesai && mulai > selesai) {
+
+        for (const baris of tabelPenerimaan.rows) {
+
+            baris.hidden = true;
+
+        }
+
+        jumlahHasil.textContent =
+            "Tanggal awal tidak boleh melebihi tanggal akhir.";
+
+        totalHasil.textContent = "—";
+
+        return;
+
+    }
+
+
+    // Membaca seluruh baris penerimaan barang
+
+    for (const baris of tabelPenerimaan.rows) {
+
+
+        // Mengambil data dari tabel
+
+        const namaBarang =
+            baris.cells[1].textContent;
+
+        const tanggal =
+            baris.cells[2].textContent;
+
+        const satuan =
+            baris.cells[3].textContent;
+
+        const surat =
+            baris.cells[7].textContent;
+
+        const faktur =
+            baris.cells[8].textContent;
+
+        const dasar =
+            baris.cells[9].textContent;
+
+        const keterangan =
+            baris.cells[10].textContent;
+
+
+        // Menggabungkan data pencarian
+
+        const teksPencarian = [
+
+            namaBarang,
+            tanggal,
+            satuan,
+            surat,
+            faktur,
+            dasar,
+            keterangan
+
+        ].join(" ").toLowerCase();
+
+
+        // Memeriksa kesesuaian kata kunci
+
+        const cocokKata =
+            teksPencarian.includes(kataKunci);
+
+
+        // Memeriksa tanggal awal
+
+        const cocokTanggalAwal =
+            !mulai || tanggal >= mulai;
+
+
+        // Memeriksa tanggal akhir
+
+        const cocokTanggalAkhir =
+            !selesai || tanggal <= selesai;
+
+
+        // Menggabungkan seluruh kondisi
+
+        const cocok =
+            cocokKata &&
+            cocokTanggalAwal &&
+            cocokTanggalAkhir;
+
+
+        // Menampilkan atau menyembunyikan baris
+
+        baris.hidden = !cocok;
+
+
+        // Menghitung hasil pencarian
+
+        if (cocok) {
+
+            jumlahTampil++;
+
+            totalFilterSen +=
+                Number(baris.dataset.totalSen);
+
+        }
+
+    }
+
+
+    // Menampilkan informasi hasil pencarian
+
+    if (jumlahTampil === 0) {
+
+        jumlahHasil.textContent =
+            "Tidak ditemukan transaksi yang sesuai.";
+
+    } else {
+
+        jumlahHasil.textContent =
+            "Menampilkan " +
+            jumlahTampil +
+            " dari " +
+            jumlahSemua +
+            " rincian barang";
+
+    }
+
+
+    // Menampilkan total hasil pencarian
+
+    totalHasil.textContent =
+        Number.isSafeInteger(totalFilterSen)
+            ? formatRupiah(totalFilterSen, true)
+            : "Nilai tidak valid";
+
+}
+
+
+// =====================================
+// MENGOSONGKAN FILTER TRANSAKSI
+// =====================================
+
+function resetFilterBelanja() {
+
+    document.getElementById(
+        "cari-belanja"
+    ).value = "";
+
+    document.getElementById(
+        "filter-tanggal-awal"
+    ).value = "";
+
+    document.getElementById(
+        "filter-tanggal-akhir"
+    ).value = "";
+
+    perbaruiFilterBelanja();
+
+}
+
+
+// =====================================
+// MENGAKTIFKAN PENCARIAN DAN FILTER
+// =====================================
+
+const inputCariBelanja =
+    document.getElementById("cari-belanja");
+
+const inputTanggalAwal =
+    document.getElementById("filter-tanggal-awal");
+
+const inputTanggalAkhir =
+    document.getElementById("filter-tanggal-akhir");
+
+const tombolResetFilter =
+    document.getElementById("reset-filter-belanja");
+
+
+if (inputCariBelanja &&
+    inputTanggalAwal &&
+    inputTanggalAkhir &&
+    tombolResetFilter) {
+
+    // Pencarian otomatis saat mengetik
+
+    inputCariBelanja.addEventListener(
+
+        "input",
+
+        perbaruiFilterBelanja
+
+    );
+
+
+    // Filter tanggal awal
+
+    inputTanggalAwal.addEventListener(
+
+        "change",
+
+        perbaruiFilterBelanja
+
+    );
+
+
+    // Filter tanggal akhir
+
+    inputTanggalAkhir.addEventListener(
+
+        "change",
+
+        perbaruiFilterBelanja
+
+    );
+
+
+    // Tombol reset filter
+
+    tombolResetFilter.addEventListener(
+
+        "click",
+
+        resetFilterBelanja
+
+    );
+
+
+    // Menampilkan kondisi awal
+
+    perbaruiFilterBelanja();
+
+}
