@@ -2841,3 +2841,310 @@ if (tombolLihatSemuaTransaksi) {
 // Menampilkan transaksi pertama kali
 
 perbaruiTransaksiTerbaru();
+
+// =====================================
+// 19. PAGINATION TABEL TRANSAKSI
+// UI.08C.2
+// =====================================
+
+(function () {
+
+    // 01. Mengambil elemen HTML
+
+    const tabel = document.getElementById(
+        "daftar-penerimaan"
+    );
+
+    const pilihanJumlah =
+        document.getElementById(
+            "jumlah-data-halaman"
+        );
+
+    const informasi =
+        document.getElementById(
+            "informasi-pagination"
+        );
+
+    const nomorHalaman =
+        document.getElementById(
+            "nomor-halaman-aktif"
+        );
+
+    const tombolSebelumnya =
+        document.getElementById(
+            "halaman-sebelumnya"
+        );
+
+    const tombolSelanjutnya =
+        document.getElementById(
+            "halaman-selanjutnya"
+        );
+
+
+    // 02. Memastikan elemen tersedia
+
+    if (!tabel ||
+        !pilihanJumlah ||
+        !informasi ||
+        !nomorHalaman ||
+        !tombolSebelumnya ||
+        !tombolSelanjutnya) {
+
+        console.warn(
+            "Elemen pagination belum lengkap."
+        );
+
+        return;
+
+    }
+
+
+    // 03. Menentukan halaman awal
+
+    let halamanAktif = 1;
+
+
+    // 04. Fungsi memperbarui pagination
+
+    function perbaruiPagination() {
+
+        // Membaca jumlah data per halaman
+
+        const pilihan =
+            Number(pilihanJumlah.value);
+
+        const batas =
+            Number.isSafeInteger(pilihan)
+            && pilihan > 0
+
+                ? pilihan
+
+                : 10;
+
+
+        // Mengambil seluruh baris transaksi
+
+        const semuaBaris =
+            Array.from(tabel.rows);
+
+
+        // Mengambil baris hasil pencarian
+        // tanpa mengganggu filter lama
+
+        const hasilFilter =
+            semuaBaris.filter(function (baris) {
+
+                return !baris.hidden;
+
+            });
+
+
+        // Menghitung jumlah hasil filter
+
+        const jumlahData =
+            hasilFilter.length;
+
+
+        // Menghitung total halaman
+
+        const totalHalaman =
+            Math.ceil(jumlahData / batas);
+
+
+        // Memastikan halaman masih valid
+
+        halamanAktif = Math.max(
+
+            1,
+
+            Math.min(
+                halamanAktif,
+                Math.max(1, totalHalaman)
+            )
+
+        );
+
+
+        // Menghitung batas awal dan akhir
+
+        const awal =
+            (halamanAktif - 1) * batas;
+
+        const akhir =
+            Math.min(
+                awal + batas,
+                jumlahData
+            );
+
+
+        // Menentukan baris halaman aktif
+
+        const barisAktif = new Set(
+
+            hasilFilter.slice(awal, akhir)
+
+        );
+
+
+        // Menampilkan baris halaman aktif
+        // menggunakan class khusus
+
+        for (const baris of semuaBaris) {
+
+            baris.classList.toggle(
+
+                "pagination-tersembunyi",
+
+                !baris.hidden &&
+                !barisAktif.has(baris)
+
+            );
+
+        }
+
+
+        // Menampilkan informasi pagination
+
+        if (jumlahData === 0) {
+
+            informasi.textContent =
+                "Menampilkan 0 rincian barang";
+
+            nomorHalaman.textContent =
+                "0 / 0";
+
+        } else {
+
+            informasi.textContent =
+
+                "Menampilkan " +
+
+                (awal + 1) +
+
+                "–" +
+
+                akhir +
+
+                " dari " +
+
+                jumlahData +
+
+                " rincian barang";
+
+            nomorHalaman.textContent =
+
+                halamanAktif +
+
+                " / " +
+
+                totalHalaman;
+
+        }
+
+
+        // Mengatur kondisi tombol
+
+        tombolSebelumnya.disabled =
+            halamanAktif <= 1;
+
+        tombolSelanjutnya.disabled =
+            halamanAktif >= totalHalaman;
+
+    }
+
+
+    // 05. Mengubah jumlah data per halaman
+
+    pilihanJumlah.addEventListener(
+
+        "change",
+
+        function () {
+
+            halamanAktif = 1;
+
+            perbaruiPagination();
+
+        }
+
+    );
+
+
+    // 06. Tombol halaman sebelumnya
+
+    tombolSebelumnya.addEventListener(
+
+        "click",
+
+        function () {
+
+            if (halamanAktif > 1) {
+
+                halamanAktif--;
+
+                perbaruiPagination();
+
+            }
+
+        }
+
+    );
+
+
+    // 07. Tombol halaman selanjutnya
+
+    tombolSelanjutnya.addEventListener(
+
+        "click",
+
+        function () {
+
+            halamanAktif++;
+
+            perbaruiPagination();
+
+        }
+
+    );
+
+
+    // 08. Memantau perubahan tabel
+    // Simpan, Edit, Hapus dan Filter
+
+    const pemantauTabel =
+        new MutationObserver(function () {
+
+            halamanAktif = 1;
+
+            perbaruiPagination();
+
+        });
+
+
+    // Memantau perubahan data dan filter
+
+    pemantauTabel.observe(tabel, {
+
+        childList: true,
+
+        subtree: true,
+
+        characterData: true,
+
+        attributes: true,
+
+        attributeFilter: ["hidden"]
+
+    });
+
+
+    // 09. Menjalankan pagination pertama kali
+
+    perbaruiPagination();
+
+
+    console.log(
+        "Pagination transaksi berhasil diaktifkan."
+    );
+
+})();
