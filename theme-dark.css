@@ -1,0 +1,684 @@
+
+/* =====================================
+   SIMPERSEDIAAN
+   DARK MODERN INVENTORY DESIGN
+   PELAJARAN UI.01
+   ===================================== */
+
+
+/* 01. DESIGN SYSTEM */
+
+:root {
+
+    --dark-background: #131b24;
+    --dark-surface: #1b2933;
+    --dark-elevated: #23323d;
+    --dark-border: #2e414b;
+
+    --primary: #35d57c;
+    --primary-hover: #28b968;
+
+    --accent-lime: #b7eb52;
+    --accent-yellow: #f5db48;
+    --accent-red: #f05283;
+    --accent-blue: #60a5fa;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #9aadb8;
+
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --radius-large: 16px;
+
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+
+}
+
+
+/* 02. BACKGROUND UTAMA */
+
+body {
+
+    margin: 0;
+    padding: 24px 32px;
+
+    background-color: var(--dark-background);
+
+    color: var(--text-primary);
+
+    font-family: var(--font-body);
+
+    font-size: 14px;
+
+    min-height: 100vh;
+
+}
+
+
+/* 03. HEADER APLIKASI */
+
+.app-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 12px 0 24px;
+
+    border-bottom: 1px solid var(--dark-border);
+
+    margin-bottom: 20px;
+
+}
+
+
+.app-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.brand-icon {
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background-color: var(--primary);
+
+    color: var(--dark-background);
+
+    border-radius: 12px;
+
+    font-family: var(--font-heading);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+}
+
+
+.app-brand h1 {
+
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-size: 24px;
+
+    text-align: left;
+
+    letter-spacing: -1px;
+
+}
+
+
+.app-brand h1 span {
+
+    color: var(--primary);
+
+}
+
+
+.app-brand p {
+
+    margin: 3px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    letter-spacing: 0.6px;
+
+}
+
+
+.app-info {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+/* 04. LAYOUT UTAMA */
+
+.layout {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+
+}
+
+
+.sidebar {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 0;
+
+}
+
+
+.sidebar > h2 {
+
+    display: none;
+
+}
+
+
+/* 05. NAVIGASI HORIZONTAL */
+
+.sidebar .menu-navigasi {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    padding: 5px 0 12px;
+
+    margin: 0;
+
+}
+
+
+.sidebar .menu-navigasi li {
+
+    flex-shrink: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 30px;
+
+    transform: none;
+
+}
+
+
+.sidebar .menu-navigasi button {
+
+    width: auto;
+
+    padding: 10px 16px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    color: var(--text-secondary);
+
+    background-color: transparent;
+
+    white-space: nowrap;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition: 0.2s ease;
+
+}
+
+
+.sidebar .menu-navigasi li:hover {
+
+    transform: none;
+
+    background-color: var(--dark-elevated);
+
+}
+
+
+.sidebar .menu-navigasi button:hover {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-primary);
+
+}
+
+
+.sidebar .menu-navigasi li.menu-aktif {
+
+    background-color: var(--dark-elevated);
+
+    border-color: var(--primary);
+
+}
+
+
+.sidebar .menu-navigasi li.menu-aktif button {
+
+    color: var(--primary);
+
+    background-color: transparent;
+
+    border: none;
+
+    font-weight: 600;
+
+}
+
+
+.sidebar .menu-navigasi button:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: -3px;
+
+}
+
+
+/* 06. AREA KONTEN */
+
+.konten {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 0;
+
+    background-color: transparent;
+
+    border-radius: 0;
+
+}
+
+
+.halaman {
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+
+.halaman[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* 07. DASHBOARD */
+
+#halaman-dashboard {
+
+    color-scheme: dark;
+
+}
+
+
+#halaman-dashboard h2 {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 26px;
+
+    margin-top: 0;
+
+}
+
+
+#halaman-dashboard > p {
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+
+/* 08. PILIHAN PERIODE */
+
+#halaman-dashboard .periode {
+
+    gap: 15px;
+
+    margin: 24px 0;
+
+}
+
+
+#halaman-dashboard .pilihan-periode label {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+#halaman-dashboard .pilihan-periode select {
+
+    background-color: var(--dark-surface);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: var(--radius-medium);
+
+    padding: 10px 15px;
+
+    font-size: 13px;
+
+}
+
+
+/* 09. KARTU STATISTIK */
+
+#halaman-dashboard .kartu-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+
+#halaman-dashboard .kartu {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-left: 3px solid var(--primary);
+
+    border-radius: var(--radius-large);
+
+    padding: 24px;
+
+    min-height: 130px;
+
+    transition: 0.2s ease;
+
+}
+
+
+#halaman-dashboard .kartu:hover {
+
+    background-color: var(--dark-elevated);
+
+    transform: translateY(-3px);
+
+}
+
+
+#halaman-dashboard .kartu h3 {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.4px;
+
+}
+
+
+#halaman-dashboard .kartu p {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    margin: 18px 0 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+#halaman-dashboard .kartu:nth-child(2) {
+
+    border-left-color: var(--accent-lime);
+
+}
+
+
+#halaman-dashboard .kartu:nth-child(3) {
+
+    border-left-color: var(--accent-yellow);
+
+}
+
+
+#halaman-dashboard .kartu:nth-child(4) {
+
+    border-left-color: var(--accent-blue);
+
+}
+
+
+/* 10. TABEL DASHBOARD */
+
+#halaman-dashboard .tabel-persediaan {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: var(--radius-large);
+
+    padding: 20px;
+
+    margin-top: 24px;
+
+    overflow-x: auto;
+
+}
+
+
+#halaman-dashboard .tabel-persediaan h2 {
+
+    font-size: 18px;
+
+}
+
+
+#halaman-dashboard .tabel-persediaan table {
+
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+
+#halaman-dashboard .tabel-persediaan th {
+
+    padding: 14px;
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-secondary);
+
+    border-bottom: 1px solid var(--dark-border);
+
+}
+
+
+#halaman-dashboard .tabel-persediaan td {
+
+    padding: 14px;
+
+    color: var(--text-primary);
+
+    border-bottom: 1px solid var(--dark-border);
+
+}
+
+
+#halaman-dashboard tbody tr:nth-child(even) {
+
+    background-color: var(--dark-elevated);
+
+}
+
+
+#halaman-dashboard tbody tr:hover {
+
+    background-color: #2c404b;
+
+}
+
+
+#halaman-dashboard .tabel-persediaan p {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+/* 11. HALAMAN LAIN
+   Dipertahankan terang untuk sementara */
+
+.konten > .halaman:not(#halaman-dashboard) {
+
+    background-color: #ffffff;
+
+    color: #334155;
+
+    padding: 24px;
+
+    border-radius: var(--radius-large);
+
+    color-scheme: light;
+
+}
+
+
+/* 12. FOOTER */
+
+body > hr {
+
+    background-color: var(--dark-border);
+
+}
+
+
+body > p {
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+
+    #halaman-dashboard .kartu-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 15px;
+
+    }
+
+    .app-brand h1 {
+
+        font-size: 20px;
+
+    }
+
+    #halaman-dashboard .kartu-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #halaman-dashboard .kartu {
+
+        padding: 20px;
+
+    }
+
+    .konten > .halaman:not(#halaman-dashboard) {
+
+        padding: 12px;
+
+    }
+
+}
