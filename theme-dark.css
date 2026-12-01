@@ -2036,3 +2036,706 @@ body > p {
     }
 
 }
+
+/* =====================================
+   UI.08A
+   MODERN FORMS & TABLES
+   DARK THEME LAPORAN BELANJA
+   ===================================== */
+
+
+/* 01. HALAMAN LAPORAN BELANJA */
+
+.konten > #halaman-belanja.halaman {
+
+    background-color: transparent;
+    color: var(--text-primary);
+
+    padding: 0;
+
+    color-scheme: dark;
+
+}
+
+
+/* 02. JUDUL DAN SUBJUDUL */
+
+#halaman-belanja
+:is(h2, h3, h4):not(.laporan-belanja *) {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-weight: 700;
+
+}
+
+
+/* 03. PANEL UTAMA */
+
+#halaman-belanja .form-persediaan,
+
+#halaman-belanja .tabel-persediaan,
+
+#halaman-belanja .ringkasan-dokumen,
+
+#halaman-belanja .rekonsiliasi,
+
+#halaman-belanja .rekonsiliasi-belanja,
+
+#halaman-belanja .filter-belanja {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    margin-bottom: 24px;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* 04. FORMULIR PENERIMAAN BARANG */
+
+#halaman-belanja .form-grid {
+
+    gap: 20px;
+
+}
+
+
+#halaman-belanja .form-group {
+
+    min-width: 0;
+
+}
+
+
+#halaman-belanja label {
+
+    color: var(--text-secondary);
+
+    font-family: var(--font-body);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+/* 05. INPUT, SELECT DAN TEXTAREA */
+
+#halaman-belanja input,
+
+#halaman-belanja select,
+
+#halaman-belanja textarea {
+
+    background-color: var(--dark-background);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 9px;
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    padding: 13px 15px;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+
+}
+
+
+/* Placeholder input */
+
+#halaman-belanja input::placeholder,
+
+#halaman-belanja textarea::placeholder {
+
+    color: var(--text-secondary);
+
+    opacity: 0.75;
+
+}
+
+
+/* Efek input ketika dipilih */
+
+#halaman-belanja input:focus,
+
+#halaman-belanja select:focus,
+
+#halaman-belanja textarea:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px
+        rgba(53, 213, 124, 0.12);
+
+}
+
+
+/* Pilihan dropdown */
+
+#halaman-belanja select option {
+
+    background-color: var(--dark-surface);
+
+    color: var(--text-primary);
+
+}
+
+
+/* Input yang dinonaktifkan */
+
+#halaman-belanja input:disabled {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+}
+
+
+/* 06. JUMLAH HARGA OTOMATIS */
+
+#halaman-belanja #total {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    border-color: var(--dark-border);
+
+}
+
+
+/* 07. TOMBOL SIMPAN */
+
+#halaman-belanja .tombol-simpan {
+
+    background-color: var(--primary);
+
+    color: var(--dark-background);
+
+    border: 1px solid var(--primary);
+
+    border-radius: 9px;
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    padding: 12px 24px;
+
+    cursor: pointer;
+
+}
+
+
+#halaman-belanja .tombol-simpan:hover {
+
+    background-color: var(--primary-hover);
+
+    border-color: var(--primary-hover);
+
+}
+
+
+/* 08. TOMBOL RESET */
+
+#halaman-belanja .tombol-reset,
+
+#halaman-belanja #reset-filter-belanja {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-family: var(--font-body);
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+}
+
+
+#halaman-belanja .tombol-reset:hover,
+
+#halaman-belanja #reset-filter-belanja:hover {
+
+    background-color: #344852;
+
+}
+
+
+/* 09. PANEL PENCARIAN */
+
+#halaman-belanja .informasi-filter {
+
+    background-color: var(--dark-elevated);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 9px;
+
+}
+
+
+#halaman-belanja .informasi-filter p {
+
+    color: var(--text-secondary);
+
+}
+
+
+#halaman-belanja #total-hasil-filter {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+
+/* 10. TABEL DATA BELANJA
+   Pratinjau laporan tidak ikut diubah */
+
+#halaman-belanja
+table:not(.laporan-belanja table) {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: var(--dark-surface);
+
+    font-size: 12px;
+
+}
+
+
+#halaman-belanja
+table:not(.laporan-belanja table) th {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-secondary);
+
+    border-color: var(--dark-border);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    padding: 14px 12px;
+
+    vertical-align: middle;
+
+}
+
+
+#halaman-belanja
+table:not(.laporan-belanja table) td {
+
+    color: var(--text-primary);
+
+    border-color: var(--dark-border);
+
+    padding: 14px 12px;
+
+    vertical-align: middle;
+
+}
+
+
+/* Warna baris bergantian */
+
+#halaman-belanja
+table:not(.laporan-belanja table)
+tbody tr {
+
+    background-color: var(--dark-surface);
+
+}
+
+
+#halaman-belanja
+table:not(.laporan-belanja table)
+tbody tr:nth-child(even) {
+
+    background-color: var(--dark-elevated);
+
+}
+
+
+/* Efek hover pada tabel */
+
+#halaman-belanja
+table:not(.laporan-belanja table)
+tbody tr:hover {
+
+    background-color: #293d47;
+
+}
+
+
+/* Mempertahankan fungsi pencarian */
+
+#daftar-penerimaan tr[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* 11. TOTAL BELANJA */
+
+#halaman-belanja
+table:not(.laporan-belanja table)
+tfoot td {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    border-top: 2px solid var(--dark-border);
+
+}
+
+
+#halaman-belanja #total-belanja {
+
+    color: var(--primary);
+
+    white-space: nowrap;
+
+    text-align: right;
+
+}
+
+
+/* 12. TOMBOL EDIT */
+
+#halaman-belanja .tombol-edit {
+
+    color: #60a5fa;
+
+    background-color:
+        rgba(96, 165, 250, 0.12);
+
+    border: 1px solid
+        rgba(96, 165, 250, 0.35);
+
+    border-radius: 7px;
+
+    padding: 8px 14px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+#halaman-belanja .tombol-edit:hover {
+
+    background-color: #60a5fa;
+
+    color: var(--dark-background);
+
+}
+
+
+/* 13. TOMBOL HAPUS */
+
+#halaman-belanja .tombol-hapus {
+
+    color: #f05283;
+
+    background-color:
+        rgba(240, 82, 131, 0.12);
+
+    border: 1px solid
+        rgba(240, 82, 131, 0.35);
+
+    border-radius: 7px;
+
+    padding: 8px 14px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+#halaman-belanja .tombol-hapus:hover {
+
+    background-color: #f05283;
+
+    color: var(--dark-background);
+
+}
+
+
+/* Jarak tombol aksi */
+
+#daftar-penerimaan .tombol-edit,
+
+#daftar-penerimaan .tombol-hapus {
+
+    margin: 3px;
+
+}
+
+
+/* 14. NOMINAL SPJ PER DOKUMEN */
+
+#halaman-belanja .input-spj-dokumen {
+
+    background-color: var(--dark-background);
+
+    color: var(--text-primary);
+
+    text-align: right;
+
+    font-weight: 600;
+
+    border: 1px solid var(--dark-border);
+
+}
+
+
+/* 15. STATUS VALIDASI SPJ */
+
+#halaman-belanja
+.ringkasan-dokumen td.status-sesuai {
+
+    background-color:
+        rgba(53, 213, 124, 0.12);
+
+    color: #35d57c;
+
+    font-weight: 600;
+
+}
+
+
+#halaman-belanja
+.ringkasan-dokumen td.status-selisih {
+
+    background-color:
+        rgba(240, 82, 131, 0.12);
+
+    color: #f05283;
+
+    font-weight: 600;
+
+}
+
+
+#halaman-belanja
+.ringkasan-dokumen td.status-netral {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-secondary);
+
+}
+
+
+/* 16. REKONSILIASI BELANJA */
+
+#halaman-belanja #selisih-belanja {
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+}
+
+
+#halaman-belanja #status-belanja {
+
+    display: inline-block;
+
+    background-color: #f1f5f9;
+
+    border-radius: 6px;
+
+    padding: 6px 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* Wadah informasi rekonsiliasi */
+
+#halaman-belanja
+:is(.rekonsiliasi, .rekonsiliasi-belanja)
+div:has(> #selisih-belanja),
+
+#halaman-belanja
+:is(.rekonsiliasi, .rekonsiliasi-belanja)
+div:has(> #status-belanja) {
+
+    background-color: var(--dark-elevated);
+
+    color: var(--text-primary);
+
+    border-color: var(--primary);
+
+}
+
+
+/* 17. KETERANGAN PANEL */
+
+#halaman-belanja
+:is(.ringkasan-dokumen, .filter-belanja)
+p {
+
+    color: var(--text-secondary);
+
+}
+
+
+/* 18. PRATINJAU LAPORAN
+   Tetap terang untuk dokumen resmi */
+
+#halaman-belanja .laporan-belanja {
+
+    background-color: #ffffff;
+
+    color: #334155;
+
+    color-scheme: light;
+
+    border-radius: 12px;
+
+}
+
+
+/* 19. SCROLL HORIZONTAL TABEL */
+
+#halaman-belanja .tabel-persediaan,
+
+#halaman-belanja .ringkasan-dokumen {
+
+    overflow-x: auto;
+
+}
+
+
+#halaman-belanja {
+
+    scrollbar-color: #344852 #131b24;
+
+    scrollbar-width: thin;
+
+}
+
+
+/* 20. FOKUS NAVIGASI KEYBOARD */
+
+#halaman-belanja button:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 21. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    #halaman-belanja .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #halaman-belanja .form-persediaan,
+
+    #halaman-belanja .tabel-persediaan,
+
+    #halaman-belanja .ringkasan-dokumen,
+
+    #halaman-belanja .rekonsiliasi,
+
+    #halaman-belanja .rekonsiliasi-belanja,
+
+    #halaman-belanja .filter-belanja {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* 22. AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #halaman-belanja input,
+
+    #halaman-belanja select,
+
+    #halaman-belanja textarea,
+
+    #halaman-belanja button {
+
+        transition: none;
+
+    }
+
+}
