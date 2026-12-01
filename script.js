@@ -2103,7 +2103,8 @@ function perbaruiGrafikSPJ() {
           "belum mengikuti pilihan periode.";
     // Memperbarui kartu statistik
 perbaruiKartuDashboard(kelompok, jumlah);
-
+perbaruiGrafikBelanjaBulanan();
+    
 }
 
 // Menjalankan grafik pertama kali
@@ -2176,3 +2177,389 @@ function perbaruiKartuDashboard(kelompok, jumlah) {
     }
 
 }
+
+// =====================================
+// 17. GRAFIK BELANJA BULANAN
+// UI.06
+// =====================================
+
+function perbaruiGrafikBelanjaBulanan() {
+
+    // Mengambil elemen HTML
+
+    const wadah = document.getElementById(
+        "batang-belanja-bulanan"
+    );
+
+    const skala = document.getElementById(
+        "skala-grafik-belanja"
+    );
+
+    const pilihanTahun =
+        document.getElementById("tahun");
+
+    if (!wadah || !skala || !pilihanTahun) {
+        return;
+    }
+
+
+    // Daftar nama bulan
+
+    const bulanLengkap = [
+
+        "Januari", "Februari", "Maret",
+        "April", "Mei", "Juni",
+        "Juli", "Agustus", "September",
+        "Oktober", "November", "Desember"
+
+    ];
+
+    const bulanSingkat = [
+
+        "Jan", "Feb", "Mar", "Apr",
+        "Mei", "Jun", "Jul", "Agu",
+        "Sep", "Okt", "Nov", "Des"
+
+    ];
+
+
+    // Membaca pilihan tahun
+
+    const tahun = pilihanTahun.value;
+
+
+    // Menyiapkan data 12 bulan
+
+    const totalBulanan =
+        Array(12).fill(0);
+
+    const jumlahBulanan =
+        Array(12).fill(0);
+
+    let dataValid = true;
+
+
+    // Membaca seluruh transaksi
+
+    for (const baris of tabelPenerimaan.rows) {
+
+        const tanggal =
+            baris.cells[2].textContent.trim();
+
+        const bagian = tanggal.split("-");
+
+        const tahunBarang = bagian[0];
+
+        const bulanBarang =
+            Number(bagian[1]) - 1;
+
+        const totalSen =
+            Number(baris.dataset.totalSen);
+
+
+        // Memeriksa tahun transaksi
+
+        if (tahunBarang !== tahun) {
+            continue;
+        }
+
+
+        // Memeriksa data transaksi
+
+        if (!Number.isInteger(bulanBarang) ||
+            bulanBarang < 0 ||
+            bulanBarang > 11 ||
+            !Number.isSafeInteger(totalSen) ||
+            totalSen < 0) {
+
+            dataValid = false;
+            continue;
+
+        }
+
+
+        // Menghitung belanja per bulan
+
+        totalBulanan[bulanBarang] += totalSen;
+
+        jumlahBulanan[bulanBarang]++;
+
+    }
+
+
+    // Menghitung total tahunan
+
+    const totalTahunan =
+        totalBulanan.reduce(
+            (a, b) => a + b, 0
+        );
+
+
+    // Membersihkan grafik sebelumnya
+
+    wadah.replaceChildren();
+
+    skala.replaceChildren();
+
+
+    // Menampilkan tahun grafik
+
+    document.getElementById(
+        "tahun-grafik-belanja"
+    ).textContent = "TAHUN " + tahun;
+
+
+    // Menangani nilai yang tidak valid
+
+    if (!dataValid ||
+        !Number.isSafeInteger(totalTahunan)) {
+
+        document.getElementById(
+            "total-belanja-tahunan"
+        ).textContent = "Nilai tidak valid";
+
+        document.getElementById(
+            "nama-bulan-grafik"
+        ).textContent = "Data bermasalah";
+
+        document.getElementById(
+            "nominal-bulan-grafik"
+        ).textContent = "—";
+
+        document.getElementById(
+            "jumlah-transaksi-bulan"
+        ).textContent = "—";
+
+        document.getElementById(
+            "catatan-grafik-belanja"
+        ).textContent =
+            "Periksa kembali data transaksi.";
+
+        return;
+
+    }
+
+
+    // Menampilkan total tahunan
+
+    document.getElementById(
+        "total-belanja-tahunan"
+    ).textContent =
+        formatRupiah(totalTahunan, true);
+
+
+    // Menentukan skala maksimum grafik
+
+    const maksimum =
+        Math.max(...totalBulanan);
+
+    const batasGrafik = maksimum || 100;
+
+
+    // Membuat angka skala grafik
+
+    for (let i = 4; i >= 0; i--) {
+
+        const nilai =
+            batasGrafik * i / 4 / 100;
+
+        const teks = document.createElement(
+            "span"
+        );
+
+        teks.textContent =
+            nilai.toLocaleString("id-ID", {
+
+                notation: "compact",
+
+                maximumFractionDigits: 1
+
+            });
+
+        skala.appendChild(teks);
+
+    }
+
+
+    // Menampilkan rincian bulan
+
+    function tampilkanRincianBulan(indeks) {
+
+        document.getElementById(
+            "nama-bulan-grafik"
+        ).textContent =
+            bulanLengkap[indeks] + " " + tahun;
+
+
+        document.getElementById(
+            "nominal-bulan-grafik"
+        ).textContent =
+            formatRupiah(
+                totalBulanan[indeks], true
+            );
+
+
+        document.getElementById(
+            "jumlah-transaksi-bulan"
+        ).textContent =
+            jumlahBulanan[indeks] +
+            " rincian barang";
+
+
+        // Memperbarui bulan yang aktif
+
+        wadah.querySelectorAll(
+            ".batang-bulan"
+        ).forEach(function (tombol, i) {
+
+            tombol.classList.toggle(
+                "aktif", i === indeks
+            );
+
+            tombol.setAttribute(
+                "aria-pressed",
+                String(i === indeks)
+            );
+
+        });
+
+    }
+
+
+    // Membuat 12 batang grafik
+
+    for (let i = 0; i < 12; i++) {
+
+        const persentase =
+            totalBulanan[i] /
+            batasGrafik * 100;
+
+
+        // Membuat tombol bulan
+
+        const tombol =
+            document.createElement("button");
+
+        tombol.type = "button";
+
+        tombol.className = "batang-bulan";
+
+        tombol.title =
+            bulanLengkap[i] + ": " +
+            formatRupiah(totalBulanan[i], true);
+
+        tombol.setAttribute(
+            "aria-label",
+            tombol.title
+        );
+
+
+        // Membuat background batang
+
+        const track =
+            document.createElement("div");
+
+        track.className = "batang-track";
+
+
+        // Membuat isi batang
+
+        const isi =
+            document.createElement("div");
+
+        isi.className = "batang-isi";
+
+        isi.style.setProperty(
+
+            "--tinggi",
+
+            persentase + "%"
+
+        );
+
+
+        // Membuat nama bulan
+
+        const label =
+            document.createElement("span");
+
+        label.className = "batang-nama";
+
+        label.textContent =
+            bulanSingkat[i];
+
+
+        // Menggabungkan elemen
+
+        track.appendChild(isi);
+
+        tombol.appendChild(track);
+
+        tombol.appendChild(label);
+
+        wadah.appendChild(tombol);
+
+
+        // Menampilkan rincian saat diklik
+
+        tombol.addEventListener(
+
+            "click",
+
+            function () {
+
+                tampilkanRincianBulan(i);
+
+            }
+
+        );
+
+    }
+
+
+    // Memilih bulan dengan belanja tertinggi
+
+    const bulanAktif =
+        totalBulanan.indexOf(maksimum);
+
+    tampilkanRincianBulan(bulanAktif);
+
+
+    // Menampilkan keterangan grafik
+
+    document.getElementById(
+        "catatan-grafik-belanja"
+    ).textContent = maksimum > 0
+
+        ? "Klik batang grafik untuk melihat " +
+          "nominal belanja setiap bulan."
+
+        : "Belum ada nilai belanja positif " +
+          "pada tahun yang dipilih.";
+
+}
+
+
+// =====================================
+// MENGHUBUNGKAN PILIHAN TAHUN
+// =====================================
+
+const pilihanTahunGrafik =
+    document.getElementById("tahun");
+
+if (pilihanTahunGrafik) {
+
+    pilihanTahunGrafik.addEventListener(
+
+        "change",
+
+        perbaruiGrafikBelanjaBulanan
+
+    );
+
+}
+
+
+// Menampilkan grafik pertama kali
+
+perbaruiGrafikBelanjaBulanan();
