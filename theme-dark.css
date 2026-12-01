@@ -3688,3 +3688,92 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.09A
+   CUSTOM LOGO & BRAND IDENTITY
+   ===================================== */
+
+
+/* 01. WADAH LOGO APLIKASI */
+
+.app-brand .brand-icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    min-width: 54px;
+
+    flex-shrink: 0;
+
+    background-color: #ffffff;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow: 0 4px 12px
+        rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* 02. GAMBAR LOGO */
+
+.app-brand .logo-aplikasi {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    transform: scale(1.65);
+
+}
+
+
+/* 03. IDENTITAS APLIKASI */
+
+.app-brand {
+
+    gap: 14px;
+
+}
+
+
+.app-brand h1 {
+
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+
+}
+
+
+/* 04. RESPONSIVE LOGO */
+
+@media (max-width: 600px) {
+
+    .app-brand .brand-icon {
+
+        width: 44px;
+
+        height: 44px;
+
+        min-width: 44px;
+
+        border-radius: 10px;
+
+    }
+
+}
