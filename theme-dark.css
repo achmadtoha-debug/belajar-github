@@ -1657,3 +1657,382 @@ body > p {
     }
 
 }
+
+/* =====================================
+   UI.07
+   RECENT TRANSACTIONS & DASHBOARD LAYOUT
+   ===================================== */
+
+
+/* 01. Layout dua panel */
+
+.dashboard-panel-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr);
+
+    gap: 20px;
+
+    align-items: stretch;
+
+    margin: 24px 0;
+
+}
+
+
+/* 02. Penyesuaian panel donut chart */
+
+.dashboard-panel-grid .panel-grafik-spj {
+
+    margin: 0;
+
+    min-width: 0;
+
+    padding: 24px;
+
+}
+
+
+.dashboard-panel-grid .grafik-layout {
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+
+}
+
+
+.dashboard-panel-grid .donut-wrapper {
+
+    padding: 5px;
+
+}
+
+
+.dashboard-panel-grid .donut-spj {
+
+    width: 240px;
+
+}
+
+
+/* 03. Panel transaksi terbaru */
+
+.panel-transaksi-terbaru {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* 04. Daftar transaksi */
+
+.daftar-transaksi-terbaru {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    flex: 1;
+
+}
+
+
+/* 05. Setiap kartu transaksi */
+
+.item-transaksi-terbaru {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background-color: var(--dark-elevated);
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    transition: 0.2s ease;
+
+}
+
+
+.item-transaksi-terbaru:hover {
+
+    border-color: var(--primary);
+
+    background-color: #293d47;
+
+}
+
+
+/* 06. Wadah ikon barang */
+
+.ikon-transaksi-terbaru {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    color: var(--primary);
+
+    background-color:
+        rgba(53, 213, 124, 0.12);
+
+}
+
+
+.ikon-transaksi-terbaru svg {
+
+    width: 22px;
+
+    height: 22px;
+
+}
+
+
+/* 07. Informasi transaksi */
+
+.detail-transaksi-terbaru {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.detail-transaksi-terbaru strong {
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.detail-transaksi-terbaru span {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 08. Nominal transaksi */
+
+.nominal-transaksi-terbaru {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* 09. Footer panel */
+
+.footer-transaksi-terbaru {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    border-top: 1px solid var(--dark-border);
+
+    margin-top: 20px;
+
+    padding-top: 18px;
+
+}
+
+
+#info-transaksi-terbaru {
+
+    font-size: 11px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* 10. Tombol lihat semua */
+
+#lihat-semua-transaksi {
+
+    color: var(--primary);
+
+    background-color: transparent;
+
+    border: 1px solid var(--primary);
+
+    border-radius: 8px;
+
+    padding: 9px 14px;
+
+    font-family: var(--font-body);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+#lihat-semua-transaksi:hover {
+
+    background-color: var(--primary);
+
+    color: var(--dark-background);
+
+}
+
+
+#lihat-semua-transaksi:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 11. Kondisi data kosong */
+
+.transaksi-terbaru-kosong {
+
+    text-align: center;
+
+    padding: 35px 15px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+}
+
+
+/* 12. Responsive design */
+
+@media (max-width: 1250px) {
+
+    .dashboard-panel-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .dashboard-panel-grid .grafik-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .panel-transaksi-terbaru,
+
+    .dashboard-panel-grid .panel-grafik-spj {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .item-transaksi-terbaru {
+
+        flex-wrap: wrap;
+
+    }
+
+    .nominal-transaksi-terbaru {
+
+        width: 100%;
+
+        text-align: right;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .item-transaksi-terbaru {
+
+        transition: none;
+
+    }
+
+}
