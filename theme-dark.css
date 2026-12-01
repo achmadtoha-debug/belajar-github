@@ -4561,3 +4561,482 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.09C.3
+   CUSTOM CONFIRMATION DIALOG
+   ===================================== */
+
+
+/* 01. WADAH DIALOG */
+
+.dialog-hapus-barang {
+
+    width: 480px;
+
+    max-width: calc(100vw - 32px);
+
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+
+    padding: 28px;
+
+    overflow-y: auto;
+
+    background-color: #1b2933;
+
+    color: #f8fafc;
+
+    border: 1px solid #344852;
+
+    border-radius: 20px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+
+    font-family: var(--font-body);
+
+}
+
+
+/* 02. DIALOG TERTUTUP */
+
+.dialog-hapus-barang:not([open]) {
+
+    display: none;
+
+}
+
+
+/* 03. BACKGROUND DI BELAKANG DIALOG */
+
+.dialog-hapus-barang::backdrop {
+
+    background-color: rgba(5, 12, 18, 0.75);
+
+    backdrop-filter: blur(4px);
+
+}
+
+
+/* 04. HEADER DIALOG */
+
+.dialog-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* 05. IKON HAPUS */
+
+.dialog-ikon-hapus {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 58px;
+
+    height: 58px;
+
+    color: #f05283;
+
+    background-color:
+        rgba(240, 82, 131, 0.12);
+
+    border: 1px solid
+        rgba(240, 82, 131, 0.25);
+
+    border-radius: 14px;
+
+}
+
+
+.dialog-ikon-hapus svg {
+
+    width: 28px;
+
+    height: 28px;
+
+}
+
+
+/* 06. TOMBOL TUTUP */
+
+.dialog-tutup {
+
+    background: transparent;
+
+    color: #9aadb8;
+
+    border: none;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    padding: 6px 10px;
+
+}
+
+
+.dialog-tutup:hover {
+
+    color: #ffffff;
+
+}
+
+
+/* 07. JUDUL DIALOG */
+
+#judul-dialog-hapus {
+
+    color: #f8fafc;
+
+    font-family: var(--font-heading);
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    margin: 0 0 12px;
+
+}
+
+
+#pesan-dialog-hapus {
+
+    color: #9aadb8;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* 08. PANEL INFORMASI BARANG */
+
+.dialog-detail-barang {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px;
+
+    background-color: #23323d;
+
+    border: 1px solid #344852;
+
+    border-radius: 12px;
+
+}
+
+
+.dialog-detail-barang span {
+
+    color: #9aadb8;
+
+    font-size: 12px;
+
+}
+
+
+.dialog-detail-barang strong {
+
+    color: #f8fafc;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+#dialog-nama-barang {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+}
+
+
+.dialog-detail-barang hr {
+
+    width: 100%;
+
+    border: none;
+
+    border-top: 1px solid #344852;
+
+    margin: 3px 0;
+
+}
+
+
+/* 09. BARIS INFORMASI */
+
+.dialog-detail-baris {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+
+.dialog-detail-baris strong {
+
+    min-width: 0;
+
+    text-align: right;
+
+}
+
+
+/* 10. NOMINAL BARANG */
+
+#dialog-nominal-barang {
+
+    color: #f8fafc;
+
+    font-family: var(--font-heading);
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* 11. PERINGATAN PENGHAPUSAN */
+
+.dialog-peringatan {
+
+    background-color:
+        rgba(245, 219, 72, 0.08);
+
+    color: #f5db48;
+
+    border: 1px solid
+        rgba(245, 219, 72, 0.20);
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    padding: 14px;
+
+    margin: 20px 0;
+
+}
+
+
+/* 12. WADAH TOMBOL */
+
+.dialog-tombol {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+}
+
+
+/* 13. DESAIN DASAR TOMBOL */
+
+.dialog-tombol button {
+
+    min-height: 46px;
+
+    padding: 12px 16px;
+
+    border-radius: 9px;
+
+    font-family: var(--font-body);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+
+/* 14. TOMBOL BATAL */
+
+.dialog-batal {
+
+    background-color: #23323d;
+
+    color: #f8fafc;
+
+    border: 1px solid #344852;
+
+}
+
+
+.dialog-batal:hover {
+
+    background-color: #344852;
+
+}
+
+
+/* 15. TOMBOL KONFIRMASI HAPUS */
+
+.dialog-konfirmasi-hapus {
+
+    background-color: #be123c;
+
+    color: #ffffff;
+
+    border: 1px solid #be123c;
+
+}
+
+
+.dialog-konfirmasi-hapus:hover {
+
+    background-color: #9f1239;
+
+    border-color: #9f1239;
+
+}
+
+
+/* 16. FOKUS KEYBOARD */
+
+.dialog-hapus-barang button:focus-visible {
+
+    outline: 2px solid #35d57c;
+
+    outline-offset: 3px;
+
+}
+
+
+/* 17. ANIMASI DIALOG */
+
+@keyframes dialogMasuk {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px)
+            scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+.dialog-hapus-barang[open] {
+
+    animation: dialogMasuk 0.25s ease-out;
+
+}
+
+
+/* 18. RESPONSIVE SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    .dialog-hapus-barang {
+
+        padding: 20px;
+
+        border-radius: 14px;
+
+    }
+
+    #judul-dialog-hapus {
+
+        font-size: 19px;
+
+    }
+
+    #dialog-nominal-barang {
+
+        font-size: 20px;
+
+    }
+
+}
+
+
+/* 19. AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dialog-hapus-barang[open] {
+
+        animation: none;
+
+    }
+
+    .dialog-tombol button {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* 20. SEMBUNYIKAN SAAT DICETAK */
+
+@media print {
+
+    .dialog-hapus-barang {
+
+        display: none !important;
+
+    }
+
+}
