@@ -164,6 +164,172 @@
 
 </div>
 
+<!-- =================================
+     UI.03 & UI.04
+     DASHBOARD VALIDASI SPJ
+     ================================= -->
+
+<div class="panel-grafik-spj">
+
+    <div class="grafik-header">
+
+        <div>
+            <h3>Validasi Dokumen Belanja</h3>
+
+            <p>
+                Monitoring kesesuaian nominal SPJ
+                dan rincian belanja persediaan.
+            </p>
+        </div>
+
+        <span class="grafik-label">
+            REKONSILIASI SPJ
+        </span>
+
+    </div>
+
+
+    <div class="grafik-layout">
+
+        <!-- DONUT CHART -->
+
+        <div class="donut-wrapper">
+
+            <div id="grafik-spj"
+                class="donut-spj"
+                aria-hidden="true">
+
+                <div class="donut-tengah">
+
+                    <strong id="persen-spj">
+                        —
+                    </strong>
+
+                    <span>SPJ SESUAI</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INDIKATOR STATISTIK -->
+
+        <div class="statistik-spj">
+
+
+            <!-- Nominal sesuai -->
+
+            <div class="indikator-spj">
+
+                <span>NOMINAL SESUAI</span>
+
+                <div class="progress-spj">
+
+                    <div id="bar-spj-sesuai"
+                        class="progress-isi hijau">
+                    </div>
+
+                </div>
+
+                <strong id="jumlah-spj-sesuai">
+                    0 kelompok
+                </strong>
+
+            </div>
+
+
+            <!-- Belanja kurang -->
+
+            <div class="indikator-spj">
+
+                <span>BELANJA KURANG</span>
+
+                <div class="progress-spj">
+
+                    <div id="bar-spj-kurang"
+                        class="progress-isi kuning">
+                    </div>
+
+                </div>
+
+                <strong id="jumlah-spj-kurang">
+                    0 kelompok
+                </strong>
+
+            </div>
+
+
+            <!-- Belanja lebih -->
+
+            <div class="indikator-spj">
+
+                <span>BELANJA LEBIH</span>
+
+                <div class="progress-spj">
+
+                    <div id="bar-spj-lebih"
+                        class="progress-isi merah">
+                    </div>
+
+                </div>
+
+                <strong id="jumlah-spj-lebih">
+                    0 kelompok
+                </strong>
+
+            </div>
+
+
+            <!-- Belum divalidasi -->
+
+            <div class="indikator-spj">
+
+                <span>BELUM DIVALIDASI</span>
+
+                <div class="progress-spj">
+
+                    <div id="bar-spj-belum"
+                        class="progress-isi abu">
+                    </div>
+
+                </div>
+
+                <strong id="jumlah-spj-belum">
+                    0 kelompok
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI JUMLAH DOKUMEN -->
+
+    <div class="grafik-footer">
+
+        <span>Total Kelompok Dokumen</span>
+
+        <strong id="jumlah-dokumen-spj">
+            0
+        </strong>
+
+    </div>
+
+    <p id="catatan-grafik-spj" role="status">
+        Memuat data grafik...
+    </p>
+
+</div>
+
+<p class="catatan-simulasi-dashboard">
+    Ringkasan persediaan berikut masih
+    menggunakan data simulasi pembelajaran.
+</p>
+
          <!-- Kartu informasi dashboard -->
     <div class="kartu-grid">
 
