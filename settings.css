@@ -294,3 +294,118 @@
     }
 
 }
+
+/* =====================================
+   UI.10C FIX
+   PENYEMPURNAAN TEMA HALAMAN PENGATURAN
+   ===================================== */
+
+@media screen {
+
+    /* 01. LATAR BELAKANG HALAMAN */
+
+    #halaman-pengaturan {
+
+        background-color: var(--dark-background);
+
+        color: var(--text-primary);
+
+        padding: 0;
+
+        min-width: 0;
+
+        width: 100%;
+
+    }
+
+
+    /* 02. JUDUL HALAMAN */
+
+    #halaman-pengaturan > h2 {
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 26px;
+
+        font-weight: 700;
+
+        margin-top: 0;
+
+    }
+
+
+    /* 03. PANEL MASTER DATA */
+
+    #halaman-pengaturan .halaman-placeholder {
+
+        background-color: var(--dark-surface);
+
+        color: var(--text-primary);
+
+        border: 1px solid var(--dark-border);
+
+        border-radius: 16px;
+
+        padding: 28px;
+
+    }
+
+
+    /* 04. JUDUL MASTER DATA */
+
+    #halaman-pengaturan .halaman-placeholder h3 {
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 18px;
+
+    }
+
+
+    /* 05. KETERANGAN MASTER DATA */
+
+    #halaman-pengaturan .halaman-placeholder p {
+
+        color: var(--text-secondary);
+
+        font-size: 13px;
+
+        line-height: 1.7;
+
+    }
+
+
+    /* 06. FOKUS TOMBOL RESET */
+
+    #reset-pengaturan-tampilan:focus-visible {
+
+        outline: 2px solid var(--primary);
+
+        outline-offset: 3px;
+
+    }
+
+
+    /* 07. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        #halaman-pengaturan > h2 {
+
+            font-size: 20px;
+
+        }
+
+        #halaman-pengaturan .halaman-placeholder {
+
+            padding: 18px;
+
+        }
+
+    }
+
+}
