@@ -1930,3 +1930,177 @@ function perbaruiPratinjauLaporan() {
 // Menampilkan laporan ketika aplikasi dibuka
 
 perbaruiPratinjauLaporan();
+memperbaruiGrafikSPJ();
+
+}
+// =====================================
+// 15. DASHBOARD VALIDASI SPJ
+// =====================================
+
+function perbaruiGrafikSPJ() {
+
+    const grafik =
+        document.getElementById("grafik-spj");
+
+    if (!grafik) return;
+
+    const kelompok = buatKelompokDokumen();
+
+    const jumlah = [0, 0, 0, 0];
+
+    let dataSPJ = null;
+
+    try {
+
+        dataSPJ = bacaSPJPerDokumen();
+
+    } catch (error) {
+
+        console.error(
+            "SPJ Dashboard gagal dibaca",
+            error
+        );
+
+    }
+
+    // Memeriksa status setiap dokumen
+
+    for (const [kunci, dokumen] of kelompok) {
+
+        if (kunci === "tanpa-faktur" ||
+            !dokumen.nomorSurat ||
+            !Number.isSafeInteger(dokumen.totalSen) ||
+            !dataSPJ ||
+            !dataSPJ.has(kunci)) {
+
+            jumlah[3]++;
+            continue;
+
+        }
+
+        const selisih =
+            dataSPJ.get(kunci) -
+            dokumen.totalSen;
+
+        if (selisih === 0) {
+
+            jumlah[0]++;
+
+        } else if (selisih > 0) {
+
+            jumlah[1]++;
+
+        } else {
+
+            jumlah[2]++;
+
+        }
+
+    }
+
+    // Menghitung persentase
+
+    const total = kelompok.size;
+
+    const persen = jumlah.map(
+        n => total ? n / total * 100 : 0
+    );
+
+    const warna = [
+        "#35d57c",
+        "#f5db48",
+        "#f05283",
+        "#64748b"
+    ];
+
+    const nama = [
+        "sesuai",
+        "kurang",
+        "lebih",
+        "belum"
+    ];
+
+    let awal = 0;
+
+    const segmen = [];
+
+    // Membuat grafik dan indikator
+
+    for (let i = 0; i < 4; i++) {
+
+        const akhir = awal + persen[i];
+
+        if (jumlah[i] > 0) {
+
+            segmen.push(
+                `${warna[i]} ${awal}% ${akhir}%`
+            );
+
+        }
+
+        awal = akhir;
+
+        document.getElementById(
+            "jumlah-spj-" + nama[i]
+        ).textContent =
+            jumlah[i] + " kelompok";
+
+        document.getElementById(
+            "bar-spj-" + nama[i]
+        ).style.width =
+            persen[i] + "%";
+
+    }
+
+    // Menampilkan warna donut chart
+
+    if (total === 0) {
+
+        grafik.style.background = "#2e414b";
+
+    } else if (segmen.length === 1) {
+
+        grafik.style.background =
+            warna[jumlah.findIndex(n => n > 0)];
+
+    } else {
+
+        grafik.style.background =
+            `conic-gradient(${segmen.join(", ")})`;
+
+    }
+
+    // Menampilkan persentase
+
+    document.getElementById(
+        "persen-spj"
+    ).textContent = total
+
+        ? persen[0].toLocaleString("id-ID", {
+            maximumFractionDigits: 1
+        }) + "%"
+
+        : "—";
+
+    // Menampilkan total kelompok
+
+    document.getElementById(
+        "jumlah-dokumen-spj"
+    ).textContent = total;
+
+    // Menampilkan informasi grafik
+
+    document.getElementById(
+        "catatan-grafik-spj"
+    ).textContent = !dataSPJ
+
+        ? "Penyimpanan SPJ tidak dapat dibaca."
+
+        : "Cakupan: seluruh transaksi tersimpan, " +
+          "belum mengikuti pilihan periode.";
+
+}
+
+// Menjalankan grafik pertama kali
+
+perbaruiGrafikSPJ();
