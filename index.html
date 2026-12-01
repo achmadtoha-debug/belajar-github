@@ -23,6 +23,7 @@
 
 <link rel="stylesheet" href="theme-light.css?v=2">
 <link rel="stylesheet" href="settings.css?v=3">
+<link rel="stylesheet" href="master-nusp.css?v=1">
 <script src="theme.js?v=2"></script>
 
 </head>
@@ -1718,14 +1719,224 @@
 
     <div class="halaman-placeholder">
 
-        <h3>Master Data Persediaan</h3>
+      
+<!-- =================================
+     NUSP.01A
+     MASTER DATA PERSEDIAAN
+     ================================= -->
 
-        <p>Pengaturan master NUSP, jenis barang,
-            nama barang, satuan, dan periode.</p>
+<div id="master-nusp">
 
-        <p>Halaman dalam tahap pengembangan.</p>
+    <!-- 01. HEADER MASTER NUSP -->
+
+    <div class="master-nusp-header">
+
+        <div>
+
+            <h3>Master Data Persediaan</h3>
+
+            <p>
+                Pengelolaan referensi kode NUSP,
+                nama barang, jenis barang,
+                dan satuan persediaan.
+            </p>
+
+        </div>
 
     </div>
+
+
+    <!-- 02. STATISTIK MASTER NUSP -->
+
+    <div class="nusp-statistik-grid">
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL MASTER BARANG</span>
+
+            <strong id="nusp-total-barang">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL JENIS BARANG</span>
+
+            <strong id="nusp-total-jenis">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL SATUAN BARANG</span>
+
+            <strong id="nusp-total-satuan">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- 03. PANEL IMPORT EXCEL -->
+
+    <div class="nusp-panel">
+
+        <h3>Import Master NUSP</h3>
+
+        <p>
+            Gunakan file referensi
+            NUSP 2023 FINAL SALATIGA.
+        </p>
+
+
+        <div class="nusp-area-import">
+
+            <svg class="nusp-ikon-excel"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <path d="M14 2H6a2 2 0 0 0-2 2v16
+                         a2 2 0 0 0 2 2h12
+                         a2 2 0 0 0 2-2V8z"/>
+
+                <path d="M14 2v6h6"/>
+
+                <path d="M8 12h8M8 16h8M12 12v8"/>
+
+            </svg>
+
+
+            <strong>
+                NUSP 2023 FINAL SALATIGA
+            </strong>
+
+            <p>
+                Format file Excel (.xlsx)
+            </p>
+
+
+            <input type="file"
+                id="file-master-nusp"
+                accept=".xlsx,.xlsm"
+                hidden
+                disabled>
+
+
+            <button type="button"
+                id="tombol-import-nusp"
+                class="nusp-tombol-import"
+                disabled>
+
+                Import Excel
+
+            </button>
+
+            <p>
+                Fitur import akan diaktifkan
+                pada tahap berikutnya.
+            </p>
+
+        </div>
+
+
+        <div id="status-master-nusp"
+            role="status">
+
+            Belum ada master barang yang diimpor.
+
+        </div>
+
+    </div>
+
+
+    <!-- 04. DAFTAR MASTER NUSP -->
+
+    <div class="nusp-panel">
+
+        <h3>Daftar Master NUSP</h3>
+
+        <p>
+            Referensi utama nama barang,
+            kode rekening, dan satuan persediaan.
+        </p>
+
+
+        <!-- Pencarian master -->
+
+        <input type="search"
+            id="cari-master-nusp"
+            aria-label="Cari Master NUSP"
+            placeholder="Cari kode NUSP atau nama barang..."
+            disabled>
+
+
+        <!-- Tabel master -->
+
+        <div class="nusp-tabel-scroll">
+
+            <table class="nusp-tabel">
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+
+                        <th>Kode NUSP</th>
+
+                        <th>Nama</th>
+
+                        <th>Nama Barang</th>
+
+                        <th>Satuan</th>
+
+                        <th>Kode Kelompok</th>
+
+                        <th>Jenis Barang</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="daftar-master-nusp">
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="nusp-data-kosong">
+
+                            Belum tersedia data Master NUSP.
+                            Silakan import file Excel.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PENUTUP MASTER DATA PERSEDIAAN -->
 
 </section>
 
