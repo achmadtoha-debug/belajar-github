@@ -1086,3 +1086,208 @@ body > p {
     }
 
 }
+
+/* =====================================
+   UI.05
+   DYNAMIC STATISTICS CARDS
+   ===================================== */
+
+
+#halaman-dashboard .kartu {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    min-height: 190px;
+
+    padding: 24px;
+
+}
+
+
+/* Wadah ikon statistik */
+
+.ikon-statistik {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background-color: var(--dark-elevated);
+
+}
+
+
+/* Ukuran ikon SVG */
+
+.ikon-statistik svg {
+
+    width: 24px;
+
+    height: 24px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* Warna ikon */
+
+.ikon-hijau {
+
+    color: #35d57c;
+
+    background-color: rgba(53, 213, 124, 0.12);
+
+}
+
+
+.ikon-lime {
+
+    color: #b7eb52;
+
+    background-color: rgba(183, 235, 82, 0.12);
+
+}
+
+
+.ikon-kuning {
+
+    color: #f5db48;
+
+    background-color: rgba(245, 219, 72, 0.12);
+
+}
+
+
+.ikon-biru {
+
+    color: #60a5fa;
+
+    background-color: rgba(96, 165, 250, 0.12);
+
+}
+
+
+/* Judul kartu statistik */
+
+#halaman-dashboard .kartu h3 {
+
+    margin: 0;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* Angka statistik */
+
+#halaman-dashboard .kartu p {
+
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(20px, 2vw, 28px);
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    color: var(--text-primary);
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Keterangan kartu */
+
+#halaman-dashboard .kartu small {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    margin-top: auto;
+
+}
+
+
+/* Warna khusus SPJ sesuai */
+
+#halaman-dashboard #stat-spj-sesuai {
+
+    color: var(--primary);
+
+}
+
+
+/* Efek hover */
+
+#halaman-dashboard .kartu:hover {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    #halaman-dashboard .kartu {
+
+        min-height: 170px;
+
+        padding: 18px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    #halaman-dashboard .kartu {
+
+        transition: none;
+
+    }
+
+    #halaman-dashboard .kartu:hover {
+
+        transform: none;
+
+    }
+
+}
