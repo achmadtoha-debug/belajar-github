@@ -1,0 +1,636 @@
+
+/* =====================================
+   SIMPERSEDIAAN
+   UI.10B - LIGHT & DARK MODE
+   ===================================== */
+
+
+/* 01. PENGATURAN TEMA */
+
+@media screen {
+
+    html[data-theme="light"] {
+
+        color-scheme: light;
+
+        --dark-background: #f1f5f9;
+        --dark-surface: #ffffff;
+        --dark-elevated: #eaf0f5;
+        --dark-border: #d5dfe8;
+
+        --primary: #15803d;
+        --primary-hover: #166534;
+
+        --accent-lime: #65a30d;
+        --accent-yellow: #ca8a04;
+        --accent-red: #be123c;
+        --accent-blue: #2563eb;
+
+        --text-primary: #142b3a;
+        --text-secondary: #526677;
+
+    }
+
+
+    /* 02. LATAR BELAKANG */
+
+    html[data-theme="light"] body {
+
+        background-color: var(--dark-background);
+
+        color: var(--text-primary);
+
+    }
+
+
+    /* 03. HEADER DAN NAVIGASI */
+
+    html[data-theme="light"]
+    .sidebar .menu-navigasi li.menu-aktif {
+
+        background-color: #e3f4e9;
+
+        border-color: var(--primary);
+
+    }
+
+
+    html[data-theme="light"]
+    .sidebar .menu-navigasi li:hover {
+
+        background-color: #e3f4e9;
+
+    }
+
+
+    /* 04. COLOR SCHEME FORMULIR */
+
+    html[data-theme="light"] #halaman-dashboard,
+
+    html[data-theme="light"]
+    .konten > #halaman-belanja.halaman {
+
+        color-scheme: light;
+
+    }
+
+
+    /* 05. KARTU STATISTIK */
+
+    html[data-theme="light"]
+    #halaman-dashboard .kartu {
+
+        box-shadow:
+            0 3px 12px rgba(15, 23, 42, 0.04);
+
+    }
+
+
+    html[data-theme="light"] .ikon-hijau {
+
+        color: #15803d;
+
+        background-color: #dcfce7;
+
+    }
+
+
+    html[data-theme="light"] .ikon-lime {
+
+        color: #4d7c0f;
+
+        background-color: #ecfccb;
+
+    }
+
+
+    html[data-theme="light"] .ikon-kuning {
+
+        color: #a16207;
+
+        background-color: #fef3c7;
+
+    }
+
+
+    html[data-theme="light"] .ikon-biru {
+
+        color: #2563eb;
+
+        background-color: #dbeafe;
+
+    }
+
+
+    /* 06. GRAFIK DASHBOARD */
+
+    html[data-theme="light"] .progress-spj {
+
+        background-color: #e2e8f0;
+
+    }
+
+
+    html[data-theme="light"] .donut-tengah {
+
+        background-color: #ffffff;
+
+    }
+
+
+    html[data-theme="light"]
+    .batang-bulan:hover .batang-track {
+
+        background-color: #d5dfe8;
+
+    }
+
+
+    /* 07. TRANSAKSI TERBARU */
+
+    html[data-theme="light"]
+    .item-transaksi-terbaru:hover {
+
+        background-color: #e3f4e9;
+
+        border-color: var(--primary);
+
+    }
+
+
+    /* 08. RINGKASAN NILAI FORMULIR */
+
+    html[data-theme="light"]
+    .ringkasan-nilai-form {
+
+        background: linear-gradient(
+            135deg,
+            #f0fdf4,
+            #e2f3e9
+        );
+
+    }
+
+
+    /* 09. TOMBOL SIMPAN */
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-simpan {
+
+        color: #ffffff;
+
+        background-color: var(--primary);
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-simpan:hover {
+
+        background-color: var(--primary-hover);
+
+    }
+
+
+    /* 10. TOMBOL RESET */
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-reset:hover,
+
+    html[data-theme="light"]
+    #halaman-belanja #reset-filter-belanja:hover {
+
+        background-color: #dce5ed;
+
+    }
+
+
+    /* 11. DESAIN TABEL */
+
+    html[data-theme="light"]
+    #halaman-belanja
+    .tabel-transaksi-scroll thead th {
+
+        background-color: #eaf0f5;
+
+        color: var(--text-secondary);
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja
+    table:not(.laporan-belanja table)
+    tbody tr:hover {
+
+        background-color: #e3f4e9;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja
+    .tabel-transaksi-scroll tfoot td {
+
+        background-color: #e3f4e9;
+
+        color: #15803d;
+
+    }
+
+
+    /* 12. TOMBOL EDIT */
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-edit {
+
+        background-color: #eff6ff;
+
+        color: #2563eb;
+
+        border-color: #bfdbfe;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-edit:hover {
+
+        background-color: #2563eb;
+
+        color: #ffffff;
+
+    }
+
+
+    /* 13. TOMBOL HAPUS */
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-hapus {
+
+        background-color: #fff1f2;
+
+        color: #be123c;
+
+        border-color: #fecdd3;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja .tombol-hapus:hover {
+
+        background-color: #be123c;
+
+        color: #ffffff;
+
+    }
+
+
+    /* 14. STATUS VALIDASI SPJ */
+
+    html[data-theme="light"]
+    #halaman-belanja
+    .ringkasan-dokumen td.status-sesuai {
+
+        background-color: #dcfce7;
+
+        color: #15803d;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja
+    .ringkasan-dokumen td.status-selisih {
+
+        background-color: #fff1f2;
+
+        color: #be123c;
+
+    }
+
+
+    /* 15. PAGINATION */
+
+    html[data-theme="light"]
+    #nomor-halaman-aktif {
+
+        background-color: #15803d;
+
+        color: #ffffff;
+
+    }
+
+
+    /* 16. DIALOG PENGHAPUSAN */
+
+    html[data-theme="light"]
+    .dialog-hapus-barang {
+
+        background-color: #ffffff;
+
+        color: #142b3a;
+
+        border-color: #d5dfe8;
+
+        color-scheme: light;
+
+    }
+
+
+    html[data-theme="light"]
+    .dialog-detail-barang {
+
+        background-color: #f1f5f9;
+
+        border-color: #d5dfe8;
+
+    }
+
+
+    html[data-theme="light"]
+    #judul-dialog-hapus,
+
+    html[data-theme="light"]
+    #dialog-nominal-barang,
+
+    html[data-theme="light"]
+    .dialog-detail-barang strong {
+
+        color: #142b3a;
+
+    }
+
+
+    html[data-theme="light"]
+    #pesan-dialog-hapus,
+
+    html[data-theme="light"]
+    .dialog-detail-barang span,
+
+    html[data-theme="light"]
+    .dialog-tutup {
+
+        color: #526677;
+
+    }
+
+
+    html[data-theme="light"]
+    .dialog-detail-barang hr {
+
+        border-color: #d5dfe8;
+
+    }
+
+
+    html[data-theme="light"]
+    .dialog-peringatan {
+
+        background-color: #fffbeb;
+
+        color: #92400e;
+
+        border-color: #fde68a;
+
+    }
+
+
+    html[data-theme="light"]
+    .dialog-batal {
+
+        background-color: #eaf0f5;
+
+        color: #142b3a;
+
+        border-color: #d5dfe8;
+
+    }
+
+
+    html[data-theme="light"]
+    .dialog-batal:hover {
+
+        background-color: #dce5ed;
+
+    }
+
+
+    /* 17. TOAST NOTIFICATION */
+
+    html[data-theme="light"]
+    .toast-notifikasi {
+
+        background-color: #ffffff;
+
+        border-top-color: #d5dfe8;
+        border-right-color: #d5dfe8;
+        border-bottom-color: #d5dfe8;
+
+        box-shadow:
+            0 8px 24px rgba(15, 23, 42, 0.12);
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-judul {
+
+        color: #142b3a;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-pesan,
+
+    html[data-theme="light"]
+    .toast-tutup {
+
+        color: #526677;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-ikon {
+
+        background-color: #f1f5f9;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-notifikasi.sukses {
+
+        --warna-toast: #15803d;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-notifikasi.info {
+
+        --warna-toast: #2563eb;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-notifikasi.peringatan {
+
+        --warna-toast: #a16207;
+
+    }
+
+
+    html[data-theme="light"]
+    .toast-notifikasi.error {
+
+        --warna-toast: #be123c;
+
+    }
+
+
+    /* 18. SCROLLBAR */
+
+    html[data-theme="light"] .sidebar,
+
+    html[data-theme="light"] .menu-navigasi,
+
+    html[data-theme="light"] #halaman-belanja,
+
+    html[data-theme="light"] .tabel-transaksi-scroll {
+
+        scrollbar-color: #b6c6d4 #f1f5f9;
+
+    }
+
+
+    html[data-theme="light"]
+    .sidebar ::-webkit-scrollbar-track {
+
+        background-color: #f1f5f9;
+
+    }
+
+
+    html[data-theme="light"]
+    .sidebar ::-webkit-scrollbar-thumb {
+
+        background-color: #b6c6d4;
+
+    }
+
+}
+
+
+/* =====================================
+   19. KONTROL PILIHAN TEMA
+   BERLAKU UNTUK SEMUA TEMA
+   ===================================== */
+
+.pengaturan-tema-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.kontrol-tema {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.kontrol-tema svg {
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+
+}
+
+
+.kontrol-tema select {
+
+    background-color: var(--dark-surface);
+
+    color: var(--text-primary);
+
+    border: none;
+
+    font-family: var(--font-body);
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    color-scheme: dark;
+
+}
+
+
+html[data-theme="light"]
+.kontrol-tema select {
+
+    color-scheme: light;
+
+}
+
+
+.kontrol-tema select:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .pengaturan-tema-header {
+
+        width: 100%;
+
+        justify-content: space-between;
+
+    }
+
+}
+
+
+@media print {
+
+    .kontrol-tema {
+
+        display: none !important;
+
+    }
+
+}
