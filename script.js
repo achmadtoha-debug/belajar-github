@@ -3148,3 +3148,206 @@ perbaruiTransaksiTerbaru();
     );
 
 })();
+
+// =====================================
+// 20. TOAST NOTIFICATION
+// UI.09C.2
+// =====================================
+
+function tampilkanToast(
+    judul,
+    pesan,
+    jenis = "sukses",
+    durasi = 4000
+) {
+
+    // 01. Mengambil wadah notifikasi
+
+    let container =
+        document.getElementById("toast-container");
+
+
+    // Membuat wadah jika belum tersedia
+
+    if (!container) {
+
+        container =
+            document.createElement("div");
+
+        container.id = "toast-container";
+
+        document.body.appendChild(container);
+
+    }
+
+
+    // 02. Menentukan ikon notifikasi
+
+    const daftarIkon = {
+
+        sukses: "✓",
+
+        info: "ⓘ",
+
+        peringatan: "!",
+
+        error: "×"
+
+    };
+
+
+    // 03. Membuat kartu notifikasi
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        "toast-notifikasi " + jenis;
+
+
+    // 04. Membuat ikon
+
+    const ikon =
+        document.createElement("div");
+
+    ikon.className = "toast-ikon";
+
+    ikon.textContent =
+        daftarIkon[jenis] || "ⓘ";
+
+    ikon.setAttribute("aria-hidden", "true");
+
+
+    // 05. Membuat wadah isi notifikasi
+
+    const isi =
+        document.createElement("div");
+
+    isi.className = "toast-isi";
+
+    isi.setAttribute(
+        "role",
+        jenis === "error" ? "alert" : "status"
+    );
+
+
+    // 06. Membuat judul
+
+    const judulToast =
+        document.createElement("strong");
+
+    judulToast.className = "toast-judul";
+
+    judulToast.textContent = judul;
+
+
+    // 07. Membuat pesan
+
+    const pesanToast =
+        document.createElement("span");
+
+    pesanToast.className = "toast-pesan";
+
+    pesanToast.textContent = pesan;
+
+
+    // 08. Membuat tombol tutup
+
+    const tombolTutup =
+        document.createElement("button");
+
+    tombolTutup.type = "button";
+
+    tombolTutup.className = "toast-tutup";
+
+    tombolTutup.textContent = "×";
+
+    tombolTutup.setAttribute(
+        "aria-label",
+        "Tutup notifikasi"
+    );
+
+
+    // 09. Menggabungkan elemen
+
+    isi.appendChild(judulToast);
+
+    isi.appendChild(pesanToast);
+
+    toast.appendChild(ikon);
+
+    toast.appendChild(isi);
+
+    toast.appendChild(tombolTutup);
+
+    container.appendChild(toast);
+
+
+    // 10. Menutup notifikasi
+
+    let timer;
+
+    function tutupToast() {
+
+        clearTimeout(timer);
+
+        toast.remove();
+
+    }
+
+    tombolTutup.addEventListener(
+        "click",
+        tutupToast
+    );
+
+
+    // 11. Menutup secara otomatis
+
+    if (durasi > 0) {
+
+        timer = setTimeout(
+            tutupToast,
+            durasi
+        );
+
+    }
+
+}
+
+
+// =====================================
+// NOTIFIKASI HASIL PENYIMPANAN
+// =====================================
+
+function notifikasiHasilTransaksi(
+    judul,
+    pesan,
+    jenis
+) {
+
+    if (!penyimpananAktif) {
+
+        tampilkanToast(
+
+            "Penyimpanan gagal",
+
+            "Perubahan pada tabel belum tersimpan. " +
+            "Catat data sebelum memuat ulang halaman.",
+
+            "error",
+
+            0
+
+        );
+
+        return;
+
+    }
+
+    tampilkanToast(
+        judul,
+        pesan,
+        jenis
+    );
+
+}
