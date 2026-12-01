@@ -5040,3 +5040,726 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.10A
+   RESPONSIVE DESIGN
+   SIMPERSEDIAAN
+   ===================================== */
+
+@media screen {
+
+    /* 01. STRUKTUR UTAMA APLIKASI */
+
+    .layout,
+    .sidebar,
+    .konten,
+    .halaman,
+    .dashboard-panel-grid {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* 02. PANEL DASHBOARD */
+
+    #halaman-dashboard .panel-grafik-spj,
+    #halaman-dashboard .panel-transaksi-terbaru,
+    #halaman-dashboard .panel-belanja-bulanan,
+    #halaman-dashboard .kartu,
+    #halaman-dashboard .tabel-persediaan {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* 03. PENYESUAIAN UKURAN TEKS */
+
+    #halaman-dashboard .kartu p,
+    #total-belanja-tahunan,
+    #nominal-bulan-grafik {
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    /* 04. NAVIGASI HORIZONTAL */
+
+    .sidebar .menu-navigasi {
+
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        max-width: 100%;
+
+        overscroll-behavior-x: contain;
+
+    }
+
+
+    .sidebar .menu-navigasi li {
+
+        flex-shrink: 0;
+
+    }
+
+
+    /* 05. SCROLLBAR KHUSUS TABEL */
+
+    .tabel-transaksi-scroll,
+    .tabel-dokumen-scroll,
+    .tabel-laporan-scroll,
+    .grafik-belanja-scroll {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        overflow-x: auto;
+
+    }
+
+
+    /* 06. FORMULIR DAN PANEL BELANJA */
+
+    #halaman-belanja .form-persediaan,
+    #halaman-belanja .tabel-persediaan,
+    #halaman-belanja .filter-belanja,
+    #halaman-belanja .ringkasan-dokumen,
+    #halaman-belanja .laporan-belanja,
+    #halaman-belanja .rekonsiliasi {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+
+    #halaman-belanja .form-group {
+
+        min-width: 0;
+
+    }
+
+
+    #halaman-belanja .form-group input,
+    #halaman-belanja .form-group select,
+    #halaman-belanja .form-group textarea {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+    }
+
+}
+
+
+/* =====================================
+   07. TABLET DAN LAPTOP KECIL
+   ===================================== */
+
+@media screen and (max-width: 1250px) {
+
+    body {
+
+        padding: 20px;
+
+    }
+
+
+    /* Dashboard menjadi vertikal */
+
+    #halaman-dashboard .dashboard-panel-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+
+    }
+
+
+    /* Statistik menjadi dua kolom */
+
+    #halaman-dashboard .kartu-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+
+    }
+
+
+    /* Formulir menjadi dua kolom */
+
+    #halaman-belanja .grid-dokumen-belanja,
+    #halaman-belanja .grid-rincian-belanja,
+    #halaman-belanja .filter-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =====================================
+   08. TABLET KECIL
+   ===================================== */
+
+@media screen and (max-width: 768px) {
+
+    body {
+
+        padding: 16px;
+
+    }
+
+
+    .layout {
+
+        gap: 18px;
+
+    }
+
+
+    .app-header {
+
+        gap: 12px;
+
+        padding-bottom: 18px;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .app-brand {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+    }
+
+
+    .app-brand h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .app-info {
+
+        font-size: 11px;
+
+    }
+
+
+    /* Donut chart menjadi satu kolom */
+
+    #halaman-dashboard
+    .dashboard-panel-grid .grafik-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+    }
+
+
+    #halaman-dashboard
+    .dashboard-panel-grid .donut-spj {
+
+        width: 220px;
+
+        max-width: 100%;
+
+    }
+
+
+    /* Ukuran judul panel */
+
+    #halaman-dashboard .grafik-header h3 {
+
+        font-size: 17px;
+
+    }
+
+
+    /* Panel pratinjau laporan */
+
+    #halaman-belanja .laporan-belanja {
+
+        padding: 16px;
+
+    }
+
+
+    #halaman-belanja .judul-laporan-belanja {
+
+        padding: 14px;
+
+    }
+
+}
+
+
+/* =====================================
+   09. SMARTPHONE
+   ===================================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+
+        padding: 12px;
+
+    }
+
+
+    /* HEADER APLIKASI */
+
+    .app-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 8px;
+
+    }
+
+
+    .app-brand {
+
+        gap: 10px;
+
+    }
+
+
+    .app-brand h1 {
+
+        font-size: 20px;
+
+    }
+
+
+    .app-brand p {
+
+        font-size: 9px;
+
+        letter-spacing: 0.3px;
+
+    }
+
+
+    .app-brand > div:last-child {
+
+        min-width: 0;
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    .app-info {
+
+        font-size: 10px;
+
+    }
+
+
+    /* NAVIGASI */
+
+    .sidebar .menu-navigasi {
+
+        gap: 6px;
+
+        padding-bottom: 10px;
+
+    }
+
+
+    .sidebar .menu-navigasi button {
+
+        min-height: 42px;
+
+        padding: 10px 13px;
+
+        font-size: 11px;
+
+    }
+
+
+    /* PILIHAN BULAN DAN TAHUN */
+
+    #halaman-dashboard .periode {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+
+    #halaman-dashboard .pilihan-periode {
+
+        min-width: 0;
+
+    }
+
+
+    #halaman-dashboard .pilihan-periode select {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+    }
+
+
+    /* PANEL DASHBOARD */
+
+    #halaman-dashboard .dashboard-panel-grid {
+
+        gap: 14px;
+
+    }
+
+
+    #halaman-dashboard .panel-grafik-spj,
+    #halaman-dashboard .panel-transaksi-terbaru,
+    #halaman-dashboard .panel-belanja-bulanan {
+
+        padding: 16px;
+
+        border-radius: 12px;
+
+    }
+
+
+    /* DONUT CHART */
+
+    #halaman-dashboard
+    .dashboard-panel-grid .donut-spj {
+
+        width: 200px;
+
+        max-width: 100%;
+
+    }
+
+
+    #persen-spj {
+
+        font-size: 32px;
+
+    }
+
+
+    .donut-tengah span {
+
+        font-size: 9px;
+
+    }
+
+
+    /* KARTU STATISTIK */
+
+    #halaman-dashboard .kartu-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+    }
+
+
+    #halaman-dashboard .kartu {
+
+        min-height: 145px;
+
+        padding: 18px;
+
+    }
+
+
+    #halaman-dashboard .kartu p {
+
+        font-size: 24px;
+
+    }
+
+
+    /* TRANSAKSI TERBARU */
+
+    .item-transaksi-terbaru {
+
+        padding: 12px;
+
+        gap: 10px;
+
+    }
+
+
+    .detail-transaksi-terbaru {
+
+        min-width: 0;
+
+    }
+
+
+    .nominal-transaksi-terbaru {
+
+        width: 100%;
+
+        text-align: right;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    /* GRAFIK BELANJA BULANAN */
+
+    .grafik-belanja-area {
+
+        min-width: 600px;
+
+    }
+
+
+    #total-belanja-tahunan {
+
+        font-size: 23px;
+
+    }
+
+
+    #nominal-bulan-grafik {
+
+        font-size: 19px;
+
+    }
+
+
+    /* TABEL DASHBOARD */
+
+    #halaman-dashboard .tabel-persediaan {
+
+        overflow-x: auto;
+
+        padding: 14px;
+
+    }
+
+
+    #halaman-dashboard .tabel-persediaan table {
+
+        min-width: 620px;
+
+    }
+
+
+    /* FORMULIR BELANJA */
+
+    #halaman-belanja .grid-dokumen-belanja,
+    #halaman-belanja .grid-rincian-belanja,
+    #halaman-belanja .filter-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+
+    }
+
+
+    #halaman-belanja .form-persediaan,
+    #halaman-belanja .tabel-persediaan,
+    #halaman-belanja .filter-belanja,
+    #halaman-belanja .ringkasan-dokumen,
+    #halaman-belanja .rekonsiliasi,
+    #halaman-belanja .laporan-belanja {
+
+        padding: 12px;
+
+        border-radius: 12px;
+
+    }
+
+
+    #halaman-belanja .form-group input,
+    #halaman-belanja .form-group select,
+    #halaman-belanja .form-group textarea {
+
+        font-size: 16px;
+
+        min-height: 46px;
+
+        width: 100%;
+
+    }
+
+
+    /* TOMBOL FORMULIR */
+
+    #halaman-belanja .form-tombol {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    #halaman-belanja .tombol-simpan,
+    #halaman-belanja .tombol-reset,
+    #halaman-belanja #reset-filter-belanja {
+
+        width: 100%;
+
+        min-height: 46px;
+
+    }
+
+
+    /* RINGKASAN NILAI BELANJA */
+
+    #halaman-belanja
+    .ringkasan-nilai-form #total {
+
+        font-size: clamp(15px, 4.5vw, 24px);
+
+    }
+
+
+    /* INFORMASI HASIL PENCARIAN */
+
+    .informasi-filter {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    /* TABEL TRANSAKSI */
+
+    .tabel-transaksi-scroll {
+
+        max-height: 420px;
+
+    }
+
+
+    /* PRATINJAU LAPORAN */
+
+    #halaman-belanja .judul-laporan-belanja h2 {
+
+        font-size: 15px;
+
+    }
+
+
+    #halaman-belanja .judul-laporan-belanja h3 {
+
+        font-size: 12px;
+
+    }
+
+
+    /* PAGINATION */
+
+    .pagination-belanja {
+
+        gap: 14px;
+
+    }
+
+
+    /* DIALOG PENGHAPUSAN */
+
+    .dialog-hapus-barang {
+
+        width: calc(100vw - 24px);
+
+        max-width: calc(100vw - 24px);
+
+        max-height: calc(100dvh - 24px);
+
+        padding: 18px;
+
+    }
+
+
+    .dialog-detail-barang {
+
+        padding: 14px;
+
+    }
+
+
+    .dialog-tombol button {
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+
+    }
+
+
+    /* NOTIFIKASI */
+
+    #toast-container {
+
+        top: 10px;
+
+        right: 10px;
+
+        left: 10px;
+
+        width: auto;
+
+    }
+
+
+    .toast-notifikasi {
+
+        padding: 14px;
+
+        gap: 10px;
+
+    }
+
+}
