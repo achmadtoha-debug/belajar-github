@@ -22,7 +22,7 @@
     <!-- UI.10B - Pengaturan tema -->
 
 <link rel="stylesheet" href="theme-light.css?v=2">
-
+<link rel="stylesheet" href="settings.css?v=1">
 <script src="theme.js?v=2"></script>
 
 </head>
@@ -1528,6 +1528,193 @@
 <section class="halaman" id="halaman-pengaturan" hidden>
 
     <h2>Pengaturan SIMPERSEDIAAN</h2>
+    
+<!-- =================================
+     UI.10C - PERSONALISASI APLIKASI
+     ================================= -->
+
+<div class="panel-pengaturan">
+
+    <h3>Tampilan Aplikasi</h3>
+
+    <p>
+        Sesuaikan tampilan SIMPERSEDIAAN
+        dengan kebutuhan Anda.
+        Perubahan disimpan secara otomatis.
+    </p>
+
+
+    <!-- 01. TEMA APLIKASI -->
+
+    <div class="baris-pengaturan">
+
+        <div class="info-pengaturan">
+
+            <label for="pengaturan-tema">
+                Tema Aplikasi
+            </label>
+
+            <small>
+                Mengatur warna tampilan aplikasi.
+            </small>
+
+        </div>
+
+        <select id="pengaturan-tema">
+
+            <option value="dark">Dark Mode</option>
+
+            <option value="light">Light Mode</option>
+
+            <option value="system">System Default</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- 02. UKURAN TULISAN -->
+
+    <div class="baris-pengaturan">
+
+        <div class="info-pengaturan">
+
+            <label for="pengaturan-ukuran">
+                Ukuran Tulisan Tabel
+            </label>
+
+            <small>
+                Menyesuaikan ukuran tulisan
+                pada tabel transaksi.
+            </small>
+
+        </div>
+
+        <select id="pengaturan-ukuran">
+
+            <option value="kecil">Kecil</option>
+
+            <option value="normal" selected>Normal</option>
+
+            <option value="besar">Besar</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- 03. KERAPATAN TABEL -->
+
+    <div class="baris-pengaturan">
+
+        <div class="info-pengaturan">
+
+            <label for="pengaturan-kerapatan">
+                Kerapatan Tabel
+            </label>
+
+            <small>
+                Mengatur jarak antarbaris
+                pada tabel transaksi.
+            </small>
+
+        </div>
+
+        <select id="pengaturan-kerapatan">
+
+            <option value="ringkas">Ringkas</option>
+
+            <option value="standar" selected>Standar</option>
+
+            <option value="longgar">Longgar</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- 04. JUMLAH DATA -->
+
+    <div class="baris-pengaturan">
+
+        <div class="info-pengaturan">
+
+            <label for="pengaturan-jumlah-data">
+                Jumlah Data per Halaman
+            </label>
+
+            <small>
+                Mengatur jumlah rincian transaksi
+                yang ditampilkan pada tabel.
+            </small>
+
+        </div>
+
+        <select id="pengaturan-jumlah-data">
+
+            <option value="10" selected>10 data</option>
+
+            <option value="25">25 data</option>
+
+            <option value="50">50 data</option>
+
+            <option value="100">100 data</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- 05. ANIMASI APLIKASI -->
+
+    <div class="baris-pengaturan">
+
+        <div class="info-pengaturan">
+
+            <label for="pengaturan-animasi">
+                Animasi Aplikasi
+            </label>
+
+            <small>
+                Mengaktifkan atau menonaktifkan
+                efek animasi dan transisi.
+            </small>
+
+        </div>
+
+        <select id="pengaturan-animasi">
+
+            <option value="aktif">Aktif</option>
+
+            <option value="nonaktif">Nonaktif</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- 06. STATUS DAN RESET -->
+
+    <div class="footer-pengaturan">
+
+        <span id="status-pengaturan"
+            role="status">
+
+            Perubahan disimpan otomatis.
+
+        </span>
+
+        <button type="button"
+            id="reset-pengaturan-tampilan">
+
+            Reset Pengaturan Tampilan
+
+        </button>
+
+    </div>
+
+</div>
+<!-- Penutup panel-pengaturan -->
 
     <div class="halaman-placeholder">
 
@@ -1699,6 +1886,8 @@
 </dialog>
 
 <script src="script.js?v=UI09C3"></script>
- 
+    
+<Script src="setting.js?v=1"></script>
+    
 </body>
 </html>
