@@ -339,12 +339,25 @@ function hitungTotalBelanja() {
 }
 
 
-// Fungsi menghapus barang
-function hapusBarang(baris) {
+// Fungsi menghapus baran
+    async function hapusBarang(baris) {
 
-    if (!confirm(
-        "Apakah Anda yakin ingin menghapus barang ini?"
-    )) return;
+    if (!baris ||
+        baris.parentElement !== tabelPenerimaan) {
+
+        return;
+
+    }
+
+    const konfirmasi =
+        await konfirmasiHapusBarang(baris);
+
+    if (!konfirmasi ||
+        baris.parentElement !== tabelPenerimaan) {
+
+        return;
+
+    }
 
     // Membatalkan edit jika barang sedang diedit
     if (barisDiedit === baris) {
@@ -3416,5 +3429,168 @@ function notifikasiHasilTransaksi(
         pesan,
         jenis
     );
+
+}
+
+// =====================================
+// 21. CUSTOM CONFIRMATION DIALOG
+// UI.09C.3
+// =====================================
+
+function konfirmasiHapusBarang(baris) {
+
+    // Mengambil elemen dialog
+
+    const dialog = document.getElementById(
+        "dialog-hapus-barang"
+    );
+
+
+    // Pengamanan jika dialog belum tersedia
+
+    if (!dialog ||
+        typeof dialog.showModal !== "function") {
+
+        return Promise.resolve(
+
+            confirm(
+                "Apakah Anda yakin ingin menghapus " +
+                baris.cells[1].textContent +
+                "?"
+            )
+
+        );
+
+    }
+
+
+    // Mencegah dialog dibuka dua kali
+
+    if (dialog.open) {
+
+        return Promise.resolve(false);
+
+    }
+
+
+    // Membaca informasi barang
+
+    const nama =
+        baris.cells[1].textContent;
+
+    const tanggal =
+        baris.cells[2].textContent;
+
+    const satuan =
+        baris.cells[3].textContent;
+
+    const jumlah =
+        baris.cells[4].textContent;
+
+    const faktur =
+        baris.cells[8].textContent;
+
+    const totalSen =
+        Number(baris.dataset.totalSen);
+
+
+    // Menampilkan nama barang
+
+    document.getElementById(
+        "dialog-nama-barang"
+    ).textContent = nama;
+
+
+    // Menampilkan tanggal penerimaan
+
+    document.getElementById(
+        "dialog-tanggal-barang"
+    ).textContent =
+        formatTanggalLaporan(tanggal);
+
+
+    // Menampilkan dokumen faktur
+
+    document.getElementById(
+        "dialog-faktur-barang"
+    ).textContent =
+        faktur || "—";
+
+
+    // Menampilkan jumlah barang
+
+    document.getElementById(
+        "dialog-jumlah-barang"
+    ).textContent =
+        jumlah + " " + satuan;
+
+
+    // Menampilkan jumlah harga
+
+    document.getElementById(
+        "dialog-nominal-barang"
+    ).textContent =
+
+        Number.isSafeInteger(totalSen)
+
+            ? formatRupiah(totalSen, true)
+
+            : "Nilai tidak valid";
+
+
+    // Mengembalikan keputusan awal
+
+    dialog.returnValue = "batal";
+
+
+    // Menunggu keputusan pengguna
+
+    return new Promise(function (resolve) {
+
+        function selesai() {
+
+            resolve(
+                dialog.returnValue === "hapus"
+            );
+
+        }
+
+
+        // Membaca keputusan ketika ditutup
+
+        dialog.addEventListener(
+
+            "close",
+
+            selesai,
+
+            { once: true }
+
+        );
+
+
+        // Menampilkan dialog
+
+        try {
+
+            dialog.showModal();
+
+        } catch (error) {
+
+            dialog.removeEventListener(
+                "close",
+                selesai
+            );
+
+            console.error(
+                "Dialog tidak dapat dibuka.",
+                error
+            );
+
+            resolve(false);
+
+        }
+
+    });
 
 }
