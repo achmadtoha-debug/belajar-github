@@ -2739,3 +2739,372 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.08B
+   MODERN FORM LAYOUT
+   ===================================== */
+
+
+/* 01. FORMULIR UTAMA */
+
+#halaman-belanja .form-modern-belanja {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 24px;
+
+    margin-top: 30px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* 02. KELOMPOK FORMULIR */
+
+#halaman-belanja .bagian-form-belanja {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 14px;
+
+    padding: 24px;
+
+    margin: 0;
+
+    min-width: 0;
+
+}
+
+
+/* 03. JUDUL KELOMPOK */
+
+#halaman-belanja .bagian-form-belanja legend {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 12px;
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    max-width: 100%;
+
+}
+
+
+/* 04. NOMOR BAGIAN */
+
+.nomor-bagian-form {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    background-color:
+        rgba(53, 213, 124, 0.12);
+
+    color: var(--primary);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+/* 05. DESKRIPSI BAGIAN */
+
+#halaman-belanja .deskripsi-bagian-form {
+
+    margin: 5px 0 24px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* 06. GRID INFORMASI DOKUMEN */
+
+#halaman-belanja .grid-dokumen-belanja {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* 07. GRID RINCIAN BARANG */
+
+#halaman-belanja .grid-rincian-belanja {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.5fr);
+
+    gap: 20px;
+
+}
+
+
+/* 08. KOLOM LEBAR PENUH */
+
+#halaman-belanja .form-lebar-penuh {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* 09. JARAK LABEL DAN INPUT */
+
+#halaman-belanja
+.form-modern-belanja .form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    min-width: 0;
+
+}
+
+
+/* 10. UKURAN INPUT */
+
+#halaman-belanja
+.form-modern-belanja input,
+
+#halaman-belanja
+.form-modern-belanja select {
+
+    width: 100%;
+
+    min-height: 46px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* 11. PANEL RINGKASAN NILAI */
+
+.ringkasan-nilai-form {
+
+    background: linear-gradient(
+        135deg,
+        #23323d,
+        #1b302e
+    );
+
+    border: 1px solid var(--dark-border);
+
+    border-left: 3px solid var(--primary);
+
+    border-radius: 12px;
+
+    padding: 24px;
+
+}
+
+
+/* 12. LABEL TOTAL */
+
+#halaman-belanja
+.ringkasan-nilai-form label {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* 13. NOMINAL TOTAL OTOMATIS */
+
+#halaman-belanja
+.ringkasan-nilai-form #total {
+
+    background-color: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+    padding: 10px 0;
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(22px, 3vw, 36px);
+
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* 14. KETERANGAN TOTAL */
+
+.ringkasan-nilai-form small {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+}
+
+
+/* 15. WADAH TOMBOL */
+
+#halaman-belanja
+.form-modern-belanja .form-tombol {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+}
+
+
+/* 16. UKURAN TOMBOL */
+
+#halaman-belanja
+.form-modern-belanja .tombol-simpan {
+
+    min-width: 180px;
+
+    min-height: 46px;
+
+}
+
+
+#halaman-belanja
+.form-modern-belanja .tombol-reset {
+
+    min-width: 100px;
+
+    min-height: 46px;
+
+}
+
+
+/* 17. RESPONSIVE TABLET */
+
+@media (max-width: 1200px) {
+
+    #halaman-belanja .grid-dokumen-belanja,
+
+    #halaman-belanja .grid-rincian-belanja {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* 18. RESPONSIVE SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    #halaman-belanja .grid-dokumen-belanja,
+
+    #halaman-belanja .grid-rincian-belanja {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #halaman-belanja .bagian-form-belanja {
+
+        padding: 16px;
+
+    }
+
+    #halaman-belanja
+    .bagian-form-belanja legend {
+
+        font-size: 13px;
+
+    }
+
+    .ringkasan-nilai-form {
+
+        padding: 18px;
+
+    }
+
+    #halaman-belanja
+    .form-modern-belanja .form-tombol {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #halaman-belanja
+    .form-modern-belanja .tombol-simpan,
+
+    #halaman-belanja
+    .form-modern-belanja .tombol-reset {
+
+        width: 100%;
+
+    }
+
+}
