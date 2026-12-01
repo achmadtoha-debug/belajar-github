@@ -682,3 +682,407 @@ body > p {
     }
 
 }
+
+/* =====================================
+   UI.03 & UI.04
+   MODERN DASHBOARD DAN DONUT CHART
+   ===================================== */
+
+
+/* Panel utama grafik */
+
+.panel-grafik-spj {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    margin: 24px 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* Header panel grafik */
+
+.grafik-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.grafik-header h3 {
+
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: var(--text-primary);
+
+}
+
+
+.grafik-header p {
+
+    margin: 8px 0 0;
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.grafik-label {
+
+    background-color: var(--dark-elevated);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 20px;
+
+    padding: 8px 14px;
+
+    color: var(--primary);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* Susunan grafik dan indikator */
+
+.grafik-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1.2fr);
+
+    align-items: center;
+
+    gap: 40px;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+}
+
+
+/* Wadah donut chart */
+
+.donut-wrapper {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px;
+
+}
+
+
+/* Lingkaran grafik */
+
+.donut-spj {
+
+    width: 270px;
+
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+    background: #2e414b;
+
+    display: grid;
+
+    place-items: center;
+
+}
+
+
+/* Bagian tengah donut chart */
+
+.donut-tengah {
+
+    width: 77%;
+
+    aspect-ratio: 1 / 1;
+
+    background-color: var(--dark-surface);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+/* Persentase di tengah grafik */
+
+#persen-spj {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(26px, 4vw, 45px);
+
+    font-weight: 800;
+
+}
+
+
+/* Label tengah grafik */
+
+.donut-tengah span {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Wadah indikator statistik */
+
+.statistik-spj {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+
+}
+
+
+/* Setiap indikator */
+
+.indikator-spj {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.indikator-spj > span {
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    color: var(--text-secondary);
+
+}
+
+
+.indikator-spj strong {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+}
+
+
+/* Background progress bar */
+
+.progress-spj {
+
+    width: 100%;
+
+    height: 9px;
+
+    background-color: var(--dark-elevated);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+
+/* Isi progress bar */
+
+.progress-isi {
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+
+}
+
+
+/* Warna indikator */
+
+.progress-isi.hijau {
+
+    background-color: #35d57c;
+
+}
+
+
+.progress-isi.kuning {
+
+    background-color: #f5db48;
+
+}
+
+
+.progress-isi.merah {
+
+    background-color: #f05283;
+
+}
+
+
+.progress-isi.abu {
+
+    background-color: #64748b;
+
+}
+
+
+/* Footer grafik */
+
+.grafik-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top: 1px solid var(--dark-border);
+
+    padding-top: 20px;
+
+    margin-top: 25px;
+
+}
+
+
+.grafik-footer span {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+#jumlah-dokumen-spj {
+
+    font-family: var(--font-heading);
+
+    color: var(--text-primary);
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+}
+
+
+#catatan-grafik-spj,
+.catatan-simulasi-dashboard {
+
+    font-size: 12px;
+
+    color: var(--text-secondary);
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .grafik-layout {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+    .panel-grafik-spj {
+
+        padding: 20px;
+
+    }
+
+    .donut-spj {
+
+        width: 230px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .progress-isi {
+
+        transition: none;
+
+    }
+
+}
