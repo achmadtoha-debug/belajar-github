@@ -275,7 +275,12 @@ function hitungTotalBelanja() {
 
     // Memperbarui ringkasan dokumen
     perbaruiRingkasanDokumen();
+
+    // Memperbarui hasil pencarian
     perbaruiFilterBelanja();
+
+    // Memperbarui grafik Dashboard
+    perbaruiGrafikSPJ();
 
 }
 
@@ -1930,9 +1935,7 @@ function perbaruiPratinjauLaporan() {
 // Menampilkan laporan ketika aplikasi dibuka
 
 perbaruiPratinjauLaporan();
-memperbaruiGrafikSPJ();
 
-}
 // =====================================
 // 15. DASHBOARD VALIDASI SPJ
 // =====================================
