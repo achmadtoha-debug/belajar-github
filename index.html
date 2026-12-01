@@ -1489,6 +1489,156 @@
 <hr>
 
 <p>Proyek Pembelajaran GitHub 2026</p>
+    
+<!-- =================================
+     UI.09C.3
+     CUSTOM CONFIRMATION DIALOG
+     ================================= -->
+
+<dialog id="dialog-hapus-barang"
+    class="dialog-hapus-barang"
+    aria-labelledby="judul-dialog-hapus"
+    aria-describedby="pesan-dialog-hapus">
+
+    <form method="dialog">
+
+        <!-- Header dialog -->
+
+        <div class="dialog-header">
+
+            <div class="dialog-ikon-hapus">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="M3 6h18"/>
+                    <path d="M9 6V3h6v3"/>
+                    <path d="M5 6l1 15h12l1-15"/>
+                    <path d="M10 10v7M14 10v7"/>
+
+                </svg>
+
+            </div>
+
+            <button type="submit"
+                value="batal"
+                class="dialog-tutup"
+                aria-label="Tutup dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- Judul dialog -->
+
+        <h2 id="judul-dialog-hapus">
+            Hapus transaksi barang?
+        </h2>
+
+        <p id="pesan-dialog-hapus">
+            Pastikan transaksi berikut merupakan
+            data yang ingin Anda hapus.
+        </p>
+
+
+        <!-- Informasi barang -->
+
+        <div class="dialog-detail-barang">
+
+            <span>Nama Barang</span>
+
+            <strong id="dialog-nama-barang">
+                —
+            </strong>
+
+            <hr>
+
+            <div class="dialog-detail-baris">
+
+                <span>Tanggal Penerimaan</span>
+
+                <strong id="dialog-tanggal-barang">
+                    —
+                </strong>
+
+            </div>
+
+            <div class="dialog-detail-baris">
+
+                <span>Dokumen Faktur</span>
+
+                <strong id="dialog-faktur-barang">
+                    —
+                </strong>
+
+            </div>
+
+            <div class="dialog-detail-baris">
+
+                <span>Jumlah Barang</span>
+
+                <strong id="dialog-jumlah-barang">
+                    —
+                </strong>
+
+            </div>
+
+            <hr>
+
+            <span>Jumlah Harga</span>
+
+            <strong id="dialog-nominal-barang">
+                Rp 0,00
+            </strong>
+
+        </div>
+
+
+        <!-- Peringatan -->
+
+        <div class="dialog-peringatan">
+
+            Data yang dihapus tidak dapat
+            dikembalikan melalui aplikasi.
+
+        </div>
+
+
+        <!-- Tombol konfirmasi -->
+
+        <div class="dialog-tombol">
+
+            <button type="submit"
+                value="batal"
+                class="dialog-batal"
+                autofocus>
+
+                Batal
+
+            </button>
+
+            <button type="submit"
+                value="hapus"
+                class="dialog-konfirmasi-hapus">
+
+                Hapus Barang
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
 <script src="script.js?v=UI092FIX"></script>
  
 </body>
