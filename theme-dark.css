@@ -3108,3 +3108,340 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.08C.1
+   MODERN TABLE DESIGN
+   ===================================== */
+
+
+/* 01. WADAH TABEL TRANSAKSI */
+
+.tabel-transaksi-scroll {
+
+    width: 100%;
+
+    max-height: 520px;
+
+    overflow: auto;
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #344852 #131b24;
+
+}
+
+
+/* 02. STRUKTUR TABEL */
+
+#halaman-belanja
+.tabel-transaksi-scroll table {
+
+    width: 100%;
+
+    min-width: 1450px;
+
+    margin: 0;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    font-size: 12px;
+
+}
+
+
+/* 03. STICKY TABLE HEADER */
+
+#halaman-belanja
+.tabel-transaksi-scroll thead th {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 2;
+
+    background-color: #23323d;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    padding: 16px 14px;
+
+    border-bottom: 1px solid
+        var(--dark-border);
+
+    vertical-align: middle;
+
+}
+
+
+/* 04. ISI TABEL */
+
+#halaman-belanja
+.tabel-transaksi-scroll tbody td {
+
+    padding: 16px 14px;
+
+    border-bottom: 1px solid
+        var(--dark-border);
+
+    vertical-align: middle;
+
+    line-height: 1.6;
+
+}
+
+
+/* 05. NAMA BARANG */
+
+#daftar-penerimaan td:nth-child(2) {
+
+    color: var(--text-primary);
+
+    font-weight: 600;
+
+    min-width: 170px;
+
+    text-align: left;
+
+}
+
+
+/* 06. TANGGAL DAN SATUAN */
+
+#daftar-penerimaan td:nth-child(3),
+
+#daftar-penerimaan td:nth-child(4) {
+
+    white-space: nowrap;
+
+}
+
+
+/* 07. HARGA SATUAN DAN JUMLAH HARGA */
+
+#daftar-penerimaan td:nth-child(6),
+
+#daftar-penerimaan td:nth-child(7) {
+
+    text-align: right;
+
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+#halaman-belanja
+#daftar-penerimaan td:nth-child(7) {
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+}
+
+
+/* 08. KOLOM DOKUMEN */
+
+#daftar-penerimaan td:nth-child(8),
+
+#daftar-penerimaan td:nth-child(9),
+
+#daftar-penerimaan td:nth-child(10) {
+
+    min-width: 135px;
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. KOLOM AKSI */
+
+#daftar-penerimaan td:last-child {
+
+    min-width: 110px;
+
+    white-space: nowrap;
+
+    text-align: center;
+
+}
+
+
+/* 10. UKURAN TOMBOL IKON */
+
+#halaman-belanja
+#daftar-penerimaan .tombol-edit,
+
+#halaman-belanja
+#daftar-penerimaan .tombol-hapus {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    padding: 0;
+
+    margin: 3px;
+
+    font-size: 0;
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    vertical-align: middle;
+
+}
+
+
+/* 11. UKURAN IKON */
+
+#daftar-penerimaan .tombol-edit::before,
+
+#daftar-penerimaan .tombol-hapus::before {
+
+    content: "";
+
+    display: block;
+
+    width: 18px;
+
+    height: 18px;
+
+    background-color: currentColor;
+
+    mask-repeat: no-repeat;
+
+    mask-position: center;
+
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+
+    -webkit-mask-position: center;
+
+    -webkit-mask-size: contain;
+
+}
+
+
+/* 12. IKON EDIT */
+
+#daftar-penerimaan .tombol-edit::before {
+
+    --ikon-edit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 3 5 5M3 21l4-1 14-14-4-4L3 16z'/%3E%3C/svg%3E");
+
+    mask-image: var(--ikon-edit);
+
+    -webkit-mask-image: var(--ikon-edit);
+
+}
+
+
+/* 13. IKON HAPUS */
+
+#daftar-penerimaan .tombol-hapus::before {
+
+    --ikon-hapus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7'/%3E%3C/svg%3E");
+
+    mask-image: var(--ikon-hapus);
+
+    -webkit-mask-image: var(--ikon-hapus);
+
+}
+
+
+/* 14. TOTAL BELANJA */
+
+#halaman-belanja
+.tabel-transaksi-scroll tfoot td {
+
+    background-color: #203632;
+
+    color: var(--primary);
+
+    padding: 18px 14px;
+
+    border-top: 2px solid
+        var(--dark-border);
+
+    font-weight: 700;
+
+}
+
+
+/* 15. NOMINAL TOTAL BELANJA */
+
+#halaman-belanja
+.tabel-transaksi-scroll #total-belanja {
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* 16. MEMPERTAHANKAN FILTER */
+
+#daftar-penerimaan tr[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* 17. FOKUS KEYBOARD */
+
+.tabel-transaksi-scroll:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 18. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .tabel-transaksi-scroll {
+
+        max-height: 420px;
+
+    }
+
+}
