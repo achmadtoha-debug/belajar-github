@@ -1197,6 +1197,8 @@ function perbaruiRingkasanDokumen() {
 
                     validasi();
 
+                    perbaruiGrafikSPJ();
+
                 }
 
             );
