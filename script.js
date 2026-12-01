@@ -2101,9 +2101,78 @@ function perbaruiGrafikSPJ() {
 
         : "Cakupan: seluruh transaksi tersimpan, " +
           "belum mengikuti pilihan periode.";
+    // Memperbarui kartu statistik
+perbaruiKartuDashboard(kelompok, jumlah);
 
 }
 
 // Menjalankan grafik pertama kali
 
 perbaruiGrafikSPJ();
+
+// =====================================
+// 16. DYNAMIC STATISTICS CARDS
+// UI.05
+// =====================================
+
+function perbaruiKartuDashboard(kelompok, jumlah) {
+
+    // Menghitung jumlah rincian barang
+
+    const rincian =
+        tabelPenerimaan.rows.length;
+
+
+    // Menghitung total belanja
+
+    let totalSen = 0;
+
+    for (const dokumen of kelompok.values()) {
+
+        totalSen += dokumen.totalSen;
+
+    }
+
+
+    // Menentukan nilai setiap kartu
+
+    const nilai = {
+
+        "stat-rincian":
+            rincian.toLocaleString("id-ID"),
+
+
+        "stat-total-belanja":
+            Number.isSafeInteger(totalSen)
+
+                ? formatRupiah(totalSen, true)
+
+                : "Nilai tidak valid",
+
+
+        "stat-dokumen":
+            kelompok.size.toLocaleString("id-ID"),
+
+
+        "stat-spj-sesuai":
+            jumlah[0] + " / " + kelompok.size
+
+    };
+
+
+    // Menampilkan nilai pada setiap kartu
+
+    for (const [id, teks] of Object.entries(nilai)) {
+
+        const elemen =
+            document.getElementById(id);
+
+        if (elemen) {
+
+            elemen.textContent = teks;
+
+        }
+
+    }
+
+}
