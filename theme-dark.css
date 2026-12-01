@@ -3966,3 +3966,317 @@ p {
     }
 
 }
+
+/* =====================================
+   UI.09C.1
+   ANIMATION & MICROINTERACTIONS
+   ===================================== */
+
+
+/* 01. ANIMASI KEMUNCULAN HALAMAN */
+
+@keyframes halamanMasuk {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* 02. ANIMASI KEMUNCULAN KARTU */
+
+@keyframes kartuMasuk {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* 03. MENERAPKAN ANIMASI HALAMAN */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+    .konten .halaman {
+
+        animation: halamanMasuk 0.3s ease-out;
+
+    }
+
+
+    /* Animasi kartu statistik */
+
+    #halaman-dashboard .kartu {
+
+        animation: kartuMasuk 0.4s ease-out both;
+
+    }
+
+
+    /* Jeda kemunculan setiap kartu */
+
+    #halaman-dashboard .kartu:nth-child(1) {
+
+        animation-delay: 0.05s;
+
+    }
+
+    #halaman-dashboard .kartu:nth-child(2) {
+
+        animation-delay: 0.10s;
+
+    }
+
+    #halaman-dashboard .kartu:nth-child(3) {
+
+        animation-delay: 0.15s;
+
+    }
+
+    #halaman-dashboard .kartu:nth-child(4) {
+
+        animation-delay: 0.20s;
+
+    }
+
+}
+
+
+/* 04. TRANSISI MENU NAVIGASI */
+
+.sidebar .menu-navigasi li,
+
+.sidebar .menu-navigasi button {
+
+    transition:
+
+        background-color 0.2s ease,
+
+        border-color 0.2s ease,
+
+        color 0.2s ease,
+
+        box-shadow 0.2s ease;
+
+}
+
+
+/* 05. HOVER MENU NAVIGASI */
+
+.sidebar .menu-navigasi li:hover {
+
+    border-color: var(--primary);
+
+    background-color:
+        rgba(53, 213, 124, 0.08);
+
+}
+
+
+.sidebar .menu-navigasi li:hover button {
+
+    color: var(--primary);
+
+}
+
+
+/* 06. TRANSISI KARTU DASHBOARD */
+
+#halaman-dashboard .kartu {
+
+    transition:
+
+        transform 0.25s ease,
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+
+/* 07. HOVER KARTU DASHBOARD */
+
+@media (hover: hover) {
+
+    #halaman-dashboard .kartu:hover {
+
+        transform: translateY(-3px);
+
+        border-color: var(--primary);
+
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.25);
+
+    }
+
+}
+
+
+/* 08. TRANSISI TOMBOL */
+
+.tombol-simpan,
+
+.tombol-reset,
+
+.tombol-edit,
+
+.tombol-hapus,
+
+.pagination-navigasi button,
+
+#lihat-semua-transaksi {
+
+    transition:
+
+        background-color 0.2s ease,
+
+        border-color 0.2s ease,
+
+        color 0.2s ease,
+
+        transform 0.15s ease;
+
+}
+
+
+/* 09. EFEK TOMBOL KETIKA DITEKAN */
+
+.tombol-simpan:active,
+
+.tombol-reset:active,
+
+.tombol-edit:active,
+
+.tombol-hapus:active,
+
+.pagination-navigasi button:not(:disabled):active,
+
+#lihat-semua-transaksi:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* 10. SCROLLBAR NAVIGASI DARK MODE */
+
+.sidebar,
+
+.sidebar .menu-navigasi {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #344852 #131b24;
+
+}
+
+
+.sidebar::-webkit-scrollbar,
+
+.sidebar .menu-navigasi::-webkit-scrollbar {
+
+    height: 6px;
+
+    width: 6px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-track,
+
+.sidebar .menu-navigasi::-webkit-scrollbar-track {
+
+    background-color: #131b24;
+
+    border-radius: 10px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-thumb,
+
+.sidebar .menu-navigasi::-webkit-scrollbar-thumb {
+
+    background-color: #344852;
+
+    border-radius: 10px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+
+.sidebar .menu-navigasi::-webkit-scrollbar-thumb:hover {
+
+    background-color: #35d57c;
+
+}
+
+
+/* 11. FOKUS MENU MELALUI KEYBOARD */
+
+.sidebar .menu-navigasi button:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+/* 12. AKSESIBILITAS ANIMASI */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .konten .halaman,
+
+    #halaman-dashboard .kartu,
+
+    .sidebar .menu-navigasi li,
+
+    .sidebar .menu-navigasi button,
+
+    .tombol-simpan,
+
+    .tombol-reset,
+
+    .tombol-edit,
+
+    .tombol-hapus,
+
+    .pagination-navigasi button,
+
+    #lihat-semua-transaksi {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
