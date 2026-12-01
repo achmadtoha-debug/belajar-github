@@ -364,3 +364,105 @@
     }
 
 }
+
+/* =====================================
+   NUSP.01A.1
+   HALAMAN MASTER DATA TERPISAH
+   ===================================== */
+
+@media screen {
+
+    /* 01. LATAR BELAKANG HALAMAN */
+
+    .konten > #halaman-master-data.halaman {
+
+        background-color: transparent;
+
+        color: var(--text-primary);
+
+        padding: 0;
+
+        margin: 0;
+
+        border: none;
+
+        border-radius: 0;
+
+        box-shadow: none;
+
+        width: 100%;
+
+        min-width: 0;
+
+        color-scheme: dark;
+
+    }
+
+
+    /* 02. LIGHT MODE */
+
+    html[data-theme="light"]
+    .konten > #halaman-master-data.halaman {
+
+        color-scheme: light;
+
+    }
+
+
+    /* 03. JUDUL HALAMAN */
+
+    .konten > #halaman-master-data.halaman h2 {
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 26px;
+
+        font-weight: 700;
+
+        margin: 0 0 16px;
+
+    }
+
+
+    .deskripsi-master-data {
+
+        color: var(--text-secondary);
+
+        font-size: 13px;
+
+        line-height: 1.7;
+
+    }
+
+
+    /* 04. IKON DATABASE PADA NAVIGASI */
+
+    .sidebar .menu-navigasi
+    > li.menu-master-data {
+
+        --ikon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0'/%3E%3C/svg%3E");
+
+    }
+
+
+    /* 05. TAMPILAN SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .konten > #halaman-master-data.halaman h2 {
+
+            font-size: 20px;
+
+        }
+
+        #master-nusp {
+
+            margin-top: 20px;
+
+        }
+
+    }
+
+}
