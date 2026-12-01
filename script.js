@@ -2104,6 +2104,7 @@ function perbaruiGrafikSPJ() {
     // Memperbarui kartu statistik
 perbaruiKartuDashboard(kelompok, jumlah);
 perbaruiGrafikBelanjaBulanan();
+perbaruiTransaksiTerbaru();
     
 }
 
@@ -2563,3 +2564,280 @@ if (pilihanTahunGrafik) {
 // Menampilkan grafik pertama kali
 
 perbaruiGrafikBelanjaBulanan();
+
+// =====================================
+// 18. RECENT TRANSACTIONS
+// UI.07
+// =====================================
+
+function perbaruiTransaksiTerbaru() {
+
+    // Mengambil elemen HTML
+
+    const wadah = document.getElementById(
+        "daftar-transaksi-terbaru"
+    );
+
+    const informasi = document.getElementById(
+        "info-transaksi-terbaru"
+    );
+
+    if (!wadah || !informasi ||
+        !tabelPenerimaan) {
+
+        return;
+
+    }
+
+
+    // Mengosongkan tampilan sebelumnya
+
+    wadah.replaceChildren();
+
+
+    // Mengambil seluruh transaksi
+
+    const semuaTransaksi = Array.from(
+        tabelPenerimaan.rows
+    );
+
+
+    // Mengurutkan tanggal terbaru
+
+    const transaksiTerbaru = semuaTransaksi
+
+        .sort(function (a, b) {
+
+            const tanggalA =
+                a.cells[2].textContent;
+
+            const tanggalB =
+                b.cells[2].textContent;
+
+            return tanggalB.localeCompare(
+                tanggalA
+            ) ||
+                b.sectionRowIndex -
+                a.sectionRowIndex;
+
+        })
+
+        .slice(0, 5);
+
+
+    // Apabila belum ada transaksi
+
+    if (transaksiTerbaru.length === 0) {
+
+        const pesan =
+            document.createElement("p");
+
+        pesan.className =
+            "transaksi-terbaru-kosong";
+
+        pesan.textContent =
+            "Belum ada transaksi penerimaan barang.";
+
+        wadah.appendChild(pesan);
+
+        informasi.textContent = "0 transaksi";
+
+        return;
+
+    }
+
+
+    // Menampilkan transaksi terbaru
+
+    for (const sumber of transaksiTerbaru) {
+
+        // Membaca data barang
+
+        const nama =
+            sumber.cells[1].textContent;
+
+        const tanggal =
+            sumber.cells[2].textContent;
+
+        const satuan =
+            sumber.cells[3].textContent;
+
+        const jumlah =
+            sumber.cells[4].textContent;
+
+        const faktur =
+            sumber.cells[8].textContent;
+
+        const totalSen =
+            Number(sumber.dataset.totalSen);
+
+
+        // Membuat kartu transaksi
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "item-transaksi-terbaru";
+
+
+        // Membuat wadah ikon
+
+        const ikon =
+            document.createElement("div");
+
+        ikon.className =
+            "ikon-transaksi-terbaru";
+
+        ikon.setAttribute(
+            "aria-hidden", "true"
+        );
+
+
+        // Ikon SVG barang
+        // Kode SVG ini bersifat tetap
+
+        ikon.innerHTML = `
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="M12 3 3 8v8l9 5 9-5V8z"/>
+                <path d="m3 8 9 5 9-5"/>
+                <path d="M12 13v8"/>
+
+            </svg>
+        `;
+
+
+        // Membuat detail transaksi
+
+        const detail =
+            document.createElement("div");
+
+        detail.className =
+            "detail-transaksi-terbaru";
+
+
+        // Nama barang
+
+        const judul =
+            document.createElement("strong");
+
+        judul.textContent = nama;
+
+
+        // Jumlah dan tanggal
+
+        const keterangan =
+            document.createElement("span");
+
+        keterangan.textContent =
+
+            jumlah + " " + satuan +
+
+            " • " +
+
+            formatTanggalLaporan(tanggal);
+
+
+        // Dokumen faktur
+
+        const dokumen =
+            document.createElement("span");
+
+        dokumen.textContent =
+            faktur || "Belum memiliki faktur";
+
+
+        // Menggabungkan detail barang
+
+        detail.appendChild(judul);
+
+        detail.appendChild(keterangan);
+
+        detail.appendChild(dokumen);
+
+
+        // Menampilkan nominal belanja
+
+        const nominal =
+            document.createElement("strong");
+
+        nominal.className =
+            "nominal-transaksi-terbaru";
+
+        nominal.textContent =
+            Number.isSafeInteger(totalSen)
+
+                ? formatRupiah(totalSen, true)
+
+                : "Nilai tidak valid";
+
+
+        // Menggabungkan seluruh komponen
+
+        item.appendChild(ikon);
+
+        item.appendChild(detail);
+
+        item.appendChild(nominal);
+
+        wadah.appendChild(item);
+
+    }
+
+
+    // Menampilkan jumlah rincian
+
+    informasi.textContent =
+
+        "Menampilkan " +
+
+        transaksiTerbaru.length +
+
+        " dari " +
+
+        semuaTransaksi.length +
+
+        " rincian";
+
+}
+
+
+// =====================================
+// TOMBOL LIHAT SEMUA TRANSAKSI
+// =====================================
+
+const tombolLihatSemuaTransaksi =
+    document.getElementById(
+        "lihat-semua-transaksi"
+    );
+
+if (tombolLihatSemuaTransaksi) {
+
+    tombolLihatSemuaTransaksi.addEventListener(
+
+        "click",
+
+        function () {
+
+            resetFilterBelanja();
+
+            tampilkanHalaman(
+                "halaman-belanja"
+            );
+
+        }
+
+    );
+
+}
+
+
+// Menampilkan transaksi pertama kali
+
+perbaruiTransaksiTerbaru();
