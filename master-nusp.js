@@ -848,3 +848,121 @@
     );
 
 })();
+
+/* =====================================
+   NUSP.01B - STATUS IMPORT EXCEL
+   ===================================== */
+
+@media screen {
+
+    #status-master-nusp {
+
+        padding: 14px 18px;
+        border-radius: 9px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+
+    }
+
+
+    /* Import berhasil */
+
+    #status-master-nusp[data-kondisi="berhasil"] {
+
+        color: var(--primary);
+
+        background-color:
+            rgba(53, 213, 124, 0.08);
+
+        border: 1px solid
+            rgba(53, 213, 124, 0.20);
+
+    }
+
+
+    /* Import gagal */
+
+    #status-master-nusp[data-kondisi="gagal"] {
+
+        color: var(--accent-red);
+
+        background-color:
+            rgba(240, 82, 131, 0.08);
+
+        border: 1px solid
+            rgba(240, 82, 131, 0.20);
+
+    }
+
+
+    /* Proses import */
+
+    #status-master-nusp[data-kondisi="proses"] {
+
+        color: var(--text-secondary);
+
+        background-color:
+            var(--dark-elevated);
+
+    }
+
+
+    /* Data perlu diperiksa */
+
+    #master-nusp .nusp-tabel
+    tr.nusp-perlu-verifikasi td:first-child {
+
+        box-shadow:
+            inset 3px 0 0 var(--accent-yellow);
+
+    }
+
+
+    /* Kode NUSP */
+
+    #master-nusp .nusp-tabel
+    tbody td:nth-child(2) {
+
+        color: var(--primary);
+
+        font-variant-numeric: tabular-nums;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* Informasi jumlah data */
+
+    #informasi-hasil-nusp {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        margin-top: 18px;
+
+    }
+
+
+    /* Efek hover tabel */
+
+    #master-nusp .nusp-tabel tbody tr:hover td {
+
+        background-color:
+            var(--dark-elevated);
+
+    }
+
+
+    /* Fokus tombol import */
+
+    .nusp-tombol-import:focus-visible {
+
+        outline: 2px solid var(--primary);
+
+        outline-offset: 3px;
+
+    }
+
+}
