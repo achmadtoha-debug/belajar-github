@@ -1291,3 +1291,369 @@ body > p {
     }
 
 }
+
+/* =====================================
+   UI.06
+   MONTHLY SPENDING BAR CHART
+   ===================================== */
+
+
+/* Panel utama */
+
+.panel-belanja-bulanan {
+
+    background-color: var(--dark-surface);
+
+    border: 1px solid var(--dark-border);
+
+    border-radius: 16px;
+
+    padding: 28px;
+
+    margin: 24px 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* Total belanja tahunan */
+
+.total-belanja-tahunan {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 30px;
+
+}
+
+
+.total-belanja-tahunan span {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+#total-belanja-tahunan {
+
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(22px, 3vw, 32px);
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* Scroll grafik */
+
+.grafik-belanja-scroll {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+/* Area grafik */
+
+.grafik-belanja-area {
+
+    display: grid;
+
+    grid-template-columns: 80px minmax(0, 1fr);
+
+    gap: 12px;
+
+    min-width: 720px;
+
+    padding: 10px 0;
+
+}
+
+
+/* Skala nominal */
+
+.skala-grafik-belanja {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    height: 230px;
+
+    text-align: right;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* Wadah 12 batang grafik */
+
+.batang-belanja-bulanan {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(12, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+
+/* Tombol setiap bulan */
+
+.batang-bulan {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: var(--font-body);
+
+    color: var(--text-secondary);
+
+}
+
+
+/* Background batang */
+
+.batang-track {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 52px;
+
+    height: 230px;
+
+    background-color: var(--dark-elevated);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+}
+
+
+/* Isi batang grafik */
+
+.batang-isi {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    height: var(--tinggi, 0%);
+
+    background: linear-gradient(
+
+        to top,
+
+        #159957,
+
+        #35d57c
+
+    );
+
+    border-radius: 8px 8px 0 0;
+
+    transition: height 0.4s ease;
+
+}
+
+
+/* Nama bulan */
+
+.batang-nama {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+/* Bulan yang dipilih */
+
+.batang-bulan.aktif .batang-track {
+
+    outline: 1px solid var(--primary);
+
+    outline-offset: 2px;
+
+}
+
+
+.batang-bulan.aktif .batang-nama {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+
+.batang-bulan:hover .batang-track {
+
+    background-color: #344852;
+
+}
+
+
+.batang-bulan:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 4px;
+
+    border-radius: 8px;
+
+}
+
+
+/* Panel rincian bulan */
+
+.rincian-grafik-belanja {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background-color: var(--dark-elevated);
+
+    border-radius: 12px;
+
+}
+
+
+.rincian-grafik-belanja > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+#nama-bulan-grafik {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+#nominal-bulan-grafik {
+
+    color: var(--primary);
+
+    font-family: var(--font-heading);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+#jumlah-transaksi-bulan {
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+}
+
+
+#catatan-grafik-belanja {
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    margin-top: 20px;
+
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .panel-belanja-bulanan {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .batang-isi {
+
+        transition: none;
+
+    }
+
+}
