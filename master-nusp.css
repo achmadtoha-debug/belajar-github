@@ -1,0 +1,366 @@
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.01A - MASTER DATA PERSEDIAAN
+   ===================================== */
+
+@media screen {
+
+    /* 01. WADAH MASTER NUSP */
+
+    #master-nusp {
+
+        width: 100%;
+        min-width: 0;
+        margin-top: 30px;
+        box-sizing: border-box;
+
+    }
+
+
+    /* 02. HEADER MASTER NUSP */
+
+    .master-nusp-header {
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+
+    }
+
+
+    #master-nusp .master-nusp-header h3 {
+
+        color: var(--text-primary);
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 8px;
+
+    }
+
+
+    #master-nusp p {
+
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.7;
+
+    }
+
+
+    /* 03. KARTU STATISTIK */
+
+    .nusp-statistik-grid {
+
+        display: grid;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+
+    }
+
+
+    .nusp-kartu {
+
+        background-color: var(--dark-surface);
+        border: 1px solid var(--dark-border);
+        border-left: 3px solid var(--primary);
+        border-radius: 14px;
+        padding: 22px;
+        min-width: 0;
+
+    }
+
+
+    .nusp-kartu:nth-child(2) {
+
+        border-left-color: var(--accent-lime);
+
+    }
+
+
+    .nusp-kartu:nth-child(3) {
+
+        border-left-color: var(--accent-blue);
+
+    }
+
+
+    .nusp-kartu span {
+
+        display: block;
+        color: var(--text-secondary);
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+
+    }
+
+
+    .nusp-kartu strong {
+
+        display: block;
+        color: var(--text-primary);
+        font-family: var(--font-heading);
+        font-size: 28px;
+        font-weight: 800;
+
+    }
+
+
+    /* 04. PANEL MASTER */
+
+    .nusp-panel {
+
+        background-color: var(--dark-surface);
+        border: 1px solid var(--dark-border);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 24px;
+        min-width: 0;
+        box-sizing: border-box;
+
+    }
+
+
+    #master-nusp .nusp-panel h3 {
+
+        font-family: var(--font-heading);
+        color: var(--text-primary);
+        font-size: 18px;
+        margin: 0 0 12px;
+
+    }
+
+
+    /* 05. AREA IMPORT EXCEL */
+
+    .nusp-area-import {
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background-color: var(--dark-background);
+        border: 2px dashed var(--dark-border);
+        border-radius: 12px;
+        padding: 32px 16px;
+        text-align: center;
+
+    }
+
+
+    .nusp-ikon-excel {
+
+        width: 48px;
+        height: 48px;
+        color: var(--primary);
+
+    }
+
+
+    .nusp-area-import strong {
+
+        color: var(--text-primary);
+        font-size: 15px;
+
+    }
+
+
+    .nusp-tombol-import {
+
+        background-color: var(--primary);
+        color: #131b24;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 22px;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+
+    }
+
+
+    html[data-theme="light"]
+    .nusp-tombol-import {
+
+        color: #ffffff;
+
+    }
+
+
+    .nusp-tombol-import:disabled {
+
+        opacity: 0.6;
+        cursor: not-allowed;
+
+    }
+
+
+    /* 06. INFORMASI MASTER */
+
+    #status-master-nusp {
+
+        color: var(--text-secondary);
+        font-size: 12px;
+        margin-top: 16px;
+
+    }
+
+
+    /* 07. PENCARIAN */
+
+    #cari-master-nusp {
+
+        width: 100%;
+        padding: 13px 16px;
+        background-color: var(--dark-background);
+        color: var(--text-primary);
+        border: 1px solid var(--dark-border);
+        border-radius: 9px;
+        box-sizing: border-box;
+        font-family: var(--font-body);
+        font-size: 13px;
+        margin: 12px 0 20px;
+
+    }
+
+
+    #cari-master-nusp:focus {
+
+        outline: 2px solid var(--primary);
+
+    }
+
+
+    /* 08. TABEL MASTER NUSP */
+
+    .nusp-tabel-scroll {
+
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--dark-border);
+        border-radius: 10px;
+
+    }
+
+
+    #master-nusp .nusp-tabel {
+
+        width: 100%;
+        min-width: 1050px;
+        border-collapse: collapse;
+
+    }
+
+
+    #master-nusp .nusp-tabel th {
+
+        background-color: var(--dark-elevated);
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        padding: 16px;
+        white-space: nowrap;
+
+    }
+
+
+    #master-nusp .nusp-tabel td {
+
+        background-color: var(--dark-surface);
+        color: var(--text-primary);
+        font-size: 12px;
+        padding: 16px;
+        border-bottom: 1px solid var(--dark-border);
+
+    }
+
+
+    #master-nusp .nusp-tabel
+    tbody tr:nth-child(even) td {
+
+        background-color: var(--dark-elevated);
+
+    }
+
+
+    #master-nusp .nusp-tabel td.nusp-data-kosong {
+
+        text-align: center;
+        color: var(--text-secondary);
+        padding: 44px 20px;
+
+    }
+
+
+    /* 09. RESPONSIVE TABLET */
+
+    @media (max-width: 1000px) {
+
+        .nusp-statistik-grid {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+    }
+
+
+    /* 10. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .nusp-statistik-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+        }
+
+
+        .nusp-panel {
+
+            padding: 16px;
+
+        }
+
+
+        .nusp-kartu {
+
+            padding: 18px;
+
+        }
+
+
+        #master-nusp .master-nusp-header h3 {
+
+            font-size: 19px;
+
+        }
+
+    }
+
+}
+
+
+/* MASTER NUSP TIDAK IKUT DICETAK */
+
+@media print {
+
+    #master-nusp {
+
+        display: none !important;
+
+    }
+
+}
