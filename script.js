@@ -104,14 +104,34 @@ function simpanBarang() {
         !Number.isFinite(jumlah) || jumlah <= 0 ||
         !Number.isSafeInteger(hargaSen) || hargaSen < 0) {
 
-        alert("Mohon lengkapi data barang dengan benar.");
+        
+tampilkanToast(
+
+    "Data belum lengkap",
+
+    "Mohon lengkapi data barang dengan benar.",
+
+    "error"
+
+);
+
         return;
 
     }
 
     if (!Number.isSafeInteger(Math.round(jumlah * hargaSen))) {
 
-        alert("Nilai belanja terlalu besar.");
+        
+tampilkanToast(
+
+    "Nilai belanja tidak valid",
+
+    "Nilai belanja terlalu besar.",
+
+    "error"
+
+);
+
         return;
 
     }
@@ -136,13 +156,50 @@ function simpanBarang() {
 
     }, barisDiedit);
 
-    // Menghitung total belanja
-    hitungTotalBelanja();
+    /
+    // Menentukan jenis tindakan
+
+    const sedangEdit =
+        barisDiedit !== null;
+
 
     // Menyimpan data
+
     simpanDataLokal();
 
+
+    // Menampilkan notifikasi
+
+    if (sedangEdit) {
+
+        notifikasiHasilTransaksi(
+
+            "Data berhasil diperbarui",
+
+            nama + " telah diperbarui.",
+
+            "info"
+
+        );
+
+    } else {
+
+        notifikasiHasilTransaksi(
+
+            "Barang berhasil disimpan",
+
+            nama + " telah ditambahkan " +
+            "ke daftar penerimaan.",
+
+            "sukses"
+
+        );
+
+    }
+
+
     // Mengosongkan formulir
+
     jumlahBarang.form.reset();
 
 }
@@ -308,11 +365,24 @@ function hapusBarang(baris) {
 
     }
 
+    
     hitungTotalBelanja();
 
     simpanDataLokal();
 
+    notifikasiHasilTransaksi(
+
+        "Barang berhasil dihapus",
+
+        "Transaksi telah dihapus dan " +
+        "total belanja telah diperbarui.",
+
+        "peringatan"
+
+    );
+
 }
+
 
 
 // Fungsi mengedit barang
