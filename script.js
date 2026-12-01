@@ -156,7 +156,7 @@ tampilkanToast(
 
     }, barisDiedit);
 
-    /
+    
     // Menentukan jenis tindakan
 
     const sedangEdit =
@@ -175,9 +175,7 @@ tampilkanToast(
         notifikasiHasilTransaksi(
 
             "Data berhasil diperbarui",
-
             nama + " telah diperbarui.",
-
             "info"
 
         );
@@ -187,7 +185,6 @@ tampilkanToast(
         notifikasiHasilTransaksi(
 
             "Barang berhasil disimpan",
-
             nama + " telah ditambahkan " +
             "ke daftar penerimaan.",
 
