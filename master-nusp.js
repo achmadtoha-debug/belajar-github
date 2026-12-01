@@ -16,12 +16,15 @@
     const FORMAT_NOMOR =
         new Intl.NumberFormat("id-ID");
 
-    const BATAS_TAMPILAN = 50;
+    // Pengaturan pagination Master NUSP
 
-    let masterBarang = [];
+let batasTampilanNusp = 50;
 
-    let sumberMaster = null;
+let halamanNusp = 1;
 
+let masterBarang = [];
+
+let sumberMaster = null;
 
     // 02. MENGAMBIL ELEMEN HTML
 
@@ -425,168 +428,451 @@
     }
 
 
-    // 09. MENAMPILKAN TABEL MASTER
+   
+// 09. MENAMPILKAN TABEL MASTER
+// NUSP.01C.1 - PAGINATION
 
-    function tampilkanMaster() {
+function tampilkanMaster() {
 
-        const kataKunci =
-            pencarian.value
-                .trim()
-                .toLowerCase();
+    // Membaca kata kunci pencarian
 
-        const hasilPencarian =
-            masterBarang.filter(barang => {
-
-                const teks = [
-                    barang.kodeNusp,
-                    barang.nama,
-                    barang.namaBarang,
-                    barang.satuan,
-                    barang.kodeKelompok,
-                    barang.jenisBarang
-                ].join(" ").toLowerCase();
-
-                return teks.includes(kataKunci);
-
-            });
+    const kataKunci =
+        pencarian.value.trim().toLowerCase();
 
 
-        // Membatasi baris yang ditampilkan
+    // Menyaring seluruh master barang
 
-        const dataTampil = hasilPencarian.slice(
-            0,
-            BATAS_TAMPILAN
-        );
+    const hasilPencarian =
+        masterBarang.filter(barang => {
 
-        const fragment =
-            document.createDocumentFragment();
-
-
-        // Membuat baris tabel
-
-        dataTampil.forEach((barang, index) => {
-
-            const tr =
-                document.createElement("tr");
-
-            const isi = [
-
-                index + 1,
+            const teks = [
 
                 barang.kodeNusp,
-
-                barang.nama || "—",
-
+                barang.nama,
                 barang.namaBarang,
-
-                barang.satuan || "Belum tersedia",
-
+                barang.satuan,
                 barang.kodeKelompok,
+                barang.jenisBarang
 
-                barang.jenisBarang || "—"
+            ].join(" ").toLowerCase();
 
-            ];
-
-            isi.forEach(nilai => {
-
-                const td =
-                    document.createElement("td");
-
-                td.textContent = nilai;
-
-                tr.appendChild(td);
-
-            });
-
-            if (barang.perluVerifikasi) {
-
-                tr.classList.add(
-                    "nusp-perlu-verifikasi"
-                );
-
-                tr.title =
-                    "Periksa data sumber pada baris " +
-                    barang.barisExcel;
-
-            }
-
-            fragment.appendChild(tr);
+            return teks.includes(kataKunci);
 
         });
 
 
-        // Jika tidak terdapat hasil
+    // Menghitung jumlah halaman
 
-        if (dataTampil.length === 0) {
+    const totalData = hasilPencarian.length;
 
-            const tr =
-                document.createElement("tr");
+    const totalHalaman = Math.max(
+
+        1,
+
+        Math.ceil(
+            totalData / batasTampilanNusp
+        )
+
+    );
+
+
+    // Memastikan halaman tetap valid
+
+    halamanNusp = Math.max(
+
+        1,
+
+        Math.min(halamanNusp, totalHalaman)
+
+    );
+
+
+    // Menentukan posisi awal dan akhir
+
+    const awal =
+        (halamanNusp - 1) * batasTampilanNusp;
+
+    const akhir = Math.min(
+
+        awal + batasTampilanNusp,
+
+        totalData
+
+    );
+
+
+    // Mengambil barang sesuai halaman aktif
+
+    const dataTampil =
+        hasilPencarian.slice(awal, akhir);
+
+    const fragment =
+        document.createDocumentFragment();
+
+
+    // Membuat baris tabel
+
+    dataTampil.forEach((barang, index) => {
+
+        const tr =
+            document.createElement("tr");
+
+        const isi = [
+
+            awal + index + 1,
+
+            barang.kodeNusp,
+
+            barang.nama || "—",
+
+            barang.namaBarang,
+
+            barang.satuan || "Belum tersedia",
+
+            barang.kodeKelompok,
+
+            barang.jenisBarang || "—"
+
+        ];
+
+
+        isi.forEach(nilai => {
 
             const td =
                 document.createElement("td");
 
-            td.colSpan = 7;
-
-            td.className = "nusp-data-kosong";
-
-            td.textContent =
-                masterBarang.length === 0
-                    ? "Belum tersedia Master NUSP."
-                    : "Data barang tidak ditemukan.";
+            td.textContent = nilai;
 
             tr.appendChild(td);
 
-            fragment.appendChild(tr);
+        });
+
+
+        // Menandai barang yang perlu diperiksa
+
+        if (barang.perluVerifikasi) {
+
+            tr.classList.add(
+                "nusp-perlu-verifikasi"
+            );
+
+            tr.title =
+                "Periksa data sumber pada baris " +
+                barang.barisExcel;
 
         }
 
-        tabel.replaceChildren(fragment);
+        fragment.appendChild(tr);
+
+    });
 
 
-        // Menampilkan informasi jumlah hasil
+    // Menampilkan kondisi data kosong
 
-        let informasi =
-            document.getElementById(
-                "informasi-hasil-nusp"
-            );
+    if (dataTampil.length === 0) {
 
-        if (!informasi) {
+        const tr =
+            document.createElement("tr");
 
-            informasi =
-                document.createElement("p");
+        const td =
+            document.createElement("td");
 
-            informasi.id =
-                "informasi-hasil-nusp";
+        td.colSpan = 7;
 
-            tabel.closest("table")
-                .parentElement
-                .insertAdjacentElement(
-                    "afterend",
-                    informasi
-                );
+        td.className = "nusp-data-kosong";
 
-        }
+        td.textContent =
+            masterBarang.length === 0
 
-        informasi.textContent =
+                ? "Belum tersedia Master NUSP."
 
-            "Menampilkan " +
+                : "Data barang tidak ditemukan.";
 
-            FORMAT_NOMOR.format(dataTampil.length) +
+        tr.appendChild(td);
 
-            " dari " +
-
-            FORMAT_NOMOR.format(
-                hasilPencarian.length
-            ) +
-
-            " hasil pencarian. Total master: " +
-
-            FORMAT_NOMOR.format(
-                masterBarang.length
-            );
+        fragment.appendChild(tr);
 
     }
 
+
+    // Memperbarui tabel
+
+    tabel.replaceChildren(fragment);
+
+
+    // Membuat kontrol pagination
+
+    let kontrol =
+        document.getElementById(
+            "pagination-master-nusp"
+        );
+
+
+    // Kontrol hanya dibuat satu kali
+
+    if (!kontrol) {
+
+        kontrol =
+            document.createElement("div");
+
+        kontrol.id = "pagination-master-nusp";
+
+        kontrol.className = "nusp-pagination";
+
+
+        kontrol.innerHTML = `
+
+            <div class="nusp-pagination-limit">
+
+                <label for="nusp-limit">
+
+                    Tampilkan
+
+                </label>
+
+                <select id="nusp-limit">
+
+                    <option value="10">10</option>
+
+                    <option value="25">25</option>
+
+                    <option value="50">50</option>
+
+                    <option value="100">100</option>
+
+                </select>
+
+                <span>data per halaman</span>
+
+            </div>
+
+
+            <div id="informasi-hasil-nusp"
+                role="status">
+            </div>
+
+
+            <div class="nusp-pagination-tombol">
+
+                <button type="button"
+                    id="nusp-pertama"
+                    title="Halaman pertama"
+                    aria-label="Halaman pertama">
+
+                    &laquo;
+
+                </button>
+
+
+                <button type="button"
+                    id="nusp-sebelumnya"
+                    title="Halaman sebelumnya"
+                    aria-label="Halaman sebelumnya">
+
+                    &lsaquo;
+
+                </button>
+
+
+                <span id="nusp-halaman-aktif">
+
+                    1 / 1
+
+                </span>
+
+
+                <button type="button"
+                    id="nusp-berikutnya"
+                    title="Halaman berikutnya"
+                    aria-label="Halaman berikutnya">
+
+                    &rsaquo;
+
+                </button>
+
+
+                <button type="button"
+                    id="nusp-terakhir"
+                    title="Halaman terakhir"
+                    aria-label="Halaman terakhir">
+
+                    &raquo;
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        // Menempatkan pagination di bawah tabel
+
+        tabel.closest("table")
+            .parentElement
+            .insertAdjacentElement(
+                "afterend",
+                kontrol
+            );
+
+
+        // Mengubah jumlah data per halaman
+
+        document.getElementById("nusp-limit")
+            .addEventListener("change", function () {
+
+                batasTampilanNusp =
+                    Number(this.value);
+
+                halamanNusp = 1;
+
+                tampilkanMaster();
+
+            });
+
+
+        // Menuju halaman pertama
+
+        document.getElementById("nusp-pertama")
+            .addEventListener("click", function () {
+
+                halamanNusp = 1;
+
+                tampilkanMaster();
+
+            });
+
+
+        // Menuju halaman sebelumnya
+
+        document.getElementById("nusp-sebelumnya")
+            .addEventListener("click", function () {
+
+                halamanNusp--;
+
+                tampilkanMaster();
+
+            });
+
+
+        // Menuju halaman berikutnya
+
+        document.getElementById("nusp-berikutnya")
+            .addEventListener("click", function () {
+
+                halamanNusp++;
+
+                tampilkanMaster();
+
+            });
+
+
+        // Menuju halaman terakhir
+
+        document.getElementById("nusp-terakhir")
+            .addEventListener("click", function () {
+
+                halamanNusp = Math.max(
+
+                    1,
+
+                    Math.ceil(
+
+                        masterBarang.filter(barang => {
+
+                            const teks = [
+
+                                barang.kodeNusp,
+                                barang.nama,
+                                barang.namaBarang,
+                                barang.satuan,
+                                barang.kodeKelompok,
+                                barang.jenisBarang
+
+                            ].join(" ").toLowerCase();
+
+                            return teks.includes(
+
+                                pencarian.value
+                                    .trim()
+                                    .toLowerCase()
+
+                            );
+
+                        }).length /
+
+                        batasTampilanNusp
+
+                    )
+
+                );
+
+                tampilkanMaster();
+
+            });
+
+    }
+
+
+    // Menyesuaikan dropdown jumlah data
+
+    document.getElementById("nusp-limit").value =
+        String(batasTampilanNusp);
+
+
+    // Menampilkan informasi jumlah barang
+
+    document.getElementById(
+        "informasi-hasil-nusp"
+    ).textContent =
+
+        "Menampilkan " +
+
+        FORMAT_NOMOR.format(
+            totalData === 0 ? 0 : awal + 1
+        ) +
+
+        "–" +
+
+        FORMAT_NOMOR.format(akhir) +
+
+        " dari " +
+
+        FORMAT_NOMOR.format(totalData) +
+
+        " barang";
+
+
+    // Menampilkan nomor halaman aktif
+
+    document.getElementById(
+        "nusp-halaman-aktif"
+    ).textContent =
+
+        halamanNusp + " / " + totalHalaman;
+
+
+    // Menyesuaikan status tombol
+
+    document.getElementById(
+        "nusp-pertama"
+    ).disabled = halamanNusp <= 1;
+
+
+    document.getElementById(
+        "nusp-sebelumnya"
+    ).disabled = halamanNusp <= 1;
+
+
+    document.getElementById(
+        "nusp-berikutnya"
+    ).disabled = halamanNusp >= totalHalaman;
+
+
+    document.getElementById(
+        "nusp-terakhir"
+    ).disabled = halamanNusp >= totalHalaman;
+
+}
 
     // 10. MEMUAT DATA TERSIMPAN
 
@@ -726,6 +1012,8 @@
 
             pencarian.value = "";
 
+            halamanNusp = 1;
+
             perbaruiStatistik();
 
             tampilkanMaster();
@@ -830,14 +1118,19 @@
 
     // 14. MENGAKTIFKAN PENCARIAN
 
-    pencarian.addEventListener(
+  pencarian.addEventListener(
 
-        "input",
+    "input",
 
-        tampilkanMaster
+    function () {
 
-    );
+        halamanNusp = 1;
 
+        tampilkanMaster();
+
+    }
+
+);
 
     // 15. INISIALISASI MASTER NUSP
 
