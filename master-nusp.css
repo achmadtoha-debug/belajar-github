@@ -2016,3 +2016,323 @@
     }
 
 }
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.02B - NORMALISASI MASTER SATUAN
+   ===================================== */
+
+@media screen {
+
+    /* 01. STATISTIK NORMALISASI */
+
+    .satuan-normalisasi-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 16px;
+
+        margin-top: 24px;
+
+    }
+
+
+    .satuan-normalisasi-kartu {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 14px;
+
+        padding: 22px;
+
+        background-color:
+            var(--dark-elevated);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 12px;
+
+        border-left: 3px solid #60a5fa;
+
+    }
+
+
+    .satuan-normalisasi-kartu:nth-child(2) {
+
+        border-left-color: var(--primary);
+
+    }
+
+
+    .satuan-normalisasi-kartu:nth-child(3) {
+
+        border-left-color: #eab308;
+
+    }
+
+
+    .satuan-normalisasi-kartu span {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        letter-spacing: 0.5px;
+
+    }
+
+
+    .satuan-normalisasi-kartu strong {
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 28px;
+
+        font-weight: 800;
+
+    }
+
+
+    /* 02. CATATAN NORMALISASI */
+
+    .satuan-normalisasi-catatan {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        line-height: 1.8;
+
+        margin: 20px 0;
+
+    }
+
+
+    /* 03. TOMBOL NORMALISASI */
+
+    .satuan-normalisasi-tombol {
+
+        display: flex;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        margin: 20px 0;
+
+    }
+
+
+    #terapkan-saran-satuan,
+    #batal-normalisasi-satuan,
+    #simpan-normalisasi-satuan {
+
+        min-height: 42px;
+
+        padding: 12px 20px;
+
+        background-color:
+            var(--dark-elevated);
+
+        color: var(--text-primary);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 8px;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+    }
+
+
+    #terapkan-saran-satuan {
+
+        color: var(--primary);
+
+    }
+
+
+    #simpan-normalisasi-satuan {
+
+        background-color: var(--primary);
+
+        color: #131b24;
+
+        border-color: var(--primary);
+
+    }
+
+
+    #panel-normalisasi-satuan button:not(:disabled):hover {
+
+        filter: brightness(1.08);
+
+    }
+
+
+    #panel-normalisasi-satuan button:disabled {
+
+        opacity: 0.4;
+
+        cursor: not-allowed;
+
+    }
+
+
+    /* 04. INPUT SATUAN STANDAR */
+
+    .input-standar-satuan {
+
+        width: 100%;
+
+        min-width: 120px;
+
+        min-height: 40px;
+
+        padding: 10px 14px;
+
+        box-sizing: border-box;
+
+        background-color:
+            var(--dark-background);
+
+        color: var(--text-primary);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 8px;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+    }
+
+
+    .input-standar-satuan:focus {
+
+        outline: 2px solid var(--primary);
+
+        outline-offset: 1px;
+
+    }
+
+
+    .input-standar-satuan.satuan-diselaraskan {
+
+        border-color: #eab308;
+
+        color: #eab308;
+
+    }
+
+
+    /* 05. FOOTER NORMALISASI */
+
+    .satuan-normalisasi-footer {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 16px;
+
+        padding-top: 22px;
+
+        margin-top: 22px;
+
+        border-top: 1px solid
+            var(--dark-border);
+
+    }
+
+
+    #status-normalisasi-satuan {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+        margin: 0;
+
+    }
+
+
+    /* 06. LIGHT MODE */
+
+    html[data-theme="light"]
+    #simpan-normalisasi-satuan {
+
+        color: #ffffff;
+
+    }
+
+
+    html[data-theme="light"]
+    .input-standar-satuan.satuan-diselaraskan {
+
+        color: #854d0e;
+
+    }
+
+
+    /* 07. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .satuan-normalisasi-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+        }
+
+
+        .satuan-normalisasi-kartu {
+
+            padding: 16px;
+
+        }
+
+
+        .satuan-normalisasi-tombol,
+        .satuan-normalisasi-footer {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+
+        #simpan-normalisasi-satuan {
+
+            width: 100%;
+
+        }
+
+    }
+
+}
