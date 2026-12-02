@@ -1702,3 +1702,317 @@
     }
 
 }
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.02A - MASTER JENIS DAN SATUAN
+   ===================================== */
+
+@media screen {
+
+    /* 01. WADAH MASTER REFERENSI */
+
+    #panel-referensi-nusp {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 24px;
+
+        margin: 24px 0;
+
+    }
+
+
+    /* 02. PANEL REFERENSI */
+
+    .nusp-referensi {
+
+        min-width: 0;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* 03. HEADER PANEL */
+
+    .nusp-referensi summary {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 16px;
+
+        cursor: pointer;
+
+        list-style: none;
+
+    }
+
+
+    .nusp-referensi
+    summary::-webkit-details-marker {
+
+        display: none;
+
+    }
+
+
+    .nusp-referensi summary h3 {
+
+        margin: 0 0 10px;
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 18px;
+
+        font-weight: 700;
+
+    }
+
+
+    .nusp-referensi summary p {
+
+        margin: 0;
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+    }
+
+
+    .nusp-referensi summary:focus-visible {
+
+        outline: 2px solid var(--primary);
+
+        outline-offset: 5px;
+
+        border-radius: 6px;
+
+    }
+
+
+    /* 04. IKON BUKA DAN TUTUP */
+
+    .nusp-referensi-panah {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        width: 36px;
+
+        height: 36px;
+
+        flex-shrink: 0;
+
+        background-color:
+            var(--dark-elevated);
+
+        color: var(--primary);
+
+        border-radius: 8px;
+
+        font-size: 20px;
+
+        transition: transform 0.2s ease;
+
+    }
+
+
+    .nusp-referensi[open]
+    .nusp-referensi-panah {
+
+        transform: rotate(180deg);
+
+    }
+
+
+    /* 05. WADAH TABEL */
+
+    .nusp-referensi .nusp-tabel-scroll {
+
+        margin-top: 24px;
+
+        max-height: 480px;
+
+        overflow: auto;
+
+    }
+
+
+    /* 06. TABEL MASTER REFERENSI */
+
+    .nusp-referensi-tabel {
+
+        width: 100%;
+
+        min-width: 480px;
+
+        border-collapse: collapse;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+    }
+
+
+    .nusp-referensi-tabel th {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 1;
+
+        padding: 16px;
+
+        background-color:
+            var(--dark-elevated);
+
+        color: var(--text-secondary);
+
+        font-weight: 600;
+
+        text-align: left;
+
+    }
+
+
+    .nusp-referensi-tabel td {
+
+        padding: 16px;
+
+        color: var(--text-primary);
+
+        border-bottom: 1px solid
+            var(--dark-border);
+
+    }
+
+
+    .nusp-referensi-tabel
+    tbody tr:nth-child(even) {
+
+        background-color:
+            var(--dark-elevated);
+
+    }
+
+
+    .nusp-referensi-tabel
+    tbody td:first-child {
+
+        width: 55px;
+
+        text-align: center;
+
+    }
+
+
+    .nusp-referensi-tabel
+    th:last-child,
+
+    .nusp-referensi-tabel
+    td:last-child {
+
+        text-align: right;
+
+        font-variant-numeric: tabular-nums;
+
+    }
+
+
+    .nusp-referensi-tabel
+    tbody td:last-child {
+
+        color: var(--primary);
+
+        font-weight: 600;
+
+    }
+
+
+    /* 07. TOTAL REFERENSI */
+
+    .nusp-referensi-tabel tfoot td {
+
+        background-color:
+            var(--dark-elevated);
+
+        color: var(--primary);
+
+        font-weight: 700;
+
+    }
+
+
+    /* 08. DATA BELUM LENGKAP */
+
+    .nusp-referensi-tabel
+    .nusp-perlu-verifikasi td:first-child {
+
+        box-shadow:
+            inset 3px 0 0 #eab308;
+
+    }
+
+
+    /* 09. CATATAN REFERENSI */
+
+    .nusp-referensi-catatan {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        line-height: 1.8;
+
+        margin-top: 18px;
+
+    }
+
+
+    /* 10. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .nusp-referensi summary h3 {
+
+            font-size: 16px;
+
+        }
+
+        .nusp-referensi-tabel td,
+
+        .nusp-referensi-tabel th {
+
+            padding: 12px;
+
+        }
+
+    }
+
+
+    /* 11. PREFERENSI ANIMASI */
+
+    html[data-animasi="nonaktif"]
+    .nusp-referensi-panah {
+
+        transition: none;
+
+    }
+
+}
