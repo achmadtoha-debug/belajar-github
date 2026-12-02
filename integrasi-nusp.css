@@ -244,3 +244,576 @@
     }
 
 }
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.03B FIX03
+   DESAIN INTEGRASI MASTER NUSP
+   ===================================== */
+
+@media screen {
+
+    /* 01. WADAH INTEGRASI */
+
+    #halaman-belanja .integrasi-nusp-grup,
+    #halaman-belanja .integrasi-nusp-pencarian {
+
+        grid-column: 1 / -1;
+
+        min-width: 0;
+
+        padding: 20px;
+
+        border-radius: 12px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    #halaman-belanja .integrasi-nusp-grup {
+
+        background-color:
+            rgba(53, 213, 124, 0.035);
+
+        border: 1px solid
+            rgba(53, 213, 124, 0.25);
+
+    }
+
+
+    #halaman-belanja .integrasi-nusp-pencarian {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 14px;
+
+        background-color:
+            var(--dark-background, #131b24);
+
+        border: 1px solid
+            var(--dark-border, #344852);
+
+    }
+
+
+    /* 02. HEADER INTEGRASI */
+
+    .integrasi-nusp-header {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .integrasi-nusp-header label {
+
+        color: var(--text-primary, #f8fafc);
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        margin: 0;
+
+    }
+
+
+    .integrasi-nusp-pencarian
+    .integrasi-nusp-header {
+
+        margin-bottom: 0;
+
+    }
+
+
+    /* 03. LABEL MASTER NUSP */
+
+    .integrasi-nusp-label {
+
+        padding: 6px 12px;
+
+        background-color:
+            rgba(53, 213, 124, 0.10);
+
+        color: var(--primary, #35d57c);
+
+        border-radius: 6px;
+
+        font-size: 10px;
+
+        font-weight: 700;
+
+        white-space: nowrap;
+
+        letter-spacing: 0.4px;
+
+    }
+
+
+    /* 04. INPUT DAN DROPDOWN */
+
+    #halaman-belanja #jenis-barang-belanja,
+    #halaman-belanja #cari-barang-belanja,
+    #halaman-belanja #hasil-barang-belanja {
+
+        display: block;
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 46px;
+
+        padding: 12px 16px;
+
+        box-sizing: border-box;
+
+        background-color:
+            var(--dark-surface, #1b2933);
+
+        color:
+            var(--text-primary, #f8fafc);
+
+        border: 1px solid
+            var(--dark-border, #344852);
+
+        border-radius: 8px;
+
+        font-family:
+            var(--font-body, inherit);
+
+        font-size: 13px;
+
+    }
+
+
+    #jenis-barang-belanja,
+    #hasil-barang-belanja {
+
+        cursor: pointer;
+
+    }
+
+
+    #cari-barang-belanja::placeholder {
+
+        color:
+            var(--text-secondary, #9aadb8);
+
+        opacity: 0.8;
+
+    }
+
+
+    /* 05. FOKUS INPUT */
+
+    #halaman-belanja
+    #jenis-barang-belanja:focus,
+
+    #halaman-belanja
+    #cari-barang-belanja:focus,
+
+    #halaman-belanja
+    #hasil-barang-belanja:focus {
+
+        outline: 2px solid
+            var(--primary, #35d57c);
+
+        outline-offset: 1px;
+
+    }
+
+
+    /* 06. KONDISI NONAKTIF */
+
+    #jenis-barang-belanja:disabled,
+    #cari-barang-belanja:disabled,
+    #hasil-barang-belanja:disabled {
+
+        opacity: 0.5;
+
+        cursor: not-allowed;
+
+    }
+
+
+    /* 07. INFORMASI KODE KELOMPOK */
+
+    .integrasi-nusp-informasi {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        margin-top: 14px;
+
+        color:
+            var(--text-secondary, #9aadb8);
+
+        font-size: 12px;
+
+        line-height: 1.7;
+
+    }
+
+
+    #kode-kelompok-belanja,
+    #preview-kode-nusp {
+
+        color: var(--primary, #35d57c);
+
+        font-weight: 600;
+
+        font-variant-numeric: tabular-nums;
+
+    }
+
+
+    /* 08. INFORMASI HASIL PENCARIAN */
+
+    #informasi-pencarian-nusp {
+
+        color:
+            var(--text-secondary, #9aadb8);
+
+        font-size: 12px;
+
+        line-height: 1.8;
+
+        margin: 0;
+
+    }
+
+
+    /* 09. RINCIAN BARANG TERPILIH */
+
+    #rincian-pilihan-nusp[hidden] {
+
+        display: none !important;
+
+    }
+
+
+    #rincian-pilihan-nusp:not([hidden]) {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 18px;
+
+        padding: 20px;
+
+        margin-top: 6px;
+
+        background-color:
+            rgba(53, 213, 124, 0.05);
+
+        border: 1px solid
+            rgba(53, 213, 124, 0.25);
+
+        border-radius: 10px;
+
+    }
+
+
+    #rincian-pilihan-nusp > div {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 9px;
+
+        min-width: 0;
+
+    }
+
+
+    #rincian-pilihan-nusp span {
+
+        color:
+            var(--text-secondary, #9aadb8);
+
+        font-size: 11px;
+
+    }
+
+
+    #rincian-pilihan-nusp strong {
+
+        color:
+            var(--text-primary, #f8fafc);
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        overflow-wrap: anywhere;
+
+    }
+
+
+    #rincian-pilihan-nusp
+    #preview-kode-nusp {
+
+        color: var(--primary, #35d57c);
+
+    }
+
+
+    /* 10. STATUS VALIDASI BARANG */
+
+    #preview-validasi-nusp {
+
+        grid-column: 1 / -1;
+
+        padding-top: 14px;
+
+        border-top: 1px solid
+            var(--dark-border, #344852);
+
+        margin: 0;
+
+        font-size: 12px;
+
+        line-height: 1.7;
+
+    }
+
+
+    #status-integrasi-nusp[data-kondisi="berhasil"],
+    #preview-validasi-nusp[data-kondisi="berhasil"] {
+
+        color: var(--primary, #35d57c);
+
+    }
+
+
+    #status-integrasi-nusp[data-kondisi="peringatan"],
+    #preview-validasi-nusp[data-kondisi="peringatan"] {
+
+        color: #eab308;
+
+    }
+
+
+    /* 11. LIGHT MODE */
+
+    html[data-theme="light"]
+    #halaman-belanja .integrasi-nusp-grup {
+
+        background-color: #f0fdf4;
+
+        border-color: #bbf7d0;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja .integrasi-nusp-pencarian {
+
+        background-color: #f8fafc;
+
+        border-color: #dbe3ec;
+
+    }
+
+
+    html[data-theme="light"]
+    .integrasi-nusp-header label,
+
+    html[data-theme="light"]
+    #rincian-pilihan-nusp strong {
+
+        color: #1e293b;
+
+    }
+
+
+    html[data-theme="light"]
+    #halaman-belanja #jenis-barang-belanja,
+
+    html[data-theme="light"]
+    #halaman-belanja #cari-barang-belanja,
+
+    html[data-theme="light"]
+    #halaman-belanja #hasil-barang-belanja {
+
+        background-color: #ffffff;
+
+        color: #1e293b;
+
+        border-color: #cbd5e1;
+
+    }
+
+
+    html[data-theme="light"]
+    #cari-barang-belanja::placeholder,
+
+    html[data-theme="light"]
+    .integrasi-nusp-informasi,
+
+    html[data-theme="light"]
+    #informasi-pencarian-nusp,
+
+    html[data-theme="light"]
+    #rincian-pilihan-nusp span {
+
+        color: #64748b;
+
+    }
+
+
+    html[data-theme="light"]
+    .integrasi-nusp-label {
+
+        background-color: #dcfce7;
+
+        color: #15803d;
+
+    }
+
+
+    html[data-theme="light"]
+    #kode-kelompok-belanja,
+
+    html[data-theme="light"]
+    #rincian-pilihan-nusp #preview-kode-nusp,
+
+    html[data-theme="light"]
+    #status-integrasi-nusp[data-kondisi="berhasil"],
+
+    html[data-theme="light"]
+    #preview-validasi-nusp[data-kondisi="berhasil"] {
+
+        color: #15803d;
+
+    }
+
+
+    html[data-theme="light"]
+    #rincian-pilihan-nusp:not([hidden]) {
+
+        background-color: #f0fdf4;
+
+        border-color: #bbf7d0;
+
+    }
+
+
+    html[data-theme="light"]
+    #preview-validasi-nusp {
+
+        border-top-color: #bbf7d0;
+
+    }
+
+
+    html[data-theme="light"]
+    #status-integrasi-nusp[data-kondisi="peringatan"],
+
+    html[data-theme="light"]
+    #preview-validasi-nusp[data-kondisi="peringatan"] {
+
+        color: #854d0e;
+
+    }
+
+
+    /* 12. RESPONSIVE TABLET */
+
+    @media (max-width: 1000px) {
+
+        #rincian-pilihan-nusp:not([hidden]) {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+    }
+
+
+    /* 13. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        #halaman-belanja .integrasi-nusp-grup,
+
+        #halaman-belanja .integrasi-nusp-pencarian {
+
+            padding: 14px;
+
+        }
+
+
+        .integrasi-nusp-informasi {
+
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 8px;
+
+        }
+
+
+        #rincian-pilihan-nusp:not([hidden]) {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+            padding: 14px;
+
+        }
+
+
+        .integrasi-nusp-label {
+
+            font-size: 9px;
+
+        }
+
+
+        #halaman-belanja #jenis-barang-belanja,
+
+        #halaman-belanja #cari-barang-belanja,
+
+        #halaman-belanja #hasil-barang-belanja {
+
+            font-size: 13px;
+
+            padding: 12px;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================
+   AKHIR NUSP.03B FIX03
+   ===================================== */
