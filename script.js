@@ -400,12 +400,25 @@ function simpanBarang() {
     );
 
 
+   
+    // =================================
+    // 08. SINKRONISASI TOTAL BELANJA
+    // NUSP.03D FIX02
+    // =================================
+
+    hitungTotalBelanja();
+
+    console.log(
+        "NUSP.03D FIX03 - Total belanja diperbarui.",
+        document.getElementById(
+            "total-belanja"
+        )?.textContent
+    );
+
+
     // 09. RESET FORMULIR
 
     jumlahBarang.form.reset();
-
-}
-
 
 }
 
@@ -3955,3 +3968,55 @@ function konfirmasiHapusBarang(baris) {
     });
 
 }
+
+// =====================================
+// SIMPERSEDIAAN
+// NUSP.03D FIX03
+// SINKRONISASI AWAL APLIKASI
+// =====================================
+
+(function () {
+
+    function sinkronisasiTotalAwal() {
+
+        try {
+
+            if (
+                typeof hitungTotalBelanja === "function" &&
+                penyimpananAktif
+            ) {
+
+                hitungTotalBelanja();
+
+                console.log(
+                    "NUSP.03D SINKRONISASI AWAL BERHASIL."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Sinkronisasi awal gagal:",
+                error
+            );
+
+        }
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            sinkronisasiTotalAwal,
+            { once: true }
+        );
+
+    } else {
+
+        sinkronisasiTotalAwal();
+
+    }
+
+})();
