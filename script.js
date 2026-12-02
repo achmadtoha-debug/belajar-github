@@ -381,11 +381,33 @@ function simpanBarang() {
 
     // 08. RESET FORMULIR
 
+    // =================================
+    // 08. SINKRONISASI TOTAL BELANJA
+    // NUSP.03D FIX02
+    // =================================
+
+    hitungTotalBelanja();
+
+
+    console.log(
+
+        "NUSP.03D FIX02 - Total belanja diperbarui.",
+
+        document.getElementById(
+            "total-belanja"
+        )?.textContent
+
+    );
+
+
+    // 09. RESET FORMULIR
+
     jumlahBarang.form.reset();
 
 }
 
 
+}
 
 
 // =====================================
