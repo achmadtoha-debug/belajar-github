@@ -431,20 +431,476 @@ let sumberMaster = null;
    
 
 // =====================================
+
+// =====================================
 // 09. MENAMPILKAN TABEL MASTER
-// NUSP.01C.2 - FILTER DAN PAGINATION
+// NUSP.01C.3 - VALIDASI MASTER NUSP
 // =====================================
 
 let masterFilterTerakhir = null;
 
 
-// 09.1 MEMBUAT KONTROL FILTER
+// 09.1 MEMERIKSA KELENGKAPAN BARANG
+
+function validasiBarangNusp(barang) {
+
+    const masalah = [];
+
+    const kode = String(
+        barang.kodeNusp || ""
+    ).trim();
+
+    const bagian = kode.split(".");
+
+
+    // Pemeriksaan kode NUSP
+
+    if (
+        !/^\d+(?:\.\d+){6,7}$/.test(kode)
+    ) {
+
+        masalah.push("Kode NUSP tidak valid");
+
+    }
+
+
+    // Pemeriksaan nama barang
+
+    if (!barang.namaBarang?.trim()) {
+
+        masalah.push("Nama barang kosong");
+
+    }
+
+
+    // Pemeriksaan satuan
+
+    if (!barang.satuan?.trim()) {
+
+        masalah.push("Satuan belum tersedia");
+
+    }
+
+
+    // Pemeriksaan kode kelompok
+
+    if (
+        !barang.kodeKelompok ||
+        barang.kodeKelompok !==
+        bagian.slice(0, 6).join(".")
+    ) {
+
+        masalah.push("Kode kelompok tidak sesuai");
+
+    }
+
+
+    // Pemeriksaan jenis barang
+
+    if (!barang.jenisBarang?.trim()) {
+
+        masalah.push("Jenis barang belum tersedia");
+
+    }
+
+
+    // Pemeriksaan subkelompok
+
+    if (
+        bagian.length === 8 &&
+        !barang.nama?.trim()
+    ) {
+
+        masalah.push("Subkelompok belum tersedia");
+
+    }
+
+
+    return {
+
+        lengkap: masalah.length === 0,
+
+        masalah: masalah
+
+    };
+
+}
+
+
+// 09.2 MEMBUAT PANEL VALIDASI
+
+function siapkanPanelValidasiNusp() {
+
+    let panel = document.getElementById(
+        "panel-validasi-nusp"
+    );
+
+    if (panel) return panel;
+
+
+    panel = document.createElement("div");
+
+    panel.id = "panel-validasi-nusp";
+
+    panel.className = "nusp-panel";
+
+
+    panel.innerHTML = `
+
+        <h3>Validasi Kelengkapan Master NUSP</h3>
+
+        <p>
+            Monitoring kelengkapan referensi
+            barang persediaan.
+        </p>
+
+
+        <div class="nusp-validasi-layout">
+
+
+            <div class="nusp-validasi-grafik">
+
+                <div id="nusp-grafik-validasi"
+                    class="nusp-donut">
+
+                    <div class="nusp-donut-tengah">
+
+                        <strong id="nusp-persen-lengkap">
+                            —
+                        </strong>
+
+                        <span>DATA LENGKAP</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="nusp-validasi-ringkasan">
+
+
+                <div class="nusp-validasi-item">
+
+                    <span>DATA LENGKAP</span>
+
+                    <div class="nusp-progress">
+
+                        <div id="nusp-bar-lengkap"
+                            class="nusp-progress-lengkap">
+                        </div>
+
+                    </div>
+
+                    <strong id="nusp-jumlah-lengkap">
+                        0 barang
+                    </strong>
+
+                </div>
+
+
+                <div class="nusp-validasi-item">
+
+                    <span>PERLU VERIFIKASI</span>
+
+                    <div class="nusp-progress">
+
+                        <div id="nusp-bar-verifikasi"
+                            class="nusp-progress-verifikasi">
+                        </div>
+
+                    </div>
+
+                    <strong id="nusp-jumlah-verifikasi">
+                        0 barang
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="nusp-validasi-rincian">
+
+
+            <div>
+
+                <span>Satuan belum tersedia</span>
+
+                <strong id="nusp-validasi-satuan">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Subkelompok belum tersedia</span>
+
+                <strong id="nusp-validasi-subkelompok">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Jenis barang belum tersedia</span>
+
+                <strong id="nusp-validasi-jenis">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Masalah lainnya</span>
+
+                <strong id="nusp-validasi-lainnya">
+                    0
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <p class="nusp-catatan-validasi">
+
+            Satu barang dapat memiliki lebih
+            dari satu masalah kelengkapan.
+            Validasi tidak mengubah data asli.
+
+        </p>
+
+    `;
+
+
+    const panelDaftar =
+        tabel.closest(".nusp-panel");
+
+    panelDaftar.insertAdjacentElement(
+        "beforebegin",
+        panel
+    );
+
+
+    return panel;
+
+}
+
+
+// 09.3 MENGHITUNG STATISTIK VALIDASI
+
+function perbaruiValidasiNusp() {
+
+    siapkanPanelValidasiNusp();
+
+
+    let lengkap = 0;
+
+    let verifikasi = 0;
+
+    let satuanKosong = 0;
+
+    let subkelompokKosong = 0;
+
+    let jenisKosong = 0;
+
+    let masalahLainnya = 0;
+
+
+    for (const barang of masterBarang) {
+
+        const hasil =
+            validasiBarangNusp(barang);
+
+
+        if (hasil.lengkap) {
+
+            lengkap++;
+
+        } else {
+
+            verifikasi++;
+
+        }
+
+
+        if (
+            hasil.masalah.includes(
+                "Satuan belum tersedia"
+            )
+        ) {
+
+            satuanKosong++;
+
+        }
+
+
+        if (
+            hasil.masalah.includes(
+                "Subkelompok belum tersedia"
+            )
+        ) {
+
+            subkelompokKosong++;
+
+        }
+
+
+        if (
+            hasil.masalah.includes(
+                "Jenis barang belum tersedia"
+            )
+        ) {
+
+            jenisKosong++;
+
+        }
+
+
+        if (
+            hasil.masalah.some(masalah =>
+
+                ![
+                    "Satuan belum tersedia",
+                    "Subkelompok belum tersedia",
+                    "Jenis barang belum tersedia"
+                ].includes(masalah)
+
+            )
+        ) {
+
+            masalahLainnya++;
+
+        }
+
+    }
+
+
+    const total = masterBarang.length;
+
+    const persenLengkap = total
+        ? lengkap / total * 100
+        : 0;
+
+    const persenVerifikasi = total
+        ? verifikasi / total * 100
+        : 0;
+
+
+    document.getElementById(
+        "nusp-persen-lengkap"
+    ).textContent = total
+
+        ? persenLengkap.toLocaleString(
+            "id-ID",
+            { maximumFractionDigits: 1 }
+        ) + "%"
+
+        : "—";
+
+
+    document.getElementById(
+        "nusp-jumlah-lengkap"
+    ).textContent =
+
+        FORMAT_NOMOR.format(lengkap) +
+        " barang";
+
+
+    document.getElementById(
+        "nusp-jumlah-verifikasi"
+    ).textContent =
+
+        FORMAT_NOMOR.format(verifikasi) +
+        " barang";
+
+
+    document.getElementById(
+        "nusp-validasi-satuan"
+    ).textContent =
+        FORMAT_NOMOR.format(satuanKosong);
+
+
+    document.getElementById(
+        "nusp-validasi-subkelompok"
+    ).textContent =
+        FORMAT_NOMOR.format(subkelompokKosong);
+
+
+    document.getElementById(
+        "nusp-validasi-jenis"
+    ).textContent =
+        FORMAT_NOMOR.format(jenisKosong);
+
+
+    document.getElementById(
+        "nusp-validasi-lainnya"
+    ).textContent =
+        FORMAT_NOMOR.format(masalahLainnya);
+
+
+    // Grafik progress
+
+    document.getElementById(
+        "nusp-bar-lengkap"
+    ).style.width =
+        persenLengkap + "%";
+
+
+    document.getElementById(
+        "nusp-bar-verifikasi"
+    ).style.width =
+        persenVerifikasi + "%";
+
+
+    // Grafik donut
+
+    const grafik = document.getElementById(
+        "nusp-grafik-validasi"
+    );
+
+
+    grafik.style.background = total
+
+        ? `conic-gradient(
+            var(--primary, #35d57c)
+            0% ${persenLengkap}%,
+            #eab308 ${persenLengkap}% 100%
+        )`
+
+        : "var(--dark-border, #344852)";
+
+
+    grafik.setAttribute(
+        "aria-label",
+
+        lengkap + " barang lengkap, " +
+        verifikasi + " barang perlu verifikasi"
+    );
+
+}
+
+
+// 09.4 MEMBUAT KONTROL FILTER
 
 function siapkanFilterNusp() {
 
     let panel = document.getElementById(
         "panel-filter-nusp"
     );
+
 
     if (!panel) {
 
@@ -453,6 +909,7 @@ function siapkanFilterNusp() {
         panel.id = "panel-filter-nusp";
 
         panel.className = "nusp-filter-grid";
+
 
         panel.innerHTML = `
 
@@ -463,9 +920,6 @@ function siapkanFilterNusp() {
                 </label>
 
                 <select id="filter-jenis-nusp">
-                    <option value="">
-                        Semua Jenis Barang
-                    </option>
                 </select>
 
             </div>
@@ -478,9 +932,31 @@ function siapkanFilterNusp() {
                 </label>
 
                 <select id="filter-satuan-nusp">
+                </select>
+
+            </div>
+
+
+            <div class="nusp-filter-group">
+
+                <label for="filter-status-nusp">
+                    Status Validasi
+                </label>
+
+                <select id="filter-status-nusp">
+
                     <option value="">
-                        Semua Satuan
+                        Semua Status
                     </option>
+
+                    <option value="lengkap">
+                        Lengkap
+                    </option>
+
+                    <option value="verifikasi">
+                        Perlu Verifikasi
+                    </option>
+
                 </select>
 
             </div>
@@ -499,39 +975,44 @@ function siapkanFilterNusp() {
 
         `;
 
+
         pencarian.insertAdjacentElement(
             "afterend",
             panel
         );
 
 
-        // EVENT FILTER JENIS BARANG
+        // Event dropdown
 
-        document.getElementById(
-            "filter-jenis-nusp"
-        ).addEventListener("change", function () {
+        const daftarFilter = [
 
-            halamanNusp = 1;
+            "filter-jenis-nusp",
 
-            tampilkanMaster();
+            "filter-satuan-nusp",
+
+            "filter-status-nusp"
+
+        ];
+
+
+        daftarFilter.forEach(id => {
+
+            document.getElementById(id)
+                .addEventListener(
+                    "change",
+                    function () {
+
+                        halamanNusp = 1;
+
+                        tampilkanMaster();
+
+                    }
+                );
 
         });
 
 
-        // EVENT FILTER SATUAN
-
-        document.getElementById(
-            "filter-satuan-nusp"
-        ).addEventListener("change", function () {
-
-            halamanNusp = 1;
-
-            tampilkanMaster();
-
-        });
-
-
-        // EVENT RESET FILTER
+        // Event reset filter
 
         document.getElementById(
             "reset-filter-nusp"
@@ -539,13 +1020,12 @@ function siapkanFilterNusp() {
 
             pencarian.value = "";
 
-            document.getElementById(
-                "filter-jenis-nusp"
-            ).value = "";
+            daftarFilter.forEach(id => {
 
-            document.getElementById(
-                "filter-satuan-nusp"
-            ).value = "";
+                document.getElementById(id)
+                    .value = "";
+
+            });
 
             halamanNusp = 1;
 
@@ -556,11 +1036,17 @@ function siapkanFilterNusp() {
     }
 
 
-    // PERBARUI PILIHAN JIKA MASTER BERUBAH
+    // Perbarui filter jika master berubah
 
     if (masterFilterTerakhir !== masterBarang) {
 
         isiPilihanFilterNusp();
+
+        document.getElementById(
+            "filter-status-nusp"
+        ).value = "";
+
+        perbaruiValidasiNusp();
 
         masterFilterTerakhir = masterBarang;
 
@@ -571,7 +1057,7 @@ function siapkanFilterNusp() {
 }
 
 
-// 09.2 MENGISI DROPDOWN FILTER
+// 09.5 MENGISI PILIHAN FILTER
 
 function isiPilihanFilterNusp() {
 
@@ -593,8 +1079,6 @@ function isiPilihanFilterNusp() {
     let adaSatuanKosong = false;
 
 
-    // MEMBACA SELURUH MASTER BARANG
-
     for (const barang of masterBarang) {
 
         if (barang.kodeKelompok) {
@@ -613,9 +1097,7 @@ function isiPilihanFilterNusp() {
 
         if (barang.satuan) {
 
-            daftarSatuan.add(
-                barang.satuan
-            );
+            daftarSatuan.add(barang.satuan);
 
         } else {
 
@@ -626,41 +1108,36 @@ function isiPilihanFilterNusp() {
     }
 
 
-    // MENGOSONGKAN PILIHAN LAMA
-
     filterJenis.replaceChildren();
 
     filterSatuan.replaceChildren();
 
 
-    // PILIHAN BAWAAN
-
     filterJenis.add(
+
         new Option(
             "Semua Jenis Barang",
             ""
         )
+
     );
 
+
     filterSatuan.add(
+
         new Option(
             "Semua Satuan",
             ""
         )
+
     );
 
 
-    // MENGURUTKAN JENIS BARANG
-
     const jenisTerurut =
         Array.from(daftarJenis.entries())
+
             .sort((a, b) =>
-
-                a[1].localeCompare(
-                    b[1],
-                    "id"
-                )
-
+                a[1].localeCompare(b[1], "id")
             );
 
 
@@ -669,11 +1146,8 @@ function isiPilihanFilterNusp() {
         filterJenis.add(
 
             new Option(
-
                 nama + " (" + kode + ")",
-
                 kode
-
             )
 
         );
@@ -681,17 +1155,11 @@ function isiPilihanFilterNusp() {
     }
 
 
-    // MENGURUTKAN SATUAN BARANG
-
     const satuanTerurut =
         Array.from(daftarSatuan)
+
             .sort((a, b) =>
-
-                a.localeCompare(
-                    b,
-                    "id"
-                )
-
+                a.localeCompare(b, "id")
             );
 
 
@@ -699,17 +1167,12 @@ function isiPilihanFilterNusp() {
 
         filterSatuan.add(
 
-            new Option(
-                satuan,
-                satuan
-            )
+            new Option(satuan, satuan)
 
         );
 
     }
 
-
-    // PILIHAN BARANG TANPA SATUAN
 
     if (adaSatuanKosong) {
 
@@ -727,19 +1190,19 @@ function isiPilihanFilterNusp() {
 }
 
 
-// 09.3 MENYARING DATA MASTER
+// 09.6 MENYARING DATA MASTER
 
 function saringMasterNusp() {
 
     const kataKunci =
-        pencarian.value
-            .trim()
-            .toLowerCase();
+        pencarian.value.trim().toLowerCase();
+
 
     const jenisDipilih =
         document.getElementById(
             "filter-jenis-nusp"
         ).value;
+
 
     const satuanDipilih =
         document.getElementById(
@@ -747,17 +1210,26 @@ function saringMasterNusp() {
         ).value;
 
 
-    return masterBarang.filter(barang => {
+    const statusDipilih =
+        document.getElementById(
+            "filter-status-nusp"
+        ).value;
 
-        // PENCARIAN TEKS
+
+    return masterBarang.filter(barang => {
 
         const teks = [
 
             barang.kodeNusp,
+
             barang.nama,
+
             barang.namaBarang,
+
             barang.satuan,
+
             barang.kodeKelompok,
+
             barang.jenisBarang
 
         ].join(" ").toLowerCase();
@@ -767,8 +1239,6 @@ function saringMasterNusp() {
             teks.includes(kataKunci);
 
 
-        // FILTER JENIS BARANG
-
         const cocokJenis =
 
             jenisDipilih === "" ||
@@ -776,30 +1246,34 @@ function saringMasterNusp() {
             barang.kodeKelompok === jenisDipilih;
 
 
-        // FILTER SATUAN BARANG
+        const cocokSatuan =
 
-        let cocokSatuan;
+            satuanDipilih === "__SATUAN_KOSONG__"
 
-        if (
-            satuanDipilih ===
-            "__SATUAN_KOSONG__"
-        ) {
+                ? !barang.satuan
 
-            cocokSatuan =
-                !barang.satuan;
-
-        } else {
-
-            cocokSatuan =
-
-                satuanDipilih === "" ||
-
-                barang.satuan === satuanDipilih;
-
-        }
+                : satuanDipilih === "" ||
+                  barang.satuan === satuanDipilih;
 
 
-        // SELURUH FILTER HARUS SESUAI
+        const hasilValidasi =
+            validasiBarangNusp(barang);
+
+
+        const cocokStatus =
+
+            statusDipilih === "" ||
+
+            (
+                statusDipilih === "lengkap" &&
+                hasilValidasi.lengkap
+            ) ||
+
+            (
+                statusDipilih === "verifikasi" &&
+                !hasilValidasi.lengkap
+            );
+
 
         return (
 
@@ -807,7 +1281,9 @@ function saringMasterNusp() {
 
             cocokJenis &&
 
-            cocokSatuan
+            cocokSatuan &&
+
+            cocokStatus
 
         );
 
@@ -816,11 +1292,44 @@ function saringMasterNusp() {
 }
 
 
-// 09.4 MENAMPILKAN TABEL MASTER
+// 09.7 MEMBUAT KOLOM STATUS VALIDASI
+
+function siapkanKolomValidasiNusp() {
+
+    const header =
+        tabel.closest("table")
+            .querySelector("thead tr");
+
+
+    if (
+        !header.querySelector(
+            "#kolom-status-validasi-nusp"
+        )
+    ) {
+
+        const th = document.createElement("th");
+
+        th.id =
+            "kolom-status-validasi-nusp";
+
+        th.textContent =
+            "Status Validasi";
+
+        header.appendChild(th);
+
+    }
+
+}
+
+
+// 09.8 MENAMPILKAN TABEL MASTER
 
 function tampilkanMaster() {
 
     siapkanFilterNusp();
+
+    siapkanKolomValidasiNusp();
+
 
     const hasilPencarian =
         saringMasterNusp();
@@ -828,8 +1337,6 @@ function tampilkanMaster() {
     const totalData =
         hasilPencarian.length;
 
-
-    // MENGHITUNG TOTAL HALAMAN
 
     const totalHalaman = Math.max(
 
@@ -846,45 +1353,42 @@ function tampilkanMaster() {
 
         1,
 
-        Math.min(
-            halamanNusp,
-            totalHalaman
-        )
+        Math.min(halamanNusp, totalHalaman)
 
     );
 
 
     const awal =
-        (halamanNusp - 1) *
-        batasTampilanNusp;
+        (halamanNusp - 1) * batasTampilanNusp;
 
-    const akhir =
-        Math.min(
 
-            awal + batasTampilanNusp,
+    const akhir = Math.min(
 
-            totalData
+        awal + batasTampilanNusp,
 
-        );
+        totalData
+
+    );
 
 
     const dataTampil =
-        hasilPencarian.slice(
-            awal,
-            akhir
-        );
+        hasilPencarian.slice(awal, akhir);
 
 
     const fragment =
         document.createDocumentFragment();
 
 
-    // MEMBUAT BARIS TABEL
+    // Membuat baris tabel
 
     dataTampil.forEach((barang, index) => {
 
         const tr =
             document.createElement("tr");
+
+
+        const hasilValidasi =
+            validasiBarangNusp(barang);
 
 
         const isi = [
@@ -897,8 +1401,7 @@ function tampilkanMaster() {
 
             barang.namaBarang,
 
-            barang.satuan ||
-            "Belum tersedia",
+            barang.satuan || "Belum tersedia",
 
             barang.kodeKelompok,
 
@@ -919,29 +1422,74 @@ function tampilkanMaster() {
         });
 
 
-        // MENANDAI DATA PERLU VERIFIKASI
+        // Kolom status validasi
 
-        if (barang.perluVerifikasi) {
+        const tdStatus =
+            document.createElement("td");
+
+
+        const status =
+            document.createElement("span");
+
+
+        status.className =
+            hasilValidasi.lengkap
+
+                ? "nusp-status-lengkap"
+
+                : "nusp-status-verifikasi";
+
+
+        status.textContent =
+            hasilValidasi.lengkap
+
+                ? "Lengkap"
+
+                : "Perlu Verifikasi";
+
+
+        tdStatus.appendChild(status);
+
+
+        // Menampilkan alasan verifikasi
+
+        if (!hasilValidasi.lengkap) {
 
             tr.classList.add(
                 "nusp-perlu-verifikasi"
             );
 
-            tr.title =
 
-                "Periksa data sumber pada baris " +
+            const alasan =
+                document.createElement("small");
+
+            alasan.className =
+                "nusp-alasan-verifikasi";
+
+            alasan.textContent =
+                hasilValidasi.masalah.join("; ");
+
+            tdStatus.appendChild(alasan);
+
+
+            tr.title =
+                hasilValidasi.masalah.join("; ") +
+
+                " | Baris Excel: " +
 
                 barang.barisExcel;
 
         }
 
 
+        tr.appendChild(tdStatus);
+
         fragment.appendChild(tr);
 
     });
 
 
-    // KONDISI DATA KOSONG
+    // Kondisi data kosong
 
     if (dataTampil.length === 0) {
 
@@ -951,18 +1499,20 @@ function tampilkanMaster() {
         const td =
             document.createElement("td");
 
-        td.colSpan = 7;
+
+        td.colSpan = 8;
 
         td.className =
             "nusp-data-kosong";
 
-        td.textContent =
 
+        td.textContent =
             masterBarang.length === 0
 
                 ? "Belum tersedia Master NUSP."
 
                 : "Tidak ada barang yang sesuai dengan filter.";
+
 
         tr.appendChild(td);
 
@@ -974,7 +1524,7 @@ function tampilkanMaster() {
     tabel.replaceChildren(fragment);
 
 
-    // MEMBUAT KONTROL PAGINATION
+    // Membuat pagination
 
     let kontrol =
         document.getElementById(
@@ -1028,8 +1578,8 @@ function tampilkanMaster() {
 
                 <button type="button"
                     id="nusp-pertama"
-                    title="Halaman pertama"
-                    aria-label="Halaman pertama">
+                    aria-label="Halaman pertama"
+                    title="Halaman pertama">
 
                     &laquo;
 
@@ -1038,8 +1588,8 @@ function tampilkanMaster() {
 
                 <button type="button"
                     id="nusp-sebelumnya"
-                    title="Halaman sebelumnya"
-                    aria-label="Halaman sebelumnya">
+                    aria-label="Halaman sebelumnya"
+                    title="Halaman sebelumnya">
 
                     &lsaquo;
 
@@ -1053,8 +1603,8 @@ function tampilkanMaster() {
 
                 <button type="button"
                     id="nusp-berikutnya"
-                    title="Halaman berikutnya"
-                    aria-label="Halaman berikutnya">
+                    aria-label="Halaman berikutnya"
+                    title="Halaman berikutnya">
 
                     &rsaquo;
 
@@ -1063,8 +1613,8 @@ function tampilkanMaster() {
 
                 <button type="button"
                     id="nusp-terakhir"
-                    title="Halaman terakhir"
-                    aria-label="Halaman terakhir">
+                    aria-label="Halaman terakhir"
+                    title="Halaman terakhir">
 
                     &raquo;
 
@@ -1078,97 +1628,78 @@ function tampilkanMaster() {
         tabel.closest("table")
             .parentElement
             .insertAdjacentElement(
-
                 "afterend",
-
                 kontrol
-
             );
 
 
-        // JUMLAH DATA PER HALAMAN
+        document.getElementById("nusp-limit")
+            .addEventListener("change", function () {
 
-        document.getElementById(
-            "nusp-limit"
-        ).addEventListener("change", function () {
+                batasTampilanNusp =
+                    Number(this.value);
 
-            batasTampilanNusp =
-                Number(this.value);
+                halamanNusp = 1;
 
-            halamanNusp = 1;
+                tampilkanMaster();
 
-            tampilkanMaster();
-
-        });
+            });
 
 
-        // HALAMAN PERTAMA
+        document.getElementById("nusp-pertama")
+            .addEventListener("click", function () {
 
-        document.getElementById(
-            "nusp-pertama"
-        ).addEventListener("click", function () {
+                halamanNusp = 1;
 
-            halamanNusp = 1;
+                tampilkanMaster();
 
-            tampilkanMaster();
-
-        });
+            });
 
 
-        // HALAMAN SEBELUMNYA
+        document.getElementById("nusp-sebelumnya")
+            .addEventListener("click", function () {
 
-        document.getElementById(
-            "nusp-sebelumnya"
-        ).addEventListener("click", function () {
+                halamanNusp--;
 
-            halamanNusp--;
+                tampilkanMaster();
 
-            tampilkanMaster();
-
-        });
+            });
 
 
-        // HALAMAN BERIKUTNYA
+        document.getElementById("nusp-berikutnya")
+            .addEventListener("click", function () {
 
-        document.getElementById(
-            "nusp-berikutnya"
-        ).addEventListener("click", function () {
+                halamanNusp++;
 
-            halamanNusp++;
+                tampilkanMaster();
 
-            tampilkanMaster();
-
-        });
+            });
 
 
-        // HALAMAN TERAKHIR
+        document.getElementById("nusp-terakhir")
+            .addEventListener("click", function () {
 
-        document.getElementById(
-            "nusp-terakhir"
-        ).addEventListener("click", function () {
+                halamanNusp = Math.max(
 
-            halamanNusp = Math.max(
+                    1,
 
-                1,
+                    Math.ceil(
 
-                Math.ceil(
+                        saringMasterNusp().length /
+                        batasTampilanNusp
 
-                    saringMasterNusp().length /
+                    )
 
-                    batasTampilanNusp
+                );
 
-                )
+                tampilkanMaster();
 
-            );
-
-            tampilkanMaster();
-
-        });
+            });
 
     }
 
 
-    // INFORMASI JUMLAH DATA
+    // Informasi hasil pencarian
 
     document.getElementById(
         "nusp-limit"
@@ -1196,12 +1727,10 @@ function tampilkanMaster() {
 
         " barang | Total master: " +
 
-        FORMAT_NOMOR.format(
-            masterBarang.length
-        );
+        FORMAT_NOMOR.format(masterBarang.length);
 
 
-    // NOMOR HALAMAN AKTIF
+    // Halaman aktif
 
     document.getElementById(
         "nusp-halaman-aktif"
@@ -1210,7 +1739,7 @@ function tampilkanMaster() {
         halamanNusp + " / " + totalHalaman;
 
 
-    // STATUS TOMBOL PAGINATION
+    // Status tombol pagination
 
     document.getElementById(
         "nusp-pertama"
@@ -1242,7 +1771,7 @@ function tampilkanMaster() {
 // AKHIR BAGIAN 09
 // =====================================
 
-
+    
     // 10. MEMUAT DATA TERSIMPAN
 
     function muatMaster() {
