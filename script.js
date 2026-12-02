@@ -87,61 +87,211 @@ function hitungTotal() {
 }
 
 
+
 // =====================================
-// 2. MENYIMPAN DAN MENAMPILKAN BARANG
+// NUSP.03D - MENYIMPAN TRANSAKSI
 // =====================================
 
 function simpanBarang() {
 
-    const tanggal = document.getElementById("tanggal").value;
-    const nama = document.getElementById("nama-barang").value.trim();
-    const satuan = document.getElementById("satuan").value;
+    const ambil = id =>
+        document.getElementById(id);
+
+    const tanggal = ambil("tanggal").value;
+
+    const nama = ambil("nama-barang").value.trim();
+
+    const satuan = ambil("satuan").value;
+
     const jumlah = jumlahBarang.valueAsNumber;
+
     const hargaSen = bacaHarga(hargaSatuan.value);
 
-    // Memeriksa kelengkapan data
-    if (!tanggal || !nama || !satuan ||
-        !Number.isFinite(jumlah) || jumlah <= 0 ||
-        !Number.isSafeInteger(hargaSen) || hargaSen < 0) {
 
-        
-tampilkanToast(
+    // 01. VALIDASI TRANSAKSI
 
-    "Data belum lengkap",
+    if (!penyimpananAktif) {
 
-    "Mohon lengkapi data barang dengan benar.",
-
-    "error"
-
-);
+        tampilkanToast(
+            "Penyimpanan tidak aktif",
+            "Amankan data sebelum melanjutkan.",
+            "error"
+        );
 
         return;
 
     }
 
-    if (!Number.isSafeInteger(Math.round(jumlah * hargaSen))) {
 
-        
-tampilkanToast(
+    if (
 
-    "Nilai belanja tidak valid",
+        !tanggal ||
+        !nama ||
+        !satuan ||
+        !Number.isFinite(jumlah) ||
+        jumlah <= 0 ||
+        !Number.isSafeInteger(hargaSen) ||
+        hargaSen < 0
 
-    "Nilai belanja terlalu besar.",
+    ) {
 
-    "error"
-
-);
+        tampilkanToast(
+            "Data belum lengkap",
+            "Mohon lengkapi data barang dengan benar.",
+            "error"
+        );
 
         return;
 
     }
 
-    // Menampilkan barang ke tabel
-    tampilkanBarang({
+
+    const totalSen = Math.round(
+        jumlah * hargaSen
+    );
+
+
+    if (!Number.isSafeInteger(totalSen)) {
+
+        tampilkanToast(
+            "Nilai belanja tidak valid",
+            "Nilai belanja terlalu besar.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    // 02. MENGAMBIL IDENTITAS MASTER NUSP
+
+    const kodeInput =
+        ambil("kode-nusp-belanja")
+            ?.value.trim() || "";
+
+    const kodePilihan =
+        ambil("hasil-barang-belanja")
+            ?.value || "";
+
+    const kelompokInput =
+        ambil("jenis-barang-belanja")
+            ?.value || "";
+
+    let identitas = {
+
+        kodeNusp: "",
+
+        kodeKelompok: "",
+
+        jenisBarang: "",
+
+        satuanAsli: ""
+
+    };
+
+
+    // 03. VALIDASI REFERENSI BARANG
+
+    if (kodeInput || kodePilihan) {
+
+        const master =
+            window.SimpMasterNusp?.cariKode(
+                kodeInput
+            );
+
+        if (
+
+            !master ||
+            kodeInput !== kodePilihan ||
+            master.namaBarang !== nama ||
+            master.kodeKelompok !== kelompokInput
+
+        ) {
+
+            tampilkanToast(
+                "Referensi NUSP tidak sesuai",
+                "Silakan pilih ulang barang dari Master NUSP.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        identitas = {
+
+            kodeNusp: master.kodeNusp,
+
+            kodeKelompok: master.kodeKelompok,
+
+            jenisBarang: master.jenisBarang || "",
+
+            satuanAsli: master.satuan || ""
+
+        };
+
+    } else if (barisDiedit) {
+
+        // Mempertahankan identitas transaksi lama
+        // jika nama barang tidak berubah.
+
+        if (
+
+            barisDiedit.dataset.kodeNusp &&
+            barisDiedit.cells[1].textContent !== nama
+
+        ) {
+
+            tampilkanToast(
+                "Nama barang berubah",
+                "Pilih kembali barang dari Master NUSP.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (barisDiedit.cells[1].textContent === nama) {
+
+            identitas = {
+
+                kodeNusp:
+                    barisDiedit.dataset.kodeNusp || "",
+
+                kodeKelompok:
+                    barisDiedit.dataset.kodeKelompok || "",
+
+                jenisBarang:
+                    barisDiedit.dataset.jenisBarang || "",
+
+                satuanAsli:
+                    barisDiedit.dataset.satuanAsli || ""
+
+            };
+
+        }
+
+    }
+
+
+    // 04. MENENTUKAN JENIS TINDAKAN
+
+    const sedangEdit =
+        barisDiedit !== null;
+
+
+    // 05. MEMBENTUK DATA TRANSAKSI
+
+    const data = {
 
         tanggal,
+
         nama,
+
         satuan,
+
         jumlah,
 
         hargaInput: hargaSatuan.value,
@@ -152,30 +302,45 @@ tampilkanToast(
 
         dasarPenerimaan: dasarPenerimaan.value.trim(),
 
-        keterangan: keteranganBelanja.value.trim()
+        keterangan: keteranganBelanja.value.trim(),
 
-    }, barisDiedit);
+        ...identitas
 
-    
-    // Menentukan jenis tindakan
-
-    const sedangEdit =
-        barisDiedit !== null;
+    };
 
 
-    // Menyimpan data
+    // 06. MENAMPILKAN DAN MENYIMPAN DATA
 
-    simpanDataLokal();
+    const baris = tampilkanBarang(
+        data,
+        barisDiedit
+    );
+
+    const tersimpan = simpanDataLokal();
 
 
-    // Menampilkan notifikasi
+    if (!tersimpan) {
+
+        barisDiedit = baris;
+
+        tombolSimpan.textContent =
+            "Simpan Perubahan";
+
+        return;
+
+    }
+
+
+    // 07. NOTIFIKASI
 
     if (sedangEdit) {
 
         notifikasiHasilTransaksi(
 
             "Data berhasil diperbarui",
+
             nama + " telah diperbarui.",
+
             "info"
 
         );
@@ -185,8 +350,8 @@ tampilkanToast(
         notifikasiHasilTransaksi(
 
             "Barang berhasil disimpan",
-            nama + " telah ditambahkan " +
-            "ke daftar penerimaan.",
+
+            nama + " telah ditambahkan ke daftar penerimaan.",
 
             "sukses"
 
@@ -195,94 +360,211 @@ tampilkanToast(
     }
 
 
-    // Mengosongkan formulir
+    console.log(
+
+        "NUSP.03D Transaksi tersimpan:",
+
+        {
+
+            nama: nama,
+
+            kodeNusp: identitas.kodeNusp,
+
+            kodeKelompok: identitas.kodeKelompok,
+
+            satuan: satuan
+
+        }
+
+    );
+
+
+    // 08. RESET FORMULIR
 
     jumlahBarang.form.reset();
 
 }
 
 
+
+
+// =====================================
+// NUSP.03D - MENAMPILKAN TRANSAKSI
+// =====================================
+
 function tampilkanBarang(data, barisLama = null) {
 
     const {
+
         tanggal,
+
         nama,
+
         satuan,
+
         jumlah,
+
         hargaInput,
+
         nomorSurat = "",
+
         dokumenFaktur = "",
+
         dasarPenerimaan = "",
-        keterangan = ""
+
+        keterangan = "",
+
+        kodeNusp = "",
+
+        kodeKelompok = "",
+
+        jenisBarang = "",
+
+        satuanAsli = ""
+
     } = data;
 
+
+    // 01. PERHITUNGAN HARGA
+
     const hargaSen = bacaHarga(hargaInput);
-    const totalSen = Math.round(jumlah * hargaSen);
+
+    const totalSen = Math.round(
+        jumlah * hargaSen
+    );
+
     const desimal = hargaInput.includes(",");
 
-    // Menentukan baris baru atau lama
-    const baris = barisLama || tabelPenerimaan.insertRow();
+
+    // 02. MENENTUKAN BARIS TRANSAKSI
+
+    const baris =
+        barisLama || tabelPenerimaan.insertRow();
+
+
+    // 03. MEMBUAT KOLOM DAN TOMBOL AKSI
 
     if (barisLama === null) {
 
-        // Membuat 12 kolom tabel
         for (let i = 0; i < 12; i++) {
+
             baris.insertCell();
+
         }
 
-        // Membuat tombol Edit
-        const tombolEdit = document.createElement("button");
+
+        const tombolEdit =
+            document.createElement("button");
 
         tombolEdit.textContent = "Edit";
+
         tombolEdit.className = "tombol-edit";
+
         tombolEdit.type = "button";
 
         tombolEdit.addEventListener(
+
             "click",
+
             () => editBarang(baris)
+
         );
 
-        // Membuat tombol Hapus
-        const tombolHapus = document.createElement("button");
+
+        const tombolHapus =
+            document.createElement("button");
 
         tombolHapus.textContent = "Hapus";
+
         tombolHapus.className = "tombol-hapus";
+
         tombolHapus.type = "button";
 
         tombolHapus.addEventListener(
+
             "click",
+
             () => hapusBarang(baris)
+
         );
 
-        // Memasukkan tombol ke kolom Aksi
-        baris.cells[11].appendChild(tombolEdit);
-        baris.cells[11].appendChild(tombolHapus);
+
+        baris.cells[11].append(
+
+            tombolEdit,
+
+            tombolHapus
+
+        );
 
     }
 
-    // Menyimpan nilai asli
+
+    // 04. MENYIMPAN DATA HARGA
+
     baris.dataset.totalSen = totalSen;
+
     baris.dataset.desimal = desimal;
+
     baris.dataset.hargaInput = hargaInput;
 
-    // Menampilkan data barang
-    baris.cells[0].textContent = baris.sectionRowIndex + 1;
-    baris.cells[1].textContent = nama;
-    baris.cells[2].textContent = tanggal;
-    baris.cells[3].textContent = satuan;
-    baris.cells[4].textContent = jumlah;
 
-    baris.cells[5].textContent =
-        formatRupiah(hargaSen, desimal);
+    // 05. MENYIMPAN IDENTITAS NUSP
 
-    baris.cells[6].textContent =
-        formatRupiah(totalSen, desimal);
+    baris.dataset.kodeNusp = kodeNusp;
 
-    // Menampilkan dokumen belanja
-    baris.cells[7].textContent = nomorSurat;
-    baris.cells[8].textContent = dokumenFaktur;
-    baris.cells[9].textContent = dasarPenerimaan;
-    baris.cells[10].textContent = keterangan;
+    baris.dataset.kodeKelompok = kodeKelompok;
+
+    baris.dataset.jenisBarang = jenisBarang;
+
+    baris.dataset.satuanAsli = satuanAsli;
+
+
+    // 06. MENAMPILKAN DATA TRANSAKSI
+
+    const isiKolom = [
+
+        baris.sectionRowIndex + 1,
+
+        nama,
+
+        tanggal,
+
+        satuan,
+
+        jumlah,
+
+        formatRupiah(hargaSen, desimal),
+
+        formatRupiah(totalSen, desimal),
+
+        nomorSurat,
+
+        dokumenFaktur,
+
+        dasarPenerimaan,
+
+        keterangan
+
+    ];
+
+
+    isiKolom.forEach((nilai, index) => {
+
+        baris.cells[index].textContent = nilai;
+
+    });
+
+
+    // 07. INFORMASI REFERENSI BARANG
+
+    baris.cells[1].title = kodeNusp
+
+        ? "Kode NUSP: " + kodeNusp +
+          "\nJenis Barang: " + jenisBarang
+
+        : "Belum memiliki referensi NUSP";
+
 
     return baris;
 
@@ -605,10 +887,21 @@ function gagalPenyimpanan(pesan, error) {
 }
 
 
-// Menyimpan seluruh data barang
+
+// =====================================
+// NUSP.03D - PENYIMPANAN LOCALSTORAGE
+// =====================================
+
 function simpanDataLokal() {
 
-    if (!penyimpananAktif) return;
+    if (!penyimpananAktif) {
+
+        return false;
+
+    }
+
+
+    // 01. MEMBACA SELURUH TRANSAKSI
 
     const barang = Array.from(
 
@@ -616,47 +909,93 @@ function simpanDataLokal() {
 
         baris => ({
 
-            nama: baris.cells[1].textContent,
+            nama:
+                baris.cells[1].textContent,
 
-            tanggal: baris.cells[2].textContent,
+            tanggal:
+                baris.cells[2].textContent,
 
-            satuan: baris.cells[3].textContent,
+            satuan:
+                baris.cells[3].textContent,
 
-            jumlah: Number(baris.cells[4].textContent),
+            jumlah:
+                Number(
+                    baris.cells[4].textContent
+                ),
 
-            hargaInput: baris.dataset.hargaInput,
+            hargaInput:
+                baris.dataset.hargaInput,
 
-            nomorSurat: baris.cells[7].textContent,
+            nomorSurat:
+                baris.cells[7].textContent,
 
-            dokumenFaktur: baris.cells[8].textContent,
+            dokumenFaktur:
+                baris.cells[8].textContent,
 
-            dasarPenerimaan: baris.cells[9].textContent,
+            dasarPenerimaan:
+                baris.cells[9].textContent,
 
-            keterangan: baris.cells[10].textContent
+            keterangan:
+                baris.cells[10].textContent,
+
+
+            // IDENTITAS MASTER NUSP
+
+            kodeNusp:
+                baris.dataset.kodeNusp || "",
+
+            kodeKelompok:
+                baris.dataset.kodeKelompok || "",
+
+            jenisBarang:
+                baris.dataset.jenisBarang || "",
+
+            satuanAsli:
+                baris.dataset.satuanAsli || ""
 
         })
 
     );
 
+
+    // 02. MEMBENTUK STRUKTUR PENYIMPANAN
+
     const data = {
+
         versi: 1,
+
         barang,
+
         spj: nominalSPJ.value
+
     };
+
+
+    // 03. MENYIMPAN DATA
 
     try {
 
         localStorage.setItem(
+
             KUNCI_STORAGE,
+
             JSON.stringify(data)
+
         );
+
+        return true;
 
     } catch (error) {
 
         gagalPenyimpanan(
+
             "Penyimpanan lokal gagal.",
+
             error
+
         );
+
+        return false;
 
     }
 
