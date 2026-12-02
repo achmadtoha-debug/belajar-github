@@ -382,56 +382,565 @@ let sumberMaster = null;
     }
 
 
-    // 08. MENGHITUNG STATISTIK
+   
+// =====================================
+// 08. MENGHITUNG STATISTIK
+// NUSP.02A - MASTER JENIS DAN SATUAN
+// =====================================
 
-    function perbaruiStatistik() {
 
-        const jenisUnik = new Set();
+// 08.1 MENGELOMPOKKAN MASTER BARANG
 
-        const satuanUnik = new Set();
+function buatReferensiNusp() {
 
-        for (const barang of masterBarang) {
+    const jenis = new Map();
 
-            if (barang.kodeKelompok) {
+    const satuan = new Map();
 
-                jenisUnik.add(
-                    barang.kodeKelompok
-                );
 
-            }
+    for (const barang of masterBarang) {
 
-            if (barang.satuan) {
+        // MASTER JENIS BARANG
 
-                satuanUnik.add(
-                    barang.satuan
-                );
+        const kodeKelompok =
+            barang.kodeKelompok || "";
 
-            }
+        if (!jenis.has(kodeKelompok)) {
+
+            jenis.set(kodeKelompok, {
+
+                kode: kodeKelompok,
+
+                nama: barang.jenisBarang ||
+                      "Belum tersedia",
+
+                jumlah: 0
+
+            });
 
         }
 
-        totalBarang.textContent =
-            FORMAT_NOMOR.format(
-                masterBarang.length
-            );
+        jenis.get(kodeKelompok).jumlah++;
 
-        totalJenis.textContent =
-            FORMAT_NOMOR.format(
-                jenisUnik.size
-            );
 
-        totalSatuan.textContent =
-            FORMAT_NOMOR.format(
-                satuanUnik.size
-            );
+        // MASTER SATUAN BARANG
+
+        const namaSatuan =
+            barang.satuan || "";
+
+        if (!satuan.has(namaSatuan)) {
+
+            satuan.set(namaSatuan, {
+
+                nama: namaSatuan,
+
+                jumlah: 0
+
+            });
+
+        }
+
+        satuan.get(namaSatuan).jumlah++;
 
     }
 
 
-   
+    // MENGURUTKAN DATA
+
+    return {
+
+        jenis: Array.from(jenis.values())
+
+            .sort((a, b) =>
+
+                a.kode.localeCompare(b.kode)
+
+            ),
+
+
+        satuan: Array.from(satuan.values())
+
+            .sort((a, b) =>
+
+                a.nama.localeCompare(
+                    b.nama,
+                    "id"
+                )
+
+            )
+
+    };
+
+}
+
+
+// 08.2 MEMBUAT PANEL REFERENSI
+
+function siapkanPanelReferensiNusp() {
+
+    let panel = document.getElementById(
+        "panel-referensi-nusp"
+    );
+
+    if (panel) return panel;
+
+
+    const panelImport =
+        document.getElementById(
+            "panel-import-master-nusp"
+        );
+
+    if (!panelImport) {
+
+        console.warn(
+            "Panel Import NUSP tidak ditemukan."
+        );
+
+        return null;
+
+    }
+
+
+    panel = document.createElement("div");
+
+    panel.id = "panel-referensi-nusp";
+
+
+    panel.innerHTML = `
+
+        <!-- MASTER JENIS BARANG -->
+
+        <details class="nusp-panel nusp-referensi">
+
+            <summary>
+
+                <div>
+
+                    <h3>Master Jenis Barang</h3>
+
+                    <p id="ringkasan-jenis-nusp">
+                        0 kelompok persediaan
+                    </p>
+
+                </div>
+
+                <span class="nusp-referensi-panah"
+                    aria-hidden="true">
+
+                    &#9662;
+
+                </span>
+
+            </summary>
+
+
+            <div class="nusp-tabel-scroll">
+
+                <table class="nusp-referensi-tabel">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No.</th>
+
+                            <th>Kode Kelompok</th>
+
+                            <th>Jenis Barang</th>
+
+                            <th>Jumlah Master Barang</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="daftar-jenis-nusp">
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr>
+
+                            <td colspan="3">
+                                TOTAL BARANG
+                            </td>
+
+                            <td id="total-referensi-jenis">
+                                0
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </details>
+
+
+        <!-- MASTER SATUAN BARANG -->
+
+        <details class="nusp-panel nusp-referensi">
+
+            <summary>
+
+                <div>
+
+                    <h3>Master Satuan Barang</h3>
+
+                    <p id="ringkasan-satuan-nusp">
+                        0 satuan barang
+                    </p>
+
+                </div>
+
+                <span class="nusp-referensi-panah"
+                    aria-hidden="true">
+
+                    &#9662;
+
+                </span>
+
+            </summary>
+
+
+            <div class="nusp-tabel-scroll">
+
+                <table class="nusp-referensi-tabel">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No.</th>
+
+                            <th>Satuan Barang</th>
+
+                            <th>Jumlah Master Barang</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="daftar-satuan-nusp">
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr>
+
+                            <td colspan="2">
+                                TOTAL BARANG
+                            </td>
+
+                            <td id="total-referensi-satuan">
+                                0
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+            <p class="nusp-referensi-catatan">
+
+                Penulisan satuan dipertahankan
+                sesuai file NUSP asli.
+                Satuan kosong ditandai
+                sebagai belum tersedia.
+
+            </p>
+
+        </details>
+
+    `;
+
+
+    // LETAKKAN SEBELUM PANEL IMPORT
+
+    panelImport.insertAdjacentElement(
+
+        "beforebegin",
+
+        panel
+
+    );
+
+
+    return panel;
+
+}
+
+
+// 08.3 MEMBUAT BARIS TABEL REFERENSI
+
+function buatBarisReferensiNusp(
+    fragment,
+    nilai,
+    peringatan = false
+) {
+
+    const tr =
+        document.createElement("tr");
+
+
+    if (peringatan) {
+
+        tr.classList.add(
+            "nusp-perlu-verifikasi"
+        );
+
+    }
+
+
+    for (const isi of nilai) {
+
+        const td =
+            document.createElement("td");
+
+        td.textContent = isi;
+
+        tr.appendChild(td);
+
+    }
+
+
+    fragment.appendChild(tr);
+
+}
+
+
+// 08.4 MENAMPILKAN MASTER REFERENSI
+
+function tampilkanReferensiNusp(referensi) {
+
+    const panel =
+        siapkanPanelReferensiNusp();
+
+    if (!panel) return;
+
+
+    const tabelJenis =
+        document.getElementById(
+            "daftar-jenis-nusp"
+        );
+
+    const tabelSatuan =
+        document.getElementById(
+            "daftar-satuan-nusp"
+        );
+
+
+    const fragmentJenis =
+        document.createDocumentFragment();
+
+    const fragmentSatuan =
+        document.createDocumentFragment();
+
+
+    let jumlahJenis = 0;
+
+    let jumlahSatuan = 0;
+
+
+    // MENAMPILKAN MASTER JENIS BARANG
+
+    referensi.jenis.forEach((data, index) => {
+
+        buatBarisReferensiNusp(
+
+            fragmentJenis,
+
+            [
+
+                index + 1,
+
+                data.kode || "—",
+
+                data.nama,
+
+                FORMAT_NOMOR.format(
+                    data.jumlah
+                )
+
+            ],
+
+            !data.kode
+
+        );
+
+        jumlahJenis += data.jumlah;
+
+    });
+
+
+    // MENAMPILKAN MASTER SATUAN
+
+    referensi.satuan.forEach((data, index) => {
+
+        buatBarisReferensiNusp(
+
+            fragmentSatuan,
+
+            [
+
+                index + 1,
+
+                data.nama ||
+                "Satuan Belum Tersedia",
+
+                FORMAT_NOMOR.format(
+                    data.jumlah
+                )
+
+            ],
+
+            !data.nama
+
+        );
+
+        jumlahSatuan += data.jumlah;
+
+    });
+
+
+    tabelJenis.replaceChildren(
+        fragmentJenis
+    );
+
+    tabelSatuan.replaceChildren(
+        fragmentSatuan
+    );
+
+
+    // MENAMPILKAN TOTAL KELOMPOK
+
+    const totalJenisUnik =
+        referensi.jenis.filter(
+
+            data => data.kode !== ""
+
+        ).length;
+
+
+    const totalSatuanUnik =
+        referensi.satuan.filter(
+
+            data => data.nama !== ""
+
+        ).length;
+
+
+    document.getElementById(
+        "ringkasan-jenis-nusp"
+    ).textContent =
+
+        FORMAT_NOMOR.format(totalJenisUnik) +
+
+        " kelompok persediaan";
+
+
+    document.getElementById(
+        "ringkasan-satuan-nusp"
+    ).textContent =
+
+        FORMAT_NOMOR.format(totalSatuanUnik) +
+
+        " satuan barang";
+
+
+    // MENAMPILKAN TOTAL BARANG
+
+    document.getElementById(
+        "total-referensi-jenis"
+    ).textContent =
+
+        FORMAT_NOMOR.format(jumlahJenis);
+
+
+    document.getElementById(
+        "total-referensi-satuan"
+    ).textContent =
+
+        FORMAT_NOMOR.format(jumlahSatuan);
+
+}
+
+
+// 08.5 MEMPERBARUI STATISTIK UTAMA
+
+function perbaruiStatistik() {
+
+    const referensi =
+        buatReferensiNusp();
+
+
+    const jenisUnik =
+        referensi.jenis.filter(
+
+            data => data.kode !== ""
+
+        ).length;
+
+
+    const satuanUnik =
+        referensi.satuan.filter(
+
+            data => data.nama !== ""
+
+        ).length;
+
+
+    totalBarang.textContent =
+
+        FORMAT_NOMOR.format(
+            masterBarang.length
+        );
+
+
+    totalJenis.textContent =
+
+        FORMAT_NOMOR.format(
+            jenisUnik
+        );
+
+
+    totalSatuan.textContent =
+
+        FORMAT_NOMOR.format(
+            satuanUnik
+        );
+
+
+    // MEMPERBARUI KEDUA PANEL REFERENSI
+
+    tampilkanReferensiNusp(
+        referensi
+    );
+
+}
+
+
+// MENYIAPKAN TAMPILAN AWAL
+
+perbaruiStatistik();
+
 
 // =====================================
+// AKHIR BAGIAN 08
+// =====================================
 
+
+    
 // =====================================
 // 09. MENAMPILKAN TABEL MASTER
 // NUSP.01C.3 - VALIDASI MASTER NUSP
