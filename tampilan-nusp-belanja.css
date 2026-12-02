@@ -1,0 +1,106 @@
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.03E.01
+   DESAIN IDENTITAS NUSP TRANSAKSI
+   ===================================== */
+
+@media screen {
+
+    /* 01. INFORMASI MASTER NUSP */
+
+    #daftar-penerimaan
+    td[data-nusp-status] {
+
+        text-align: left;
+
+        vertical-align: middle;
+
+    }
+
+
+    #daftar-penerimaan
+    td[data-nusp-status]::after {
+
+        content: attr(data-nusp-info);
+
+        display: block;
+
+        white-space: pre-line;
+
+        overflow-wrap: anywhere;
+
+        font-size: 10px;
+
+        font-weight: 500;
+
+        line-height: 1.8;
+
+        margin-top: 8px;
+
+    }
+
+
+    /* 02. STATUS TERHUBUNG */
+
+    #daftar-penerimaan
+    td[data-nusp-status="terhubung"]::after {
+
+        color: #35d57c;
+
+    }
+
+
+    /* 03. STATUS BELUM TERHUBUNG */
+
+    #daftar-penerimaan
+    td[data-nusp-status="belum-terhubung"]::after {
+
+        color: #eab308;
+
+    }
+
+
+    /* 04. LIGHT MODE */
+
+    html[data-theme="light"]
+    #daftar-penerimaan
+    td[data-nusp-status="terhubung"]::after {
+
+        color: #15803d;
+
+    }
+
+
+    html[data-theme="light"]
+    #daftar-penerimaan
+    td[data-nusp-status="belum-terhubung"]::after {
+
+        color: #a16207;
+
+    }
+
+
+    /* 05. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        #daftar-penerimaan
+        td[data-nusp-status]::after {
+
+            font-size: 10px;
+
+            line-height: 1.6;
+
+            margin-top: 6px;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================
+   AKHIR NUSP.03E.01
+   ===================================== */
