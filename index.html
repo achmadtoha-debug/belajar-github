@@ -1725,16 +1725,16 @@
 
 </div>
 
+
 <!-- Penutup panel-pengaturan -->
 
 </section>
 
 
-
-<!-- =================================
-     NUSP.01C.1 FIX
+<!-- =====================================
+     NUSP.01C.1 FINAL FIX
      HALAMAN MASTER DATA PERSEDIAAN
-     ================================= -->
+     ===================================== -->
 
 <section class="halaman"
     id="halaman-master-data"
@@ -1774,9 +1774,7 @@
         </div>
 
 
-        <!-- =================================
-             02. STATISTIK MASTER NUSP
-             ================================= -->
+        <!-- 02. STATISTIK MASTER NUSP -->
 
         <div class="nusp-statistik-grid">
 
@@ -1785,13 +1783,9 @@
 
             <div class="nusp-kartu">
 
-                <span>
-                    TOTAL MASTER BARANG
-                </span>
+                <span>TOTAL MASTER BARANG</span>
 
-                <strong id="nusp-total-barang">
-                    0
-                </strong>
+                <strong id="nusp-total-barang">0</strong>
 
             </div>
 
@@ -1800,13 +1794,9 @@
 
             <div class="nusp-kartu">
 
-                <span>
-                    TOTAL JENIS BARANG
-                </span>
+                <span>TOTAL JENIS BARANG</span>
 
-                <strong id="nusp-total-jenis">
-                    0
-                </strong>
+                <strong id="nusp-total-jenis">0</strong>
 
             </div>
 
@@ -1815,13 +1805,9 @@
 
             <div class="nusp-kartu">
 
-                <span>
-                    TOTAL SATUAN BARANG
-                </span>
+                <span>TOTAL SATUAN BARANG</span>
 
-                <strong id="nusp-total-satuan">
-                    0
-                </strong>
+                <strong id="nusp-total-satuan">0</strong>
 
             </div>
 
@@ -1833,7 +1819,8 @@
              03. DAFTAR MASTER NUSP
              ================================= -->
 
-        <div class="nusp-panel">
+        <div class="nusp-panel"
+            id="panel-daftar-master-nusp">
 
             <h3>Daftar Master NUSP</h3>
 
@@ -1905,10 +1892,12 @@
 
             </div>
 
+
             <!--
-                Pagination dibuat otomatis
+                Pagination akan dibuat otomatis
                 oleh master-nusp.js
             -->
+
 
         </div>
 
@@ -1918,7 +1907,7 @@
 
         <!-- =================================
              04. IMPORT MASTER NUSP
-             DITEMPATKAN PALING BAWAH
+             POSISI PALING BAWAH
              ================================= -->
 
         <div class="nusp-panel"
@@ -1929,7 +1918,8 @@
             <p>
 
                 Pengelolaan dan pembaruan
-                file referensi NUSP 2023 FINAL SALATIGA.
+                file referensi
+                NUSP 2023 FINAL SALATIGA.
 
             </p>
 
@@ -2031,28 +2021,44 @@
 
 <!-- PENUTUP HALAMAN MASTER DATA -->
 
+
 </div>
+<!-- PENUTUP KONTEN -->
+
+
 </div>
- 
+<!-- PENUTUP LAYOUT -->
+
+
+
+<!-- =====================================
+     FOOTER APLIKASI
+     ===================================== -->
+
 <hr>
 
 <p>Proyek Pembelajaran GitHub 2026</p>
-    
-<!-- =================================
+
+
+
+<!-- =====================================
      UI.09C.3
      CUSTOM CONFIRMATION DIALOG
-     ================================= -->
+     ===================================== -->
 
 <dialog id="dialog-hapus-barang"
     class="dialog-hapus-barang"
     aria-labelledby="judul-dialog-hapus"
     aria-describedby="pesan-dialog-hapus">
 
+
     <form method="dialog">
 
-        <!-- Header dialog -->
+
+        <!-- 01. HEADER DIALOG -->
 
         <div class="dialog-header">
+
 
             <div class="dialog-ikon-hapus">
 
@@ -2065,13 +2071,17 @@
                     aria-hidden="true">
 
                     <path d="M3 6h18"/>
+
                     <path d="M9 6V3h6v3"/>
+
                     <path d="M5 6l1 15h12l1-15"/>
+
                     <path d="M10 10v7M14 10v7"/>
 
                 </svg>
 
             </div>
+
 
             <button type="submit"
                 value="batal"
@@ -2082,75 +2092,99 @@
 
             </button>
 
+
         </div>
 
 
-        <!-- Judul dialog -->
+        <!-- 02. JUDUL DIALOG -->
 
         <h2 id="judul-dialog-hapus">
+
             Hapus transaksi barang?
+
         </h2>
 
+
         <p id="pesan-dialog-hapus">
+
             Pastikan transaksi berikut merupakan
             data yang ingin Anda hapus.
+
         </p>
 
 
-        <!-- Informasi barang -->
+        <!-- 03. INFORMASI BARANG -->
 
         <div class="dialog-detail-barang">
+
 
             <span>Nama Barang</span>
 
             <strong id="dialog-nama-barang">
+
                 —
+
             </strong>
 
+
             <hr>
+
 
             <div class="dialog-detail-baris">
 
                 <span>Tanggal Penerimaan</span>
 
                 <strong id="dialog-tanggal-barang">
+
                     —
+
                 </strong>
 
             </div>
+
 
             <div class="dialog-detail-baris">
 
                 <span>Dokumen Faktur</span>
 
                 <strong id="dialog-faktur-barang">
+
                     —
+
                 </strong>
 
             </div>
+
 
             <div class="dialog-detail-baris">
 
                 <span>Jumlah Barang</span>
 
                 <strong id="dialog-jumlah-barang">
+
                     —
+
                 </strong>
 
             </div>
 
+
             <hr>
+
 
             <span>Jumlah Harga</span>
 
             <strong id="dialog-nominal-barang">
+
                 Rp 0,00
+
             </strong>
+
 
         </div>
 
 
-        <!-- Peringatan -->
+        <!-- 04. PERINGATAN -->
 
         <div class="dialog-peringatan">
 
@@ -2160,9 +2194,10 @@
         </div>
 
 
-        <!-- Tombol konfirmasi -->
+        <!-- 05. TOMBOL KONFIRMASI -->
 
         <div class="dialog-tombol">
+
 
             <button type="submit"
                 value="batal"
@@ -2173,6 +2208,7 @@
 
             </button>
 
+
             <button type="submit"
                 value="hapus"
                 class="dialog-konfirmasi-hapus">
@@ -2181,23 +2217,41 @@
 
             </button>
 
+
         </div>
+
 
     </form>
 
 
 </dialog>
 
+
+
+<!-- =====================================
+     PEMANGGILAN JAVASCRIPT
+     ===================================== -->
+
+<!-- JAVASCRIPT UTAMA -->
+
 <script src="script.js?v=UI09C3"></script>
+
+
+<!-- PENGATURAN APLIKASI -->
 
 <script src="settings.js?v=2"></script>
 
-<!-- NUSP.01B - Pembaca Excel -->
+
+<!-- LIBRARY PEMBACA EXCEL -->
+
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
-<!-- NUSP.01B - Pengelolaan Master NUSP -->
+
+<!-- MASTER NUSP -->
+
 <script src="master-nusp.js?v=3"></script>
 
-</body>
-</html>
 
+</body>
+
+</html>
