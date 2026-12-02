@@ -1180,3 +1180,525 @@
     }
 
 }
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.01C.3 - VALIDASI MASTER NUSP
+   ===================================== */
+
+@media screen {
+
+    /* 01. PANEL VALIDASI */
+
+    .nusp-validasi-layout {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        align-items: center;
+
+        gap: 40px;
+
+        padding: 24px 0 32px;
+
+    }
+
+
+    /* 02. GRAFIK DONUT */
+
+    .nusp-validasi-grafik {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+
+    .nusp-donut {
+
+        position: relative;
+
+        width: 220px;
+
+        max-width: 100%;
+
+        aspect-ratio: 1;
+
+        border-radius: 50%;
+
+        background-color:
+            var(--dark-border);
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+    }
+
+
+    .nusp-donut-tengah {
+
+        width: 78%;
+
+        height: 78%;
+
+        border-radius: 50%;
+
+        background-color:
+            var(--dark-surface);
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 10px;
+
+    }
+
+
+    #nusp-persen-lengkap {
+
+        color: var(--text-primary);
+
+        font-family: var(--font-heading);
+
+        font-size: 36px;
+
+        font-weight: 800;
+
+    }
+
+
+    .nusp-donut-tengah span {
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* 03. RINGKASAN VALIDASI */
+
+    .nusp-validasi-ringkasan {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 28px;
+
+        width: 100%;
+
+        max-width: 550px;
+
+    }
+
+
+    .nusp-validasi-item {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+
+    .nusp-validasi-item > span {
+
+        color: var(--text-secondary);
+
+        font-size: 11px;
+
+        letter-spacing: 0.5px;
+
+    }
+
+
+    .nusp-validasi-item strong {
+
+        color: var(--text-primary);
+
+        font-size: 14px;
+
+    }
+
+
+    /* 04. PROGRESS BAR */
+
+    .nusp-progress {
+
+        width: 100%;
+
+        height: 8px;
+
+        background-color:
+            var(--dark-elevated);
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+    }
+
+
+    .nusp-progress-lengkap {
+
+        width: 0;
+
+        height: 100%;
+
+        background-color:
+            var(--primary);
+
+        border-radius: 20px;
+
+        transition: width 0.3s ease;
+
+    }
+
+
+    .nusp-progress-verifikasi {
+
+        width: 0;
+
+        height: 100%;
+
+        background-color: #eab308;
+
+        border-radius: 20px;
+
+        transition: width 0.3s ease;
+
+    }
+
+
+    /* 05. RINCIAN VALIDASI */
+
+    .nusp-validasi-rincian {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 14px;
+
+        padding-top: 24px;
+
+        border-top: 1px solid
+            var(--dark-border);
+
+    }
+
+
+    .nusp-validasi-rincian > div {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        background-color:
+            var(--dark-elevated);
+
+        border-radius: 10px;
+
+        padding: 18px;
+
+    }
+
+
+    .nusp-validasi-rincian span {
+
+        color: var(--text-secondary);
+
+        font-size: 12px;
+
+    }
+
+
+    .nusp-validasi-rincian strong {
+
+        color: #eab308;
+
+        font-family: var(--font-heading);
+
+        font-size: 25px;
+
+        font-weight: 700;
+
+    }
+
+
+    .nusp-catatan-validasi {
+
+        margin-top: 18px;
+
+        font-size: 11px;
+
+        color: var(--text-secondary);
+
+    }
+
+
+    /* 06. SUSUNAN FILTER BARU */
+
+    #master-nusp .nusp-filter-grid {
+
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            auto;
+
+    }
+
+
+    #filter-status-nusp {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+        padding: 12px 14px;
+
+        box-sizing: border-box;
+
+        background-color:
+            var(--dark-surface);
+
+        color: var(--text-primary);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 8px;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+        cursor: pointer;
+
+    }
+
+
+    #filter-status-nusp:focus {
+
+        outline: 2px solid
+            var(--primary);
+
+        outline-offset: 1px;
+
+    }
+
+
+    /* 07. TABEL MASTER */
+
+    #master-nusp .nusp-tabel {
+
+        min-width: 1250px;
+
+    }
+
+
+    #master-nusp .nusp-tabel
+    td:last-child {
+
+        min-width: 170px;
+
+    }
+
+
+    /* 08. STATUS LENGKAP */
+
+    .nusp-status-lengkap {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        padding: 7px 12px;
+
+        border-radius: 6px;
+
+        color: var(--primary);
+
+        background-color:
+            rgba(53, 213, 124, 0.10);
+
+        font-size: 11px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+
+    }
+
+
+    /* 09. STATUS PERLU VERIFIKASI */
+
+    .nusp-status-verifikasi {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        padding: 7px 12px;
+
+        border-radius: 6px;
+
+        color: #eab308;
+
+        background-color:
+            rgba(234, 179, 8, 0.10);
+
+        font-size: 11px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+
+    }
+
+
+    .nusp-alasan-verifikasi {
+
+        display: block;
+
+        margin-top: 8px;
+
+        color: var(--text-secondary);
+
+        font-size: 10px;
+
+        line-height: 1.6;
+
+        white-space: normal;
+
+    }
+
+
+    /* 10. PENYESUAIAN LIGHT MODE */
+
+    html[data-theme="light"]
+    .nusp-status-verifikasi,
+
+    html[data-theme="light"]
+    .nusp-validasi-rincian strong {
+
+        color: #854d0e;
+
+    }
+
+
+    /* 11. RESPONSIVE TABLET */
+
+    @media (max-width: 1000px) {
+
+        #master-nusp .nusp-filter-grid {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+
+        .nusp-validasi-rincian {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+    }
+
+
+    /* 12. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .nusp-validasi-layout {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+            gap: 25px;
+
+        }
+
+
+        .nusp-donut {
+
+            width: 180px;
+
+        }
+
+
+        #nusp-persen-lengkap {
+
+            font-size: 30px;
+
+        }
+
+
+        #master-nusp .nusp-filter-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+        }
+
+
+        .nusp-validasi-rincian {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+
+        .nusp-validasi-rincian > div {
+
+            padding: 12px;
+
+        }
+
+    }
+
+
+    /* 13. PREFERENSI ANIMASI */
+
+    html[data-animasi="nonaktif"]
+    .nusp-progress-lengkap,
+
+    html[data-animasi="nonaktif"]
+    .nusp-progress-verifikasi {
+
+        transition: none;
+
+    }
+
+}
