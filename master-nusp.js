@@ -2539,12 +2539,61 @@ function tampilkanMaster() {
 
 );
 
-    // 15. INISIALISASI MASTER NUSP
+   
+// =====================================
+// 15. INISIALISASI MASTER NUSP
+// NUSP.03B - AKSES REFERENSI
+// =====================================
 
-    muatMaster();
+muatMaster();
 
-    console.log(
-        "Master NUSP SIMPERSEDIAAN aktif."
-    );
+window.SimpMasterNusp = Object.freeze({
+
+    daftarBarang() {
+
+        return masterBarang.map(
+            barang => ({ ...barang })
+        );
+
+    },
+
+    barangMenurutJenis(kodeKelompok) {
+
+        return masterBarang
+
+            .filter(barang =>
+                barang.kodeKelompok === kodeKelompok
+            )
+
+            .map(barang => ({ ...barang }));
+
+    },
+
+    cariKode(kodeNusp) {
+
+        const barang = masterBarang.find(
+            data => data.kodeNusp === kodeNusp
+        );
+
+        return barang ? { ...barang } : null;
+
+    },
+
+    jumlahBarang() {
+
+        return masterBarang.length;
+
+    }
+
+});
+
+console.log(
+    "Master NUSP SIMPERSEDIAAN aktif."
+);
+
+console.log(
+    "NUSP.03B API AKTIF:",
+    window.SimpMasterNusp.jumlahBarang()
+);
 
 })();
