@@ -964,3 +964,219 @@
     }
 
 }
+
+/* =====================================
+   SIMPERSEDIAAN
+   NUSP.01C.2 - FILTER MASTER NUSP
+   ===================================== */
+
+@media screen {
+
+    /* 01. WADAH FILTER */
+
+    .nusp-filter-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr)
+            auto;
+
+        align-items: end;
+
+        gap: 16px;
+
+        margin: 0 0 24px;
+
+        padding: 20px;
+
+        background-color:
+            var(--dark-background);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 12px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    /* 02. KELOMPOK FILTER */
+
+    .nusp-filter-group {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 9px;
+
+        min-width: 0;
+
+    }
+
+
+    /* 03. LABEL FILTER */
+
+    #master-nusp .nusp-filter-group label {
+
+        color: var(--text-secondary);
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+    }
+
+
+    /* 04. DROPDOWN FILTER */
+
+    #filter-jenis-nusp,
+    #filter-satuan-nusp {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+        padding: 12px 14px;
+
+        background-color:
+            var(--dark-surface);
+
+        color: var(--text-primary);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 8px;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+        box-sizing: border-box;
+
+        cursor: pointer;
+
+    }
+
+
+    /* 05. FOKUS DROPDOWN */
+
+    #filter-jenis-nusp:focus,
+    #filter-satuan-nusp:focus {
+
+        outline: 2px solid
+            var(--primary);
+
+        outline-offset: 1px;
+
+    }
+
+
+    /* 06. TOMBOL RESET FILTER */
+
+    #reset-filter-nusp {
+
+        min-height: 44px;
+
+        padding: 12px 22px;
+
+        background-color:
+            var(--dark-elevated);
+
+        color: var(--text-primary);
+
+        border: 1px solid
+            var(--dark-border);
+
+        border-radius: 8px;
+
+        font-family: var(--font-body);
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        white-space: nowrap;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.2s,
+            border-color 0.2s;
+
+    }
+
+
+    #reset-filter-nusp:hover {
+
+        border-color: var(--primary);
+
+        color: var(--primary);
+
+    }
+
+
+    #reset-filter-nusp:focus-visible {
+
+        outline: 2px solid
+            var(--primary);
+
+        outline-offset: 2px;
+
+    }
+
+
+    /* 07. RESPONSIVE TABLET */
+
+    @media (max-width: 1000px) {
+
+        .nusp-filter-grid {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+        .nusp-filter-group:last-child {
+
+            grid-column: 1 / -1;
+
+        }
+
+    }
+
+
+    /* 08. RESPONSIVE SMARTPHONE */
+
+    @media (max-width: 600px) {
+
+        .nusp-filter-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+            padding: 14px;
+
+            gap: 14px;
+
+        }
+
+
+        #reset-filter-nusp {
+
+            width: 100%;
+
+        }
+
+    }
+
+}
