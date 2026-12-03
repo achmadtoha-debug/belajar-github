@@ -134,13 +134,13 @@
 
         <div class="form-group">
 
-            <label for="filter-status-nusp">
+            <label for="filter-status-nusp-belanja">
 
                 Status Integrasi NUSP
 
             </label>
 
-            <select id="filter-status-nusp">
+            <select id="filter-status-nusp-belanja">
 
                 <option value="">
 
@@ -171,10 +171,10 @@
 
 
     const filterJenis =
-        ambil("filter-jenis-nusp");
+        ambil("filter-jenis-nusp-belanja");
 
     const filterStatus =
-        ambil("filter-status-nusp");
+        ambil("filter-status-nusp-belanja");
 
 
     pencarian.placeholder =
