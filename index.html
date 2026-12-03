@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -68,7 +66,7 @@
 
 <body>
 
-    
+
 <!-- HEADER APLIKASI SIMPERSEDIAAN -->
 
 <header class="app-header">
@@ -160,7 +158,7 @@
 
 </header>
 
-    
+
 <div class="layout">
 
     <div class="sidebar">
@@ -244,7 +242,7 @@
 
         <h2>Dashboard</h2>
 
-        <p>Ringkasan administrasi persediaan barang.</p>     
+        <p>Ringkasan administrasi persediaan barang.</p>
 <!-- Pilihan periode laporan -->
 <div class="periode">
 
@@ -490,7 +488,7 @@
         <button type="button"
             id="lihat-semua-transaksi">
 
-            Lihat Semua &rarr;
+            Lihat Semua →
 
         </button>
 
@@ -507,7 +505,7 @@
     Belum mengikuti pilihan bulan dan tahun.
 </p>
 
-      
+
 <!-- =================================
      UI.05
      DYNAMIC STATISTICS CARDS
@@ -741,7 +739,7 @@
 
 </section>
 
-        
+
 <!-- Tabel ringkasan persediaan -->
 <div class="tabel-persediaan">
 
@@ -797,18 +795,18 @@
 </div>
 </section>
 
-<section class="halaman" id="halaman-belanja">
+<section class="halaman" id="halaman-belanja" hidden>
 
     <h2>Laporan Belanja Persediaan</h2>
 
     <p>Pengelolaan data penerimaan dan belanja barang persediaan.</p>
- 
+
 <!-- Formulir penerimaan barang -->
 <div class="form-persediaan">
 
     <h2>Input Penerimaan Barang</h2>
 
-    
+
 <!-- UI.08B - MODERN FORM LAYOUT -->
 
 <form class="form-modern-belanja">
@@ -1027,11 +1025,15 @@
     </fieldset>
 
 </form>
+
+</div>
+<!-- Penutup form-persediaan -->
+
 <!-- Daftar penerimaan barang -->
 <div class="tabel-persediaan">
 
     <h2>Daftar Penerimaan Barang</h2>
-    
+
 
 <!-- =================================
      PENCARIAN DAN FILTER BELANJA
@@ -1122,13 +1124,16 @@
 
     </div>
 
+</div>
+<!-- Penutup filter-belanja -->
+
 <div class="tabel-transaksi-scroll"
     tabindex="0"
     role="region"
     aria-label="Tabel penerimaan barang">
 
 <table>
-    
+
     <thead>
 
     <tr>
@@ -1172,7 +1177,7 @@
 
     </tfoot>
 
-    </table> 
+    </table>
 </div>
 <!-- Penutup tabel-transaksi-scroll -->
 
@@ -1279,7 +1284,7 @@
 <!-- Ringkasan dokumen belanja -->
 
 <div class="ringkasan-dokumen">
-    
+
     <h2>Ringkasan Dokumen Belanja</h2>
 
     <p>
@@ -1463,11 +1468,9 @@
 
 </div>
 
-
 </div>
+<!-- Penutup tabel-persediaan -->
 
-</div> 
- 
 </section>
 
 
@@ -1576,7 +1579,7 @@
 <section class="halaman" id="halaman-pengaturan" hidden>
 
     <h2>Pengaturan SIMPERSEDIAAN</h2>
-    
+
 <!-- =================================
      UI.10C - PERSONALISASI APLIKASI
      ================================= -->
@@ -2126,7 +2129,7 @@
                 class="dialog-tutup"
                 aria-label="Tutup dialog">
 
-                &times;
+                ×
 
             </button>
 
@@ -2291,7 +2294,7 @@
 
 <!-- 04. MASTER NUSP -->
 
-<script src="master-nusp.js?v=8"></script>
+<script src="master-nusp.js?v=9"></script>
 
 
 <!-- 05. NORMALISASI MASTER SATUAN -->
@@ -2316,7 +2319,7 @@
 
 <!-- 09. FILTER TRANSAKSI MASTER NUSP -->
 
-<script src="filter-nusp-belanja.js?v=1"></script>
+<script src="filter-nusp-belanja.js?v=2"></script>
 
 
 </body>
