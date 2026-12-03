@@ -1,4 +1,3 @@
-
 // =====================================
 // SIMPERSEDIAAN
 // NUSP.03E.02
@@ -113,13 +112,13 @@
 
         <div class="form-group">
 
-            <label for="filter-jenis-nusp">
+            <label for="filter-jenis-nusp-belanja">
 
                 Jenis Barang
 
             </label>
 
-            <select id="filter-jenis-nusp">
+            <select id="filter-jenis-nusp-belanja">
 
                 <option value="">
 
@@ -171,10 +170,21 @@
 
 
     const filterJenis =
-        ambil("filter-jenis-nusp-belanja");
+        panel.querySelector("#filter-jenis-nusp-belanja");
 
     const filterStatus =
-        ambil("filter-status-nusp-belanja");
+        panel.querySelector("#filter-status-nusp-belanja");
+
+
+    if (!filterJenis || !filterStatus) {
+
+        console.error(
+            "NUSP.03E.02: Elemen dropdown filter NUSP gagal dibuat."
+        );
+
+        return;
+
+    }
 
 
     pencarian.placeholder =
