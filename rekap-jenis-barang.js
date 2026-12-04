@@ -1,6 +1,7 @@
 // =====================================
 // SIMPERSEDIAAN
 // REKAP.01 - REKAPITULASI JENIS BARANG
+// TAHAP 1: FORMAT BAKU 11 KOLOM & 67 JENIS
 // =====================================
 
 (function () {
@@ -10,128 +11,145 @@
     const ambil = id =>
         document.getElementById(id);
 
-    const FORMAT_NOMOR =
-        new Intl.NumberFormat("id-ID");
-
-    const KODE_BELUM_TERHUBUNG =
-        "__BELUM_NUSP__";
-
-    const LABEL_PERIODE = {
-        "": "Seluruh Periode",
-        S1: "Semester I (Jan–Jun)",
-        S2: "Semester II (Jul–Des)",
-        TW1: "Triwulan I (Jan–Mar)",
-        TW2: "Triwulan II (Apr–Jun)",
-        TW3: "Triwulan III (Jul–Sep)",
-        TW4: "Triwulan IV (Okt–Des)",
-        M01: "Januari",
-        M02: "Februari",
-        M03: "Maret",
-        M04: "April",
-        M05: "Mei",
-        M06: "Juni",
-        M07: "Juli",
-        M08: "Agustus",
-        M09: "September",
-        M10: "Oktober",
-        M11: "November",
-        M12: "Desember"
-    };
+    const NAMA_BULAN = [
+        "JANUARI",
+        "FEBRUARI",
+        "MARET",
+        "APRIL",
+        "MEI",
+        "JUNI",
+        "JULI",
+        "AGUSTUS",
+        "SEPTEMBER",
+        "OKTOBER",
+        "NOVEMBER",
+        "DESEMBER"
+    ];
 
 
-    // 01. ELEMEN UTAMA
+    // 01. DAFTAR 67 JENIS BARANG PERSEDIAAN (FORMAT RESMI)
 
-    const tabelSumber =
-        ambil("daftar-penerimaan");
+    const DAFTAR_JENIS_BAKU = [
+        ["1.1.7.01.01.01", "Bahan Bangunan Dan Konstruksi"],
+        ["1.1.7.01.01.02", "Bahan Kimia"],
+        ["1.1.7.01.01.03", "Bahan Peledak"],
+        ["1.1.7.01.01.04", "Bahan Bakar Dan Pelumas"],
+        ["1.1.7.01.01.05", "Bahan Baku"],
+        ["1.1.7.01.01.06", "Bahan Kimia Nuklir"],
+        ["1.1.7.01.01.07", "Barang Dalam Proses"],
+        ["1.1.7.01.01.08", "Bahan/Bibit Tanaman"],
+        ["1.1.7.01.01.09", "Isi Tabung Pemadam Kebakaran"],
+        ["1.1.7.01.01.10", "Isi Tabung Gas"],
+        ["1.1.7.01.01.11", "Bahan/Bibit Ternak/Bibit Ikan"],
+        ["1.1.7.01.01.12", "Bahan Lainnya"],
+        ["1.1.7.01.02.01", "Suku Cadang Alat Angkutan"],
+        ["1.1.7.01.02.02", "Suku Cadang Alat Besar"],
+        ["1.1.7.01.02.03", "Suku Cadang Alat Kedokteran"],
+        ["1.1.7.01.02.04", "Suku Cadang Alat Laboratorium"],
+        ["1.1.7.01.02.05", "Suku Cadang Alat Pemancar"],
+        ["1.1.7.01.02.06", "Suku Cadang Alat Studio Dan Komunikasi"],
+        ["1.1.7.01.02.07", "Suku Cadang Alat Pertanian"],
+        ["1.1.7.01.02.08", "Suku Cadang Alat Bengkel"],
+        ["1.1.7.01.02.09", "Suku Cadang Alat Persenjataan"],
+        ["1.1.7.01.02.10", "Persediaan Dari Belanja Bantuan Sosial"],
+        ["1.1.7.01.02.11", "Suku Cadang Lainnya"],
+        ["1.1.7.01.03.01", "Alat Tulis Kantor"],
+        ["1.1.7.01.03.02", "Kertas Dan Cover"],
+        ["1.1.7.01.03.03", "Bahan Cetak"],
+        ["1.1.7.01.03.04", "Benda Pos"],
+        ["1.1.7.01.03.05", "Persediaan Dokumen/Administrasi Tender"],
+        ["1.1.7.01.03.06", "Bahan Komputer"],
+        ["1.1.7.01.03.07", "Perabot Kantor"],
+        ["1.1.7.01.03.08", "Alat Listrik"],
+        ["1.1.7.01.03.09", "Perlengkapan Dinas"],
+        ["1.1.7.01.03.10", "Kaporlap Dan Perlengkapan Satwa"],
+        ["1.1.7.01.03.11", "Perlengkapan Pendukung Olah Raga"],
+        ["1.1.7.01.03.12", "Suvenir/Cendera Mata"],
+        ["1.1.7.01.03.13", "Alat/Bahan Untuk Kegiatan Kantor Lainnya"],
+        ["1.1.7.01.04.01", "Obat"],
+        ["1.1.7.01.04.02", "Obat-Obatan Lainnya"],
+        ["1.1.7.01.05.01", "Persediaan Untuk Dijual/Diserahkan Kepada Masyarakat"],
+        ["1.1.7.01.05.02", "Persediaan Untuk Dijual/Diserahkan Lainnya"],
+        ["1.1.7.01.06.01", "Persediaan Untuk Tujuan Strategis/Berjaga-Jaga"],
+        ["1.1.7.01.06.02", "Persediaan Untuk Tujuan Strategis/Berjaga-Jaga Lainnya"],
+        ["1.1.7.01.07.01", "Natura"],
+        ["1.1.7.01.07.02", "Pakan"],
+        ["1.1.7.01.07.03", "Natura Dan Pakan Lainnya"],
+        ["1.1.7.01.08.01", "Persediaan Penelitian Biologi"],
+        ["1.1.7.01.08.02", "Persediaan Penelitian Biologi Lainnya"],
+        ["1.1.7.01.08.03", "Persediaan Penelitian Teknologi"],
+        ["1.1.7.01.08.04", "Persediaan Penelitian Lainnya"],
+        ["1.1.7.01.09.01", "Persediaan Dalam Proses"],
+        ["1.1.7.01.09.02", "Persediaan Dalam Proses Lainnya"],
+        ["1.1.7.02.01.01", "Komponen Jembatan Baja"],
+        ["1.1.7.02.01.02", "Komponen Jembatan Pratekan"],
+        ["1.1.7.02.01.03", "Komponen Peralatan"],
+        ["1.1.7.02.01.04", "Komponen Rambu-Rambu"],
+        ["1.1.7.02.01.05", "Attachment"],
+        ["1.1.7.02.01.06", "Komponen Lainnya"],
+        ["1.1.7.02.02.01", "Pipa Air Besi Tuang (Dci)"],
+        ["1.1.7.02.02.02", "Pipa Asbes Semen (Acp)"],
+        ["1.1.7.02.02.03", "Pipa Baja"],
+        ["1.1.7.02.02.04", "Pipa Beton Pratekan"],
+        ["1.1.7.02.02.05", "Pipa Fiber Glass"],
+        ["1.1.7.02.02.06", "Pipa Plastik Pvc (Upvc)"],
+        ["1.1.7.02.02.07", "Pipa Lainnya"],
+        ["1.1.7.03.01.01", "Komponen Bekas"],
+        ["1.1.7.03.01.02", "Pipa Bekas"],
+        ["1.1.7.03.01.03", "Komponen Bekas Dan Pipa Bekas Lainnya"]
+    ];
 
-    const halamanJenis =
-        ambil("halaman-jenis");
+
+    // 02. MENGAMBIL ELEMEN HTML
+
+    const inputAwal =
+        ambil("rj-tanggal-awal");
+
+    const inputAkhir =
+        ambil("rj-tanggal-akhir");
 
     const inputCari =
-        ambil("rekap-jenis-cari");
-
-    const pilihTahun =
-        ambil("rekap-jenis-tahun");
-
-    const pilihPeriode =
-        ambil("rekap-jenis-periode");
-
-    const pilihStatus =
-        ambil("rekap-jenis-status");
+        ambil("rj-cari");
 
     const tombolReset =
-        ambil("rekap-jenis-reset");
+        ambil("rj-reset-filter");
 
-    const ringkasanFilter =
-        ambil("rekap-jenis-ringkasan-filter");
+    const statusInfo =
+        ambil("rj-status-info");
 
-    const labelPeriode =
-        ambil("rekap-jenis-label-periode");
+    const kopPeriode =
+        ambil("rj-kop-periode-teks");
 
-    const tbodyRekap =
-        ambil("rekap-jenis-tbody");
+    const hdrAwal =
+        ambil("rj-hdr-awal");
 
-    const footRincian =
-        ambil("rekap-jenis-foot-rincian");
+    const hdrMutasi =
+        ambil("rj-hdr-mutasi");
 
-    const footTotal =
-        ambil("rekap-jenis-foot-total");
+    const hdrAkhir =
+        ambil("rj-hdr-akhir");
 
-    const footPersen =
-        ambil("rekap-jenis-foot-persen");
-
-    const catatanPeringatan =
-        ambil("rekap-jenis-catatan-peringatan");
-
-    const statKelompok =
-        ambil("rekap-jenis-total-kelompok");
-
-    const statRincian =
-        ambil("rekap-jenis-total-rincian");
-
-    const statNilai =
-        ambil("rekap-jenis-total-nilai");
-
-    const statPersenNusp =
-        ambil("rekap-jenis-persen-nusp");
-
-    const statInfoNusp =
-        ambil("rekap-jenis-info-nusp");
-
-    const panelDetail =
-        ambil("rekap-jenis-panel-detail");
-
-    const detailJudul =
-        ambil("rekap-jenis-detail-judul");
-
-    const detailSubjudul =
-        ambil("rekap-jenis-detail-subjudul");
-
-    const detailTbody =
-        ambil("rekap-jenis-detail-tbody");
-
-    const detailTotal =
-        ambil("rekap-jenis-detail-total");
-
-    const tombolTutupDetail =
-        ambil("rekap-jenis-detail-tutup");
+    const tbody =
+        ambil("rj-tbody");
 
 
-    // 02. VALIDASI KELENGKAPAN ELEMEN
+    // 03. MEMERIKSA KELENGKAPAN ELEMEN
 
     if (
-        !tabelSumber ||
-        !halamanJenis ||
+        !inputAwal ||
+        !inputAkhir ||
         !inputCari ||
-        !pilihTahun ||
-        !pilihPeriode ||
-        !pilihStatus ||
         !tombolReset ||
-        !tbodyRekap
+        !statusInfo ||
+        !kopPeriode ||
+        !hdrAwal ||
+        !hdrMutasi ||
+        !hdrAkhir ||
+        !tbody
     ) {
 
         console.error(
-            "REKAP.01: Komponen Rekapitulasi Jenis Barang belum lengkap."
+            "REKAP.01: Elemen format Rekapitulasi Jenis Barang belum lengkap."
         );
 
         return;
@@ -139,932 +157,182 @@
     }
 
 
-    let kodeDetailAktif = null;
-    let kelompokTerakhir = new Map();
-    let timerPembaruan = null;
+    // 04. FORMAT TANGGAL RESMI INDONESIA
 
+    function formatTanggal(nilai, pakaiStrip) {
 
-    // 03. UTILITAS FORMAT
-
-    function rupiah(sen) {
-
-        return "Rp " +
-
-            (sen / 100).toLocaleString(
-                "id-ID",
-                {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                }
-            );
-
-    }
-
-    function formatPersen(nilai) {
-
-        return nilai.toLocaleString(
-            "id-ID",
-            {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1
-            }
-        ) + "%";
-
-    }
-
-    function ambilNamaBarang(sel) {
-
-        if (!sel) return "—";
-
-        const tiruan = sel.cloneNode(true);
-
-        const elemenTambahan = tiruan.querySelectorAll(
-            "[class*='nusp'], small, .badge"
+        const cocok = String(nilai || "").match(
+            /^(\d{4})-(\d{2})-(\d{2})$/
         );
 
-        for (const el of elemenTambahan) {
+        if (!cocok) return "—";
 
-            el.remove();
+        const tahun = cocok[1];
+        const bulan = NAMA_BULAN[Number(cocok[2]) - 1] || "";
+        const hari = cocok[3];
 
-        }
-
-        const teksBersih = tiruan.textContent
-            .replace(/\s+/g, " ")
-            .trim();
-
-        return teksBersih ||
-            sel.textContent.replace(/\s+/g, " ").trim() ||
-            "—";
-
-    }
-
-    function pecahTanggal(teksTanggal) {
-
-        const bersih = String(teksTanggal || "").trim();
-
-        const cocok = bersih.match(/^(\d{4})-(\d{2})-(\d{2})/);
-
-        if (!cocok) {
-
-            return {
-                tahun: "",
-                bulan: 0
-            };
-
-        }
-
-        return {
-            tahun: cocok[1],
-            bulan: Number(cocok[2])
-        };
-
-    }
-
-    function cocokPeriode(bulan, periode) {
-
-        if (!periode) return true;
-
-        if (!bulan || bulan < 1 || bulan > 12) {
-
-            return false;
-
-        }
-
-        if (periode === "S1") return bulan >= 1 && bulan <= 6;
-        if (periode === "S2") return bulan >= 7 && bulan <= 12;
-        if (periode === "TW1") return bulan >= 1 && bulan <= 3;
-        if (periode === "TW2") return bulan >= 4 && bulan <= 6;
-        if (periode === "TW3") return bulan >= 7 && bulan <= 9;
-        if (periode === "TW4") return bulan >= 10 && bulan <= 12;
-
-        if (periode.startsWith("M")) {
-
-            return bulan === Number(periode.slice(1));
-
-        }
-
-        return true;
+        return pakaiStrip
+            ? hari + " - " + bulan + " - " + tahun
+            : hari + " " + bulan + " " + tahun;
 
     }
 
 
-    // 04. MEMBACA TRANSAKSI DARI TABEL BELANJA
+    // 05. MEMPERBARUI KOP DAN HEADER PERIODE
 
-    function bacaTransaksiBelanja() {
+    function perbaruiHeaderPeriode() {
 
-        const daftar = [];
+        const teksAwalStrip =
+            formatTanggal(inputAwal.value, true);
 
-        for (const baris of tabelSumber.rows) {
+        const teksAkhirStrip =
+            formatTanggal(inputAkhir.value, true);
 
-            const tanggal =
-                (baris.cells[2]?.textContent || "").trim();
+        const teksAwalSpasi =
+            formatTanggal(inputAwal.value, false);
 
-            const infoTanggal =
-                pecahTanggal(tanggal);
+        const teksAkhirSpasi =
+            formatTanggal(inputAkhir.value, false);
 
-            const satuan =
-                (baris.cells[3]?.textContent || "").trim();
+        const rentangResmi =
+            teksAwalStrip + " S/D " + teksAkhirStrip;
 
-            const jumlah =
-                (baris.cells[4]?.textContent || "").trim();
-
-            const faktur =
-                (baris.cells[8]?.textContent || "").trim();
-
-            const kodeNusp =
-                (baris.dataset.kodeNusp || "").trim();
-
-            const kodeKelompok =
-                (baris.dataset.kodeKelompok || "").trim();
-
-            const jenisBarang =
-                (baris.dataset.jenisBarang || "").trim();
-
-            const nilaiSen =
-                baris.dataset.totalSen !== undefined &&
-                baris.dataset.totalSen !== ""
-                    ? Number(baris.dataset.totalSen)
-                    : NaN;
-
-            const terhubung =
-                kodeKelompok !== "" || kodeNusp !== "";
-
-            daftar.push({
-
-                namaBarang:
-                    (baris.dataset.namaBarang || "").trim() ||
-                    ambilNamaBarang(baris.cells[1]),
-
-                tanggal: tanggal,
-
-                tahun: infoTanggal.tahun,
-
-                bulan: infoTanggal.bulan,
-
-                satuan: satuan || "—",
-
-                jumlah: jumlah || "0",
-
-                faktur: faktur || "—",
-
-                kodeNusp: kodeNusp,
-
-                kodeKelompok: kodeKelompok,
-
-                jenisBarang: jenisBarang,
-
-                totalSen: nilaiSen,
-
-                nominalValid: Number.isSafeInteger(nilaiSen),
-
-                terhubung: terhubung
-
-            });
-
-        }
-
-        return daftar;
+        kopPeriode.textContent = rentangResmi;
+        hdrAwal.textContent = teksAwalSpasi;
+        hdrMutasi.textContent = rentangResmi;
+        hdrAkhir.textContent = teksAkhirSpasi;
 
     }
 
 
-    // 05. MENGISI PILIHAN TAHUN OTOMATIS
+    // 06. MERENDER 67 BARIS FORMAT BAKU
 
-    function perbaruiPilihanTahun(semuaTransaksi) {
-
-        const pilihanSebelumnya =
-            pilihTahun.value;
-
-        const daftarTahun = new Set();
-
-        for (const item of semuaTransaksi) {
-
-            if (item.tahun) {
-
-                daftarTahun.add(item.tahun);
-
-            }
-
-        }
-
-        const tahunTerurut = Array.from(daftarTahun)
-            .sort((a, b) => b.localeCompare(a));
-
-        pilihTahun.replaceChildren(
-            new Option("Semua Tahun", "")
-        );
-
-        for (const tahun of tahunTerurut) {
-
-            pilihTahun.add(
-                new Option("Tahun " + tahun, tahun)
-            );
-
-        }
-
-        if (daftarTahun.has(pilihanSebelumnya)) {
-
-            pilihTahun.value = pilihanSebelumnya;
-
-        }
-
-    }
-
-
-    // 06. MENGHITUNG REKAPITULASI JENIS BARANG
-
-    function hitungRekapitulasi(opsi = {}) {
-
-        const semuaTransaksi =
-            bacaTransaksiBelanja();
+    function renderTabelBaku() {
 
         const kataKunci =
-            String(opsi.kataKunci ?? "").trim().toLowerCase();
-
-        const tahun =
-            String(opsi.tahun ?? "");
-
-        const periode =
-            String(opsi.periode ?? "");
-
-        const status =
-            String(opsi.status ?? "");
-
-        const transaksiPeriode = [];
-
-        for (const item of semuaTransaksi) {
-
-            if (tahun && item.tahun !== tahun) {
-
-                continue;
-
-            }
-
-            if (!cocokPeriode(item.bulan, periode)) {
-
-                continue;
-
-            }
-
-            if (status === "terhubung" && !item.terhubung) {
-
-                continue;
-
-            }
-
-            if (status === "belum" && item.terhubung) {
-
-                continue;
-
-            }
-
-            transaksiPeriode.push(item);
-
-        }
-
-        const petaKelompok = new Map();
-
-        let totalSemuaSen = 0;
-        let nominalValidSemua = true;
-        let jumlahTerhubung = 0;
-        let jumlahBelumTerhubung = 0;
-
-        for (const item of transaksiPeriode) {
-
-            const kunci = item.kodeKelompok
-                ? item.kodeKelompok
-                : KODE_BELUM_TERHUBUNG;
-
-            const namaKelompok = item.kodeKelompok
-                ? (item.jenisBarang || item.kodeKelompok)
-                : "Belum Terhubung Master NUSP";
-
-            if (!petaKelompok.has(kunci)) {
-
-                petaKelompok.set(kunci, {
-
-                    kunci: kunci,
-
-                    kodeKelompok: item.kodeKelompok || "",
-
-                    jenisBarang: namaKelompok,
-
-                    belumTerhubung: !item.kodeKelompok,
-
-                    jumlahRincian: 0,
-
-                    totalSen: 0,
-
-                    nominalValid: true,
-
-                    rincian: []
-
-                });
-
-            }
-
-            const grup = petaKelompok.get(kunci);
-
-            grup.jumlahRincian++;
-
-            grup.rincian.push(item);
-
-            if (item.nominalValid) {
-
-                grup.totalSen += item.totalSen;
-
-                totalSemuaSen += item.totalSen;
-
-            } else {
-
-                grup.nominalValid = false;
-
-                nominalValidSemua = false;
-
-            }
-
-            if (item.terhubung) {
-
-                jumlahTerhubung++;
-
-            } else {
-
-                jumlahBelumTerhubung++;
-
-            }
-
-        }
-
-        // Menyaring berdasarkan kata kunci pencarian kelompok
-
-        const daftarKelompok = Array.from(petaKelompok.values())
-            .filter(grup => {
-
-                if (!kataKunci) return true;
-
-                const teks = [
-                    grup.kodeKelompok,
-                    grup.jenisBarang
-                ].join(" ").toLowerCase();
-
-                return teks.includes(kataKunci);
-
-            })
-            .sort((a, b) => {
-
-                if (a.belumTerhubung !== b.belumTerhubung) {
-
-                    return a.belumTerhubung ? 1 : -1;
-
-                }
-
-                return a.kodeKelompok.localeCompare(
-                    b.kodeKelompok
-                );
-
-            });
-
-        // Menghitung ulang total sesuai hasil pencarian
-
-        let totalTampilSen = 0;
-        let totalTampilRincian = 0;
-        let nominalTampilValid = true;
-        let terhubungTampil = 0;
-        let belumTampil = 0;
-
-        for (const grup of daftarKelompok) {
-
-            totalTampilRincian += grup.jumlahRincian;
-
-            if (grup.nominalValid) {
-
-                totalTampilSen += grup.totalSen;
-
-            } else {
-
-                nominalTampilValid = false;
-
-            }
-
-            if (grup.belumTerhubung) {
-
-                belumTampil += grup.jumlahRincian;
-
-            } else {
-
-                terhubungTampil += grup.jumlahRincian;
-
-            }
-
-        }
-
-        return {
-
-            semuaTransaksi: semuaTransaksi,
-
-            kelompok: daftarKelompok,
-
-            totalKelompokTerhubung: daftarKelompok.filter(
-                g => !g.belumTerhubung
-            ).length,
-
-            totalRincian: totalTampilRincian,
-
-            totalSen: totalTampilSen,
-
-            nominalValid: nominalTampilValid &&
-                Number.isSafeInteger(totalTampilSen),
-
-            terhubung: terhubungTampil,
-
-            belumTerhubung: belumTampil,
-
-            totalPeriodeSen: totalSemuaSen,
-
-            nominalPeriodeValid: nominalValidSemua,
-
-            jumlahTerhubungPeriode: jumlahTerhubung,
-
-            jumlahBelumPeriode: jumlahBelumTerhubung
-
-        };
-
-    }
-
-
-    // 07. MENAMPILKAN RINCIAN KELOMPOK (DRILL-DOWN)
-
-    function tampilkanDetailKelompok(kunci) {
-
-        const grup = kelompokTerakhir.get(kunci);
-
-        if (!grup) {
-
-            tutupDetailKelompok();
-
-            return;
-
-        }
-
-        kodeDetailAktif = kunci;
-
-        detailJudul.textContent = grup.belumTerhubung
-            ? "Rincian Transaksi Belum Terhubung Master NUSP"
-            : grup.jenisBarang + " (" + grup.kodeKelompok + ")";
-
-        detailSubjudul.textContent =
-            FORMAT_NOMOR.format(grup.jumlahRincian) +
-            " rincian transaksi belanja pada kelompok ini.";
+            inputCari.value.trim().toLowerCase();
 
         const fragment =
             document.createDocumentFragment();
 
-        grup.rincian.forEach((item, index) => {
+        let jumlahTampil = 0;
+
+        DAFTAR_JENIS_BAKU.forEach((item, index) => {
+
+            const kode = item[0];
+            const nama = item[1];
+
+            if (kataKunci) {
+
+                const cocok =
+                    kode.toLowerCase().includes(kataKunci) ||
+                    nama.toLowerCase().includes(kataKunci);
+
+                if (!cocok) return;
+
+            }
+
+            jumlahTampil++;
 
             const tr = document.createElement("tr");
+            tr.dataset.kodeBarang = kode;
 
-            const kolom = [
-                index + 1,
-                item.tanggal || "—",
-                item.kodeNusp || "Belum terhubung",
-                item.namaBarang,
-                item.satuan,
-                item.jumlah,
-                item.faktur,
-                item.nominalValid
-                    ? rupiah(item.totalSen)
-                    : "Nilai tidak valid"
-            ];
+            const tdNo = document.createElement("td");
+            tdNo.className = "rj-tengah";
+            tdNo.textContent = index + 1;
 
-            kolom.forEach((isi, idx) => {
+            const tdKode = document.createElement("td");
+            tdKode.className = "rj-kode";
+            tdKode.textContent = kode;
 
-                const td = document.createElement("td");
+            const tdJenis = document.createElement("td");
+            tdJenis.className = "rj-jenis";
+            tdJenis.textContent = nama;
 
-                td.textContent = isi;
+            tr.append(tdNo, tdKode, tdJenis);
 
-                if (idx === 5 || idx === 7) {
+            // 8 kolom angka: Saldo Awal (2), Tambah (2), Kurang (2), Saldo Akhir (2)
+            for (let i = 0; i < 8; i++) {
 
-                    td.className = "rekap-jenis-angka";
+                const tdAngka = document.createElement("td");
+                tdAngka.className = "rj-angka";
+                tdAngka.textContent = "-";
+                tr.appendChild(tdAngka);
 
-                }
-
-                tr.appendChild(td);
-
-            });
+            }
 
             fragment.appendChild(tr);
 
         });
 
-        detailTbody.replaceChildren(fragment);
-
-        detailTotal.textContent = grup.nominalValid
-            ? rupiah(grup.totalSen)
-            : "Nilai tidak valid";
-
-        panelDetail.hidden = false;
-
-        perbaruiSorotanBarisAktif();
-
-    }
-
-    function tutupDetailKelompok() {
-
-        kodeDetailAktif = null;
-
-        panelDetail.hidden = true;
-
-        detailTbody.replaceChildren();
-
-        perbaruiSorotanBarisAktif();
-
-    }
-
-    function perbaruiSorotanBarisAktif() {
-
-        for (const tr of tbodyRekap.rows) {
-
-            const aktif =
-                tr.dataset.kunciKelompok === kodeDetailAktif;
-
-            tr.classList.toggle("rekap-jenis-baris-aktif", aktif);
-
-        }
-
-    }
-
-
-    // 08. MERENDER HALAMAN REKAPITULASI
-
-    function perbaruiRekapJenis() {
-
-        const semuaTransaksi =
-            bacaTransaksiBelanja();
-
-        perbaruiPilihanTahun(semuaTransaksi);
-
-        const hasil = hitungRekapitulasi({
-            kataKunci: inputCari.value,
-            tahun: pilihTahun.value,
-            periode: pilihPeriode.value,
-            status: pilihStatus.value
-        });
-
-        kelompokTerakhir = new Map();
-
-        for (const grup of hasil.kelompok) {
-
-            kelompokTerakhir.set(grup.kunci, grup);
-
-        }
-
-
-        // Memperbarui kartu statistik
-
-        statKelompok.textContent =
-            FORMAT_NOMOR.format(hasil.totalKelompokTerhubung);
-
-        statRincian.textContent =
-            FORMAT_NOMOR.format(hasil.totalRincian);
-
-        statNilai.textContent = hasil.nominalValid
-            ? rupiah(hasil.totalSen)
-            : "Nilai tidak valid";
-
-        const persenNusp = hasil.totalRincian > 0
-            ? (hasil.terhubung / hasil.totalRincian) * 100
-            : 0;
-
-        statPersenNusp.textContent =
-            formatPersen(persenNusp);
-
-        statInfoNusp.textContent =
-            FORMAT_NOMOR.format(hasil.terhubung) +
-            " dari " +
-            FORMAT_NOMOR.format(hasil.totalRincian) +
-            " rincian";
-
-
-        // Memperbarui label periode
-
-        const teksTahun = pilihTahun.value
-            ? "Tahun " + pilihTahun.value
-            : "Semua Tahun";
-
-        const teksPeriode =
-            LABEL_PERIODE[pilihPeriode.value] ||
-            "Seluruh Periode";
-
-        labelPeriode.textContent =
-            "Periode: " + teksTahun + " — " + teksPeriode;
-
-        ringkasanFilter.textContent =
-            hasil.kelompok.length === 0
-                ? "Tidak ada data rekapitulasi yang sesuai filter."
-                : "Menampilkan " +
-                    FORMAT_NOMOR.format(hasil.kelompok.length) +
-                    " kelompok dari " +
-                    FORMAT_NOMOR.format(hasil.totalRincian) +
-                    " rincian transaksi.";
-
-
-        // Membangun baris tabel
-
-        const fragment =
-            document.createDocumentFragment();
-
-        if (hasil.kelompok.length === 0) {
+        if (jumlahTampil === 0) {
 
             const tr = document.createElement("tr");
-
             const td = document.createElement("td");
-
-            td.colSpan = 7;
-
-            td.className = "nusp-data-kosong";
-
+            td.colSpan = 11;
+            td.className = "rj-kosong";
             td.textContent =
-                semuaTransaksi.length === 0
-                    ? "Belum ada transaksi pada Laporan Belanja Persediaan."
-                    : "Tidak ditemukan jenis barang yang sesuai dengan filter.";
-
+                "Tidak ada kode atau jenis barang yang sesuai pencarian.";
             tr.appendChild(td);
-
             fragment.appendChild(tr);
 
-        } else {
-
-            hasil.kelompok.forEach((grup, index) => {
-
-                const tr = document.createElement("tr");
-
-                tr.dataset.kunciKelompok = grup.kunci;
-
-                if (grup.belumTerhubung) {
-
-                    tr.classList.add("nusp-perlu-verifikasi");
-
-                }
-
-                const porsi =
-                    hasil.nominalValid &&
-                    grup.nominalValid &&
-                    hasil.totalSen > 0
-                        ? (grup.totalSen / hasil.totalSen) * 100
-                        : 0;
-
-                const tdNo = document.createElement("td");
-                tdNo.textContent = index + 1;
-
-                const tdKode = document.createElement("td");
-                tdKode.textContent = grup.kodeKelompok || "—";
-
-                const tdNama = document.createElement("td");
-                tdNama.textContent = grup.jenisBarang;
-
-                const tdRincian = document.createElement("td");
-                tdRincian.className = "rekap-jenis-angka";
-                tdRincian.textContent =
-                    FORMAT_NOMOR.format(grup.jumlahRincian) +
-                    " item";
-
-                const tdTotal = document.createElement("td");
-                tdTotal.className = "rekap-jenis-angka";
-                tdTotal.textContent = grup.nominalValid
-                    ? rupiah(grup.totalSen)
-                    : "Nilai tidak valid";
-
-                const tdPersen = document.createElement("td");
-                tdPersen.className = "rekap-jenis-porsi";
-
-                const labelPorsi = document.createElement("span");
-                labelPorsi.textContent = formatPersen(porsi);
-
-                const barLuar = document.createElement("div");
-                barLuar.className = "rekap-jenis-bar";
-
-                const barDalam = document.createElement("div");
-                barDalam.className = grup.belumTerhubung
-                    ? "rekap-jenis-bar-isi peringatan"
-                    : "rekap-jenis-bar-isi";
-                barDalam.style.width =
-                    Math.min(100, Math.max(0, porsi)) + "%";
-
-                barLuar.appendChild(barDalam);
-                tdPersen.appendChild(labelPorsi);
-                tdPersen.appendChild(barLuar);
-
-                const tdAksi = document.createElement("td");
-                const tombol = document.createElement("button");
-                tombol.type = "button";
-                tombol.className = "rekap-jenis-tombol-detail";
-                tombol.textContent = "Rincian";
-                tombol.addEventListener("click", function () {
-
-                    if (kodeDetailAktif === grup.kunci) {
-
-                        tutupDetailKelompok();
-
-                    } else {
-
-                        tampilkanDetailKelompok(grup.kunci);
-
-                        panelDetail.scrollIntoView({
-                            behavior: "smooth",
-                            block: "nearest"
-                        });
-
-                    }
-
-                });
-
-                tdAksi.appendChild(tombol);
-
-                tr.append(
-                    tdNo,
-                    tdKode,
-                    tdNama,
-                    tdRincian,
-                    tdTotal,
-                    tdPersen,
-                    tdAksi
-                );
-
-                fragment.appendChild(tr);
-
-            });
-
         }
 
-        tbodyRekap.replaceChildren(fragment);
+        tbody.replaceChildren(fragment);
 
-
-        // Memperbarui footer tabel
-
-        footRincian.textContent =
-            FORMAT_NOMOR.format(hasil.totalRincian) + " item";
-
-        footTotal.textContent = hasil.nominalValid
-            ? rupiah(hasil.totalSen)
-            : "Nilai tidak valid";
-
-        footPersen.textContent =
-            hasil.totalRincian > 0 && hasil.totalSen > 0
-                ? "100,0%"
-                : "0,0%";
-
-
-        // Catatan peringatan jika ada data belum terhubung NUSP
-
-        if (hasil.belumTerhubung > 0) {
-
-            catatanPeringatan.hidden = false;
-
-            catatanPeringatan.textContent =
-                "Terdapat " +
-                FORMAT_NOMOR.format(hasil.belumTerhubung) +
-                " rincian transaksi yang belum terhubung ke Master NUSP. " +
-                "Lengkapi kode NUSP pada halaman Laporan Belanja Persediaan agar klasifikasi jenis barang akurat.";
-
-        } else {
-
-            catatanPeringatan.hidden = true;
-
-            catatanPeringatan.textContent = "";
-
-        }
-
-
-        // Sinkronisasi panel detail jika sedang terbuka
-
-        if (kodeDetailAktif) {
-
-            if (kelompokTerakhir.has(kodeDetailAktif)) {
-
-                tampilkanDetailKelompok(kodeDetailAktif);
-
-            } else {
-
-                tutupDetailKelompok();
-
-            }
-
-        }
-
-    }
-
-    function jadwalkanPembaruan() {
-
-        if (timerPembaruan) {
-
-            clearTimeout(timerPembaruan);
-
-        }
-
-        timerPembaruan = setTimeout(function () {
-
-            timerPembaruan = null;
-
-            perbaruiRekapJenis();
-
-        }, 60);
+        statusInfo.textContent =
+            "Menampilkan " +
+            jumlahTampil +
+            " dari " +
+            DAFTAR_JENIS_BAKU.length +
+            " jenis barang persediaan.";
 
     }
 
 
-    // 09. EVENT FILTER DAN NAVIGASI
+    // 07. EVENT PERUBAHAN FILTER
 
-    inputCari.addEventListener("input", perbaruiRekapJenis);
+    inputAwal.addEventListener("change", perbaruiHeaderPeriode);
 
-    pilihTahun.addEventListener("change", perbaruiRekapJenis);
+    inputAkhir.addEventListener("change", perbaruiHeaderPeriode);
 
-    pilihPeriode.addEventListener("change", perbaruiRekapJenis);
-
-    pilihStatus.addEventListener("change", perbaruiRekapJenis);
+    inputCari.addEventListener("input", renderTabelBaku);
 
     tombolReset.addEventListener("click", function () {
 
+        inputAwal.value = "2026-01-01";
+        inputAkhir.value = "2026-01-31";
         inputCari.value = "";
-        pilihTahun.value = "";
-        pilihPeriode.value = "";
-        pilihStatus.value = "";
 
-        tutupDetailKelompok();
-
-        perbaruiRekapJenis();
+        perbaruiHeaderPeriode();
+        renderTabelBaku();
 
     });
 
-    tombolTutupDetail?.addEventListener(
-        "click",
-        tutupDetailKelompok
-    );
 
-    const tombolMenuJenis = document.querySelector(
-        '[data-target="halaman-jenis"]'
-    );
+    // 08. INISIALISASI
 
-    tombolMenuJenis?.addEventListener(
-        "click",
-        perbaruiRekapJenis
-    );
-
-    window.addEventListener(
-        "simpersediaan:master-nusp-diperbarui",
-        jadwalkanPembaruan
-    );
-
-
-    // 10. PEMANTAU OTOMATIS TABEL BELANJA
-
-    const pemantauBelanja = new MutationObserver(
-        jadwalkanPembaruan
-    );
-
-    pemantauBelanja.observe(tabelSumber, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: [
-            "data-kode-nusp",
-            "data-kode-kelompok",
-            "data-jenis-barang",
-            "data-total-sen"
-        ]
-    });
-
-
-    // 11. INISIALISASI DAN API GLOBAL
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            jadwalkanPembaruan
-        );
-
-    }
-
-    perbaruiRekapJenis();
+    perbaruiHeaderPeriode();
+    renderTabelBaku();
 
     window.SimpRekapJenis = Object.freeze({
 
-        hitung(opsi) {
-
-            return hitungRekapitulasi(opsi);
-
+        daftarBaku() {
+            return DAFTAR_JENIS_BAKU.map(item => ({
+                kode: item[0],
+                nama: item[1]
+            }));
         },
 
         perbarui() {
-
-            perbaruiRekapJenis();
-
+            perbaruiHeaderPeriode();
+            renderTabelBaku();
         }
 
     });
 
     console.log(
-        "REKAP.01 REKAPITULASI JENIS BARANG AKTIF."
+        "REKAP.01 FORMAT BAKU 67 JENIS BARANG AKTIF."
     );
 
 })();
