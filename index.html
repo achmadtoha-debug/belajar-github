@@ -30,7 +30,7 @@
         href="theme-dark.css?v=15">
 
     <link rel="stylesheet"
-        href="theme-light.css?v=3">
+        href="theme-light.css?v=2">
 
 
     <!-- 04. PENGATURAN APLIKASI -->
@@ -56,17 +56,21 @@
     <link rel="stylesheet"
         href="tampilan-nusp-belanja.css?v=2">
 
+
     <!-- 08. REKAPITULASI JENIS BARANG -->
 
     <link rel="stylesheet"
         href="rekap-jenis-barang.css?v=3">
 
+
     <!-- 09. KARTU PERSEDIAAN -->
 
     <link rel="stylesheet"
         href="kartu-persediaan.css?v=1">
-    
-    <!-- 09. PENGATURAN TEMA -->
+
+
+    <!-- 10. PENGATURAN TEMA -->
+
     <script src="theme.js?v=2"></script>
 
 
@@ -83,15 +87,14 @@
 
         <div class="brand-icon">
 
-        <img
-             src="logo-simpersediaan.webp"
-             alt="Logo SIMPERSEDIAAN"
-             class="logo-aplikasi">
+            <img
+                src="logo-simpersediaan.webp"
+                alt="Logo SIMPERSEDIAAN"
+                class="logo-aplikasi">
 
-    </div>
+        </div>
 
-
-     <div>
+        <div>
 
             <h1>
                 sim<span>persediaan</span>
@@ -106,63 +109,61 @@
     </div>
 
 
-<!-- UI.10B - HEADER THEME CONTROL -->
+    <!-- UI.10B - HEADER THEME CONTROL -->
 
-<div class="pengaturan-tema-header">
+    <div class="pengaturan-tema-header">
 
-    <div class="app-info">
+        <div class="app-info">
 
-        Sistem Administrasi Persediaan
+            Sistem Administrasi Persediaan
+
+        </div>
+
+        <div class="kontrol-tema">
+
+            <!-- Ikon pengaturan tema -->
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+
+                <circle cx="12" cy="12" r="4"/>
+
+                <path d="M12 2v2M12 20v2
+                    M2 12h2M20 12h2
+                    M4.93 4.93l1.42 1.42
+                    M17.65 17.65l1.42 1.42
+                    M4.93 19.07l1.42-1.42
+                    M17.65 6.35l1.42-1.42"/>
+
+            </svg>
+
+            <!-- Pilihan tema aplikasi -->
+
+            <select id="pilihan-tema-aplikasi"
+                aria-label="Tema aplikasi">
+
+                <option value="dark">
+                    Dark Mode
+                </option>
+
+                <option value="light">
+                    Light Mode
+                </option>
+
+                <option value="system">
+                    System Default
+                </option>
+
+            </select>
+
+        </div>
 
     </div>
-
-
-    <div class="kontrol-tema">
-
-        <!-- Ikon pengaturan tema -->
-
-        <svg viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
-
-            <circle cx="12" cy="12" r="4"/>
-
-            <path d="M12 2v2M12 20v2
-                M2 12h2M20 12h2
-                M4.93 4.93l1.42 1.42
-                M17.65 17.65l1.42 1.42
-                M4.93 19.07l1.42-1.42
-                M17.65 6.35l1.42-1.42"/>
-
-        </svg>
-
-
-        <!-- Pilihan tema aplikasi -->
-
-        <select id="pilihan-tema-aplikasi"
-            aria-label="Tema aplikasi">
-
-            <option value="dark">
-                Dark Mode
-            </option>
-
-            <option value="light">
-                Light Mode
-            </option>
-
-            <option value="system">
-                System Default
-            </option>
-
-        </select>
-
-    </div>
-
-</div>
 
 </header>
 
@@ -173,2033 +174,2131 @@
 
         <h2>Menu Utama</h2>
 
-<ul class="menu-navigasi">
+        <ul class="menu-navigasi">
 
-    <li class="menu-aktif">
-        <button type="button"
-            data-target="halaman-dashboard"
-            aria-current="page">
-            Dashboard
-        </button>
-    </li>
+            <li class="menu-aktif">
+                <button type="button"
+                    data-target="halaman-dashboard"
+                    aria-current="page">
+                    Dashboard
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-belanja">
-            Laporan Belanja Persediaan
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-belanja">
+                    Laporan Belanja Persediaan
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-kartu">
-            Rekapitulasi Kartu Persediaan
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-kartu">
+                    Rekapitulasi Kartu Persediaan
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-jenis">
-            Rekapitulasi Jenis Barang
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-jenis">
+                    Rekapitulasi Jenis Barang
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-triwulan">
-            Laporan Triwulan
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-triwulan">
+                    Laporan Triwulan
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-semester">
-            Laporan Semester
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-semester">
+                    Laporan Semester
+                </button>
+            </li>
 
-    <li>
-        <button type="button"
-            data-target="halaman-tahunan">
-            Laporan Tahunan
-        </button>
-    </li>
+            <li>
+                <button type="button"
+                    data-target="halaman-tahunan">
+                    Laporan Tahunan
+                </button>
+            </li>
 
-<li>
-    <button type="button"
-        data-target="halaman-pengaturan">
-        Pengaturan
-    </button>
-</li>
+            <li>
+                <button type="button"
+                    data-target="halaman-pengaturan">
+                    Pengaturan
+                </button>
+            </li>
 
-<!-- MENU MASTER DATA -->
+            <!-- MENU MASTER DATA -->
 
-<li class="menu-master-data">
-    <button type="button"
-        data-target="halaman-master-data">
-        Master Data
-    </button>
-</li>
+            <li class="menu-master-data">
+                <button type="button"
+                    data-target="halaman-master-data">
+                    Master Data
+                </button>
+            </li>
 
-</ul>
+        </ul>
 
     </div>
 
     <div class="konten">
-    <section class="halaman halaman-aktif" id="halaman-dashboard">
 
-        <h2>Dashboard</h2>
+        <!-- =================================
+             HALAMAN DASHBOARD
+             ================================= -->
 
-        <p>Ringkasan administrasi persediaan barang.</p>
-<!-- Pilihan periode laporan -->
-<div class="periode">
+        <section class="halaman halaman-aktif" id="halaman-dashboard">
 
-    <div class="pilihan-periode">
-        <label for="bulan">Bulan</label>
+            <h2>Dashboard</h2>
 
-        <select id="bulan">
-            <option value="1">Januari</option>
-            <option value="2">Februari</option>
-            <option value="3">Maret</option>
-            <option value="4">April</option>
-            <option value="5">Mei</option>
-            <option value="6">Juni</option>
-            <option value="7">Juli</option>
-            <option value="8">Agustus</option>
-            <option value="9">September</option>
-            <option value="10">Oktober</option>
-            <option value="11" selected>November</option>
-            <option value="12">Desember</option>
-        </select>
-    </div>
+            <p>Ringkasan administrasi persediaan barang.</p>
 
-    <div class="pilihan-periode">
-        <label for="tahun">Tahun</label>
+            <!-- Pilihan periode laporan -->
+            <div class="periode">
 
-        <select id="tahun">
-            <option value="2025">2025</option>
-            <option value="2026" selected>2026</option>
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-            <option value="2029">2029</option>
-            <option value="2030">2030</option>
-        </select>
-    </div>
+                <div class="pilihan-periode">
+                    <label for="bulan">Bulan</label>
 
-</div>
+                    <select id="bulan">
+                        <option value="1">Januari</option>
+                        <option value="2">Februari</option>
+                        <option value="3">Maret</option>
+                        <option value="4">April</option>
+                        <option value="5">Mei</option>
+                        <option value="6">Juni</option>
+                        <option value="7">Juli</option>
+                        <option value="8">Agustus</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11" selected>November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
 
-<!-- =================================
-     UI.03 & UI.04
-     DASHBOARD VALIDASI SPJ
-     ================================= -->
+                <div class="pilihan-periode">
+                    <label for="tahun">Tahun</label>
 
-<div class="dashboard-panel-grid">
+                    <select id="tahun">
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                    </select>
+                </div>
 
-    <div class="panel-grafik-spj">
+            </div>
 
-    <div class="grafik-header">
+            <!-- UI.03 & UI.04 DASHBOARD VALIDASI SPJ -->
 
-        <div>
-            <h3>Validasi Dokumen Belanja</h3>
+            <div class="dashboard-panel-grid">
 
-            <p>
-                Monitoring kesesuaian nominal SPJ
-                dan rincian belanja persediaan.
+                <div class="panel-grafik-spj">
+
+                    <div class="grafik-header">
+
+                        <div>
+                            <h3>Validasi Dokumen Belanja</h3>
+
+                            <p>
+                                Monitoring kesesuaian nominal SPJ
+                                dan rincian belanja persediaan.
+                            </p>
+                        </div>
+
+                        <span class="grafik-label">
+                            REKONSILIASI SPJ
+                        </span>
+
+                    </div>
+
+                    <div class="grafik-layout">
+
+                        <!-- DONUT CHART -->
+
+                        <div class="donut-wrapper">
+
+                            <div id="grafik-spj"
+                                class="donut-spj"
+                                aria-hidden="true">
+
+                                <div class="donut-tengah">
+
+                                    <strong id="persen-spj">
+                                        —
+                                    </strong>
+
+                                    <span>SPJ SESUAI</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- INDIKATOR STATISTIK -->
+
+                        <div class="statistik-spj">
+
+                            <div class="indikator-spj">
+
+                                <span>NOMINAL SESUAI</span>
+
+                                <div class="progress-spj">
+
+                                    <div id="bar-spj-sesuai"
+                                        class="progress-isi hijau">
+                                    </div>
+
+                                </div>
+
+                                <strong id="jumlah-spj-sesuai">
+                                    0 kelompok
+                                </strong>
+
+                            </div>
+
+                            <div class="indikator-spj">
+
+                                <span>BELANJA KURANG</span>
+
+                                <div class="progress-spj">
+
+                                    <div id="bar-spj-kurang"
+                                        class="progress-isi kuning">
+                                    </div>
+
+                                </div>
+
+                                <strong id="jumlah-spj-kurang">
+                                    0 kelompok
+                                </strong>
+
+                            </div>
+
+                            <div class="indikator-spj">
+
+                                <span>BELANJA LEBIH</span>
+
+                                <div class="progress-spj">
+
+                                    <div id="bar-spj-lebih"
+                                        class="progress-isi merah">
+                                    </div>
+
+                                </div>
+
+                                <strong id="jumlah-spj-lebih">
+                                    0 kelompok
+                                </strong>
+
+                            </div>
+
+                            <div class="indikator-spj">
+
+                                <span>BELUM DIVALIDASI</span>
+
+                                <div class="progress-spj">
+
+                                    <div id="bar-spj-belum"
+                                        class="progress-isi abu">
+                                    </div>
+
+                                </div>
+
+                                <strong id="jumlah-spj-belum">
+                                    0 kelompok
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="grafik-footer">
+
+                        <span>Total Kelompok Dokumen</span>
+
+                        <strong id="jumlah-dokumen-spj">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <p id="catatan-grafik-spj" role="status">
+                        Memuat data grafik...
+                    </p>
+
+                </div>
+
+                <!-- UI.07 RECENT TRANSACTIONS -->
+
+                <section class="panel-transaksi-terbaru">
+
+                    <div class="grafik-header">
+
+                        <div>
+
+                            <h3>Transaksi Terbaru</h3>
+
+                            <p>Rincian penerimaan barang terkini.</p>
+
+                        </div>
+
+                        <span class="grafik-label">
+                            RECENT ACTIVITY
+                        </span>
+
+                    </div>
+
+                    <div id="daftar-transaksi-terbaru"
+                        class="daftar-transaksi-terbaru">
+
+                        <p>Memuat transaksi...</p>
+
+                    </div>
+
+                    <div class="footer-transaksi-terbaru">
+
+                        <span id="info-transaksi-terbaru">
+                            0 transaksi
+                        </span>
+
+                        <button type="button"
+                            id="lihat-semua-transaksi">
+
+                            Lihat Semua →
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <p class="catatan-simulasi-dashboard">
+                Statistik belanja menggunakan seluruh
+                transaksi yang tersimpan.
+                Belum mengikuti pilihan bulan dan tahun.
             </p>
-        </div>
 
-        <span class="grafik-label">
-            REKONSILIASI SPJ
-        </span>
+            <!-- UI.05 DYNAMIC STATISTICS CARDS -->
 
-    </div>
+            <div class="kartu-grid">
 
+                <div class="kartu">
 
-    <div class="grafik-layout">
+                    <div class="ikon-statistik ikon-hijau">
 
-        <!-- DONUT CHART -->
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
 
-        <div class="donut-wrapper">
+                            <path d="M12 3 3 8v8l9 5 9-5V8z"/>
+                            <path d="m3 8 9 5 9-5"/>
+                            <path d="M12 13v8"/>
+                            <path d="m7.5 5.5 9 5"/>
 
-            <div id="grafik-spj"
-                class="donut-spj"
-                aria-hidden="true">
+                        </svg>
 
-                <div class="donut-tengah">
+                    </div>
 
-                    <strong id="persen-spj">
-                        —
+                    <h3>Rincian Barang</h3>
+
+                    <p id="stat-rincian">—</p>
+
+                    <small>Seluruh rincian transaksi</small>
+
+                </div>
+
+                <div class="kartu">
+
+                    <div class="ikon-statistik ikon-lime">
+
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
+
+                            <rect x="3" y="5"
+                                width="18" height="14" rx="3"/>
+
+                            <path d="M3 10h18"/>
+                            <path d="M16 15h2"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Total Belanja Persediaan</h3>
+
+                    <p id="stat-total-belanja">—</p>
+
+                    <small>Akumulasi nilai penerimaan</small>
+
+                </div>
+
+                <div class="kartu">
+
+                    <div class="ikon-statistik ikon-kuning">
+
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
+
+                            <rect x="5" y="3"
+                                width="14" height="18" rx="2"/>
+
+                            <path d="M8 8h8"/>
+                            <path d="M8 12h8"/>
+                            <path d="M8 16h5"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Kelompok Dokumen Belanja</h3>
+
+                    <p id="stat-dokumen">—</p>
+
+                    <small>Jumlah kelompok transaksi</small>
+
+                </div>
+
+                <div class="kartu">
+
+                    <div class="ikon-statistik ikon-biru">
+
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
+
+                            <path d="M12 3 4 6v6
+                                c0 5 8 9 8 9
+                                s8-4 8-9V6z"/>
+
+                            <path d="m8 12 3 3 5-6"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>Dokumen SPJ Sesuai</h3>
+
+                    <p id="stat-spj-sesuai">—</p>
+
+                    <small>Dokumen dengan nominal sesuai</small>
+
+                </div>
+
+            </div>
+
+            <!-- UI.06 GRAFIK BELANJA BULANAN -->
+
+            <section class="panel-belanja-bulanan">
+
+                <div class="grafik-header">
+
+                    <div>
+
+                        <h3>Grafik Belanja Bulanan</h3>
+
+                        <p>
+                            Realisasi belanja persediaan
+                            berdasarkan tanggal penerimaan.
+                        </p>
+
+                    </div>
+
+                    <span id="tahun-grafik-belanja"
+                        class="grafik-label">
+
+                        TAHUN —
+
+                    </span>
+
+                </div>
+
+                <div class="total-belanja-tahunan">
+
+                    <span>TOTAL BELANJA TAHUNAN</span>
+
+                    <strong id="total-belanja-tahunan">
+
+                        Rp 0,00
+
                     </strong>
 
-                    <span>SPJ SESUAI</span>
-
                 </div>
 
-            </div>
+                <div class="grafik-belanja-scroll">
 
-        </div>
+                    <div class="grafik-belanja-area">
 
+                        <div id="skala-grafik-belanja"
+                            class="skala-grafik-belanja">
+                        </div>
 
-        <!-- INDIKATOR STATISTIK -->
+                        <div id="batang-belanja-bulanan"
+                            class="batang-belanja-bulanan">
+                        </div>
 
-        <div class="statistik-spj">
-
-
-            <!-- Nominal sesuai -->
-
-            <div class="indikator-spj">
-
-                <span>NOMINAL SESUAI</span>
-
-                <div class="progress-spj">
-
-                    <div id="bar-spj-sesuai"
-                        class="progress-isi hijau">
                     </div>
 
                 </div>
 
-                <strong id="jumlah-spj-sesuai">
-                    0 kelompok
-                </strong>
+                <div class="rincian-grafik-belanja">
 
-            </div>
+                    <div>
 
+                        <span id="nama-bulan-grafik">
+                            Pilih bulan
+                        </span>
 
-            <!-- Belanja kurang -->
+                        <strong id="nominal-bulan-grafik">
+                            Rp 0,00
+                        </strong>
 
-            <div class="indikator-spj">
-
-                <span>BELANJA KURANG</span>
-
-                <div class="progress-spj">
-
-                    <div id="bar-spj-kurang"
-                        class="progress-isi kuning">
                     </div>
 
-                </div>
-
-                <strong id="jumlah-spj-kurang">
-                    0 kelompok
-                </strong>
-
-            </div>
-
-
-            <!-- Belanja lebih -->
-
-            <div class="indikator-spj">
-
-                <span>BELANJA LEBIH</span>
-
-                <div class="progress-spj">
-
-                    <div id="bar-spj-lebih"
-                        class="progress-isi merah">
-                    </div>
+                    <span id="jumlah-transaksi-bulan">
+                        0 rincian barang
+                    </span>
 
                 </div>
 
-                <strong id="jumlah-spj-lebih">
-                    0 kelompok
-                </strong>
+                <p id="catatan-grafik-belanja"
+                    role="status">
 
-            </div>
-
-
-            <!-- Belum divalidasi -->
-
-            <div class="indikator-spj">
-
-                <span>BELUM DIVALIDASI</span>
-
-                <div class="progress-spj">
-
-                    <div id="bar-spj-belum"
-                        class="progress-isi abu">
-                    </div>
-
-                </div>
-
-                <strong id="jumlah-spj-belum">
-                    0 kelompok
-                </strong>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- INFORMASI JUMLAH DOKUMEN -->
-
-    <div class="grafik-footer">
-
-        <span>Total Kelompok Dokumen</span>
-
-        <strong id="jumlah-dokumen-spj">
-            0
-        </strong>
-
-    </div>
-
-    <p id="catatan-grafik-spj" role="status">
-        Memuat data grafik...
-    </p>
-
-</div>
-
-<!-- =================================
-     UI.07
-     RECENT TRANSACTIONS
-     ================================= -->
-
-<section class="panel-transaksi-terbaru">
-
-    <div class="grafik-header">
-
-        <div>
-
-            <h3>Transaksi Terbaru</h3>
-
-            <p>Rincian penerimaan barang terkini.</p>
-
-        </div>
-
-        <span class="grafik-label">
-            RECENT ACTIVITY
-        </span>
-
-    </div>
-
-
-    <!-- Daftar transaksi otomatis -->
-
-    <div id="daftar-transaksi-terbaru"
-        class="daftar-transaksi-terbaru">
-
-        <p>Memuat transaksi...</p>
-
-    </div>
-
-
-    <!-- Informasi jumlah transaksi -->
-
-    <div class="footer-transaksi-terbaru">
-
-        <span id="info-transaksi-terbaru">
-            0 transaksi
-        </span>
-
-        <button type="button"
-            id="lihat-semua-transaksi">
-
-            Lihat Semua →
-
-        </button>
-
-    </div>
-
-</section>
-
-</div>
-<!-- Penutup dashboard-panel-grid -->
-
-<p class="catatan-simulasi-dashboard">
-    Statistik belanja menggunakan seluruh
-    transaksi yang tersimpan.
-    Belum mengikuti pilihan bulan dan tahun.
-</p>
-
-
-<!-- =================================
-     UI.05
-     DYNAMIC STATISTICS CARDS
-     ================================= -->
-
-<div class="kartu-grid">
-
-    <!-- Kartu 1 -->
-
-    <div class="kartu">
-
-        <div class="ikon-statistik ikon-hijau">
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true">
-
-                <path d="M12 3 3 8v8l9 5 9-5V8z"/>
-                <path d="m3 8 9 5 9-5"/>
-                <path d="M12 13v8"/>
-                <path d="m7.5 5.5 9 5"/>
-
-            </svg>
-
-        </div>
-
-        <h3>Rincian Barang</h3>
-
-        <p id="stat-rincian">—</p>
-
-        <small>Seluruh rincian transaksi</small>
-
-    </div>
-
-
-    <!-- Kartu 2 -->
-
-    <div class="kartu">
-
-        <div class="ikon-statistik ikon-lime">
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true">
-
-                <rect x="3" y="5"
-                    width="18" height="14" rx="3"/>
-
-                <path d="M3 10h18"/>
-                <path d="M16 15h2"/>
-
-            </svg>
-
-        </div>
-
-        <h3>Total Belanja Persediaan</h3>
-
-        <p id="stat-total-belanja">—</p>
-
-        <small>Akumulasi nilai penerimaan</small>
-
-    </div>
-
-
-    <!-- Kartu 3 -->
-
-    <div class="kartu">
-
-        <div class="ikon-statistik ikon-kuning">
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true">
-
-                <rect x="5" y="3"
-                    width="14" height="18" rx="2"/>
-
-                <path d="M8 8h8"/>
-                <path d="M8 12h8"/>
-                <path d="M8 16h5"/>
-
-            </svg>
-
-        </div>
-
-        <h3>Kelompok Dokumen Belanja</h3>
-
-        <p id="stat-dokumen">—</p>
-
-        <small>Jumlah kelompok transaksi</small>
-
-    </div>
-
-
-    <!-- Kartu 4 -->
-
-    <div class="kartu">
-
-        <div class="ikon-statistik ikon-biru">
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true">
-
-                <path d="M12 3 4 6v6
-                    c0 5 8 9 8 9
-                    s8-4 8-9V6z"/>
-
-                <path d="m8 12 3 3 5-6"/>
-
-            </svg>
-
-        </div>
-
-        <h3>Dokumen SPJ Sesuai</h3>
-
-        <p id="stat-spj-sesuai">—</p>
-
-        <small>Dokumen dengan nominal sesuai</small>
-
-    </div>
-
-</div>
-
-<!-- =================================
-     UI.06
-     GRAFIK BELANJA BULANAN
-     ================================= -->
-
-<section class="panel-belanja-bulanan">
-
-    <div class="grafik-header">
-
-        <div>
-
-            <h3>Grafik Belanja Bulanan</h3>
-
-            <p>
-                Realisasi belanja persediaan
-                berdasarkan tanggal penerimaan.
-            </p>
-
-        </div>
-
-        <span id="tahun-grafik-belanja"
-            class="grafik-label">
-
-            TAHUN —
-
-        </span>
-
-    </div>
-
-
-    <!-- Total belanja tahunan -->
-
-    <div class="total-belanja-tahunan">
-
-        <span>TOTAL BELANJA TAHUNAN</span>
-
-        <strong id="total-belanja-tahunan">
-
-            Rp 0,00
-
-        </strong>
-
-    </div>
-
-
-    <!-- Grafik batang -->
-
-    <div class="grafik-belanja-scroll">
-
-        <div class="grafik-belanja-area">
-
-            <!-- Skala nominal -->
-
-            <div id="skala-grafik-belanja"
-                class="skala-grafik-belanja">
-            </div>
-
-
-            <!-- Batang Januari - Desember -->
-
-            <div id="batang-belanja-bulanan"
-                class="batang-belanja-bulanan">
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Rincian bulan yang dipilih -->
-
-    <div class="rincian-grafik-belanja">
-
-        <div>
-
-            <span id="nama-bulan-grafik">
-                Pilih bulan
-            </span>
-
-            <strong id="nominal-bulan-grafik">
-                Rp 0,00
-            </strong>
-
-        </div>
-
-        <span id="jumlah-transaksi-bulan">
-            0 rincian barang
-        </span>
-
-    </div>
-
-
-    <p id="catatan-grafik-belanja"
-        role="status">
-
-        Memuat grafik belanja...
-
-    </p>
-
-</section>
-
-
-<!-- Tabel ringkasan persediaan -->
-<div class="tabel-persediaan">
-
-    <h2>Ringkasan Persediaan Barang</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>No.</th>
-                <th>Nama Barang</th>
-                <th>Satuan</th>
-                <th>Saldo Awal</th>
-                <th>Penerimaan</th>
-                <th>Pengeluaran</th>
-                <th>Saldo Akhir</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>1</td>
-                <td>Kertas HVS</td>
-                <td>Rim</td>
-                <td>3</td>
-                <td>10</td>
-                <td>5</td>
-                <td>8</td>
-            </tr>
-
-            <tr>
-                <td>2</td>
-                <td>Bolpoin</td>
-                <td>Buah</td>
-                <td>10</td>
-                <td>20</td>
-                <td>12</td>
-                <td>18</td>
-            </tr>
-
-            <tr>
-                <td>3</td>
-                <td>Map Arsip</td>
-                <td>Buah</td>
-                <td>5</td>
-                <td>15</td>
-                <td>8</td>
-                <td>12</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <p>Data simulasi pembelajaran.</p>
-</div>
-</section>
-
-<section class="halaman" id="halaman-belanja" hidden>
-
-    <h2>Laporan Belanja Persediaan</h2>
-
-    <p>Pengelolaan data penerimaan dan belanja barang persediaan.</p>
-
-<!-- Formulir penerimaan barang -->
-<div class="form-persediaan">
-
-    <h2>Input Penerimaan Barang</h2>
-
-
-<!-- UI.08B - MODERN FORM LAYOUT -->
-
-<form class="form-modern-belanja">
-
-    <!-- 01. INFORMASI DOKUMEN BELANJA -->
-
-    <fieldset class="bagian-form-belanja">
-
-        <legend>
-            <span class="nomor-bagian-form">01</span>
-            Informasi Dokumen Belanja
-        </legend>
-
-        <p class="deskripsi-bagian-form">
-            Lengkapi identitas dokumen penerimaan barang.
-        </p>
-
-        <div class="form-grid grid-dokumen-belanja">
-
-            <div class="form-group">
-
-                <label for="tanggal">
-                    Tanggal Penerimaan
-                </label>
-
-                <input type="date" id="tanggal">
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="nomor-surat">
-                    Nomor Surat Belanja
-                </label>
-
-                <input type="text"
-                    id="nomor-surat"
-                    placeholder="Masukkan nomor surat belanja">
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="dokumen-faktur">
-                    Dokumen Faktur
-                </label>
-
-                <input type="text"
-                    id="dokumen-faktur"
-                    placeholder="Contoh: INV-20261201-001">
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="dasar-penerimaan">
-                    Dasar Penerimaan
-                </label>
-
-                <input type="text"
-                    id="dasar-penerimaan"
-                    placeholder="Contoh: BAP-001/XII/2026">
-
-            </div>
-
-        </div>
-
-    </fieldset>
-
-
-    <!-- 02. RINCIAN BARANG -->
-
-    <fieldset class="bagian-form-belanja">
-
-        <legend>
-            <span class="nomor-bagian-form">02</span>
-            Rincian Barang
-        </legend>
-
-        <p class="deskripsi-bagian-form">
-            Masukkan nama, jumlah, satuan dan harga barang.
-        </p>
-
-        <div class="form-grid grid-rincian-belanja">
-
-            <div class="form-group">
-
-                <label for="nama-barang">
-                    Nama Barang
-                </label>
-
-                <input type="text"
-                    id="nama-barang"
-                    placeholder="Masukkan nama barang">
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="satuan">Satuan</label>
-
-                <select id="satuan">
-
-                    <option value="">Pilih Satuan</option>
-                    <option>Rim</option>
-                    <option>Buah</option>
-                    <option>Unit</option>
-                    <option>Kotak</option>
-                    <option>Pak</option>
-                    <option>Liter</option>
-                    <option>Meter</option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="jumlah">
-                    Jumlah Barang
-                </label>
-
-                <input type="number"
-                    id="jumlah"
-                    min="0"
-                    step="any"
-                    placeholder="0">
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="harga">
-                    Harga Satuan (Rp)
-                </label>
-
-                <input type="text"
-                    id="harga"
-                    inputmode="decimal"
-                    placeholder="Contoh: 50.499,45">
-
-            </div>
-
-            <div class="form-group form-lebar-penuh">
-
-                <label for="keterangan">
-                    Keterangan
-                </label>
-
-                <input type="text"
-                    id="keterangan"
-                    placeholder="Masukkan keterangan belanja">
-
-            </div>
-
-        </div>
-
-    </fieldset>
-
-
-    <!-- 03. RINGKASAN NILAI BELANJA -->
-
-    <fieldset class="bagian-form-belanja">
-
-        <legend>
-            <span class="nomor-bagian-form">03</span>
-            Ringkasan Nilai Belanja
-        </legend>
-
-        <p class="deskripsi-bagian-form">
-            Periksa jumlah harga sebelum menyimpan barang.
-        </p>
-
-        <div class="ringkasan-nilai-form">
-
-            <div class="form-group">
-
-                <label for="total">
-                    JUMLAH HARGA (Rp)
-                </label>
-
-                <input type="text"
-                    id="total"
-                    value="Rp 0"
-                    readonly>
-
-                <small>
-                    Jumlah barang × Harga satuan
-                </small>
-
-            </div>
-
-        </div>
-
-
-        <!-- TOMBOL SIMPAN DAN RESET -->
-
-        <div class="form-tombol">
-
-            <button type="button"
-                class="tombol-simpan">
-
-                Simpan Barang
-
-            </button>
-
-            <button type="reset"
-                class="tombol-reset">
-
-                Reset
-
-            </button>
-
-        </div>
-
-    </fieldset>
-
-</form>
-
-</div>
-<!-- Penutup form-persediaan -->
-
-<!-- Daftar penerimaan barang -->
-<div class="tabel-persediaan">
-
-    <h2>Daftar Penerimaan Barang</h2>
-
-
-<!-- =================================
-     PENCARIAN DAN FILTER BELANJA
-     ================================= -->
-
-<div class="filter-belanja">
-
-    <h3>Pencarian dan Filter Transaksi</h3>
-
-    <div class="filter-grid">
-
-        <!-- Pencarian transaksi -->
-        <div class="form-group">
-
-            <label for="cari-belanja">
-                Pencarian Transaksi
-            </label>
-
-            <input type="search"
-                id="cari-belanja"
-                placeholder="Cari barang atau nomor dokumen...">
-
-        </div>
-
-
-        <!-- Tanggal awal -->
-        <div class="form-group">
-
-            <label for="filter-tanggal-awal">
-                Dari Tanggal
-            </label>
-
-            <input type="date"
-                id="filter-tanggal-awal">
-
-        </div>
-
-
-        <!-- Tanggal akhir -->
-        <div class="form-group">
-
-            <label for="filter-tanggal-akhir">
-                Sampai Tanggal
-            </label>
-
-            <input type="date"
-                id="filter-tanggal-akhir">
-
-        </div>
-
-
-        <!-- Tombol reset filter -->
-        <div class="filter-tombol">
-
-            <button type="button"
-                id="reset-filter-belanja">
-
-                Reset Filter
-
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- Informasi hasil pencarian -->
-    <div class="informasi-filter">
-
-        <p id="jumlah-hasil-filter"
-            role="status">
-
-            Menampilkan 0 rincian barang
-
-        </p>
-
-        <p>
-
-            Total Hasil Pencarian:
-
-            <strong id="total-hasil-filter">
-
-                Rp 0,00
-
-            </strong>
-
-        </p>
-
-    </div>
-
-</div>
-<!-- Penutup filter-belanja -->
-
-<div class="tabel-transaksi-scroll"
-    tabindex="0"
-    role="region"
-    aria-label="Tabel penerimaan barang">
-
-<table>
-
-    <thead>
-
-    <tr>
-
-        <th>No.</th>
-        <th>Nama Barang</th>
-        <th>Tanggal Penerimaan</th>
-        <th>Satuan</th>
-        <th>Jumlah</th>
-        <th>Harga Satuan</th>
-        <th>Jumlah Harga</th>
-        <th>Nomor Surat Belanja</th>
-        <th>Dokumen Faktur</th>
-        <th>Dasar Penerimaan</th>
-        <th>Keterangan</th>
-        <th>Aksi</th>
-
-    </tr>
-
-</thead>
- <!-- Tempat menampilkan data barang -->
-
-    <tbody id="daftar-penerimaan">
-
-    </tbody>
-
-
-    <!-- Total seluruh belanja -->
-
-    <tfoot>
-
-        <tr>
-
-            <td colspan="6">TOTAL BELANJA</td>
-
-            <td id="total-belanja">Rp 0</td>
-
-            <td colspan="5"></td>
-
-        </tr>
-
-    </tfoot>
-
-    </table>
-</div>
-<!-- Penutup tabel-transaksi-scroll -->
-
-<!-- =================================
-     UI.08C.2
-     PAGINATION TABEL TRANSAKSI
-     ================================= -->
-
-<div class="pagination-belanja">
-
-    <!-- Pilihan jumlah data -->
-
-    <div class="pagination-pilihan">
-
-        <label for="jumlah-data-halaman">
-            Tampilkan
-        </label>
-
-        <select id="jumlah-data-halaman">
-
-            <option value="10" selected>10</option>
-
-            <option value="25">25</option>
-
-            <option value="50">50</option>
-
-            <option value="100">100</option>
-
-        </select>
-
-        <span>data per halaman</span>
-
-    </div>
-
-
-    <!-- Informasi jumlah data -->
-
-    <div id="informasi-pagination"
-        class="informasi-pagination"
-        role="status">
-
-        Menampilkan 0 rincian barang
-
-    </div>
-
-
-    <!-- Navigasi halaman -->
-
-    <nav class="pagination-navigasi"
-        aria-label="Navigasi halaman transaksi">
-
-        <button type="button"
-            id="halaman-sebelumnya"
-            aria-label="Halaman sebelumnya"
-            title="Halaman sebelumnya"
-            disabled>
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
-
-                <path d="m15 18-6-6 6-6"/>
-
-            </svg>
-
-        </button>
-
-
-        <span id="nomor-halaman-aktif">
-
-            0 / 0
-
-        </span>
-
-
-        <button type="button"
-            id="halaman-selanjutnya"
-            aria-label="Halaman selanjutnya"
-            title="Halaman selanjutnya"
-            disabled>
-
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
-
-                <path d="m9 18 6-6-6-6"/>
-
-            </svg>
-
-        </button>
-
-    </nav>
-
-</div>
-
-<!-- Ringkasan dokumen belanja -->
-
-<div class="ringkasan-dokumen">
-
-    <h2>Ringkasan Dokumen Belanja</h2>
-
-    <p>
-        Pengelompokan transaksi berdasarkan
-        nomor surat belanja dan dokumen faktur.
-    </p>
-
-    <div class="tabel-dokumen-scroll">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>No.</th>
-
-                    <th>Nomor Surat Belanja</th>
-
-                    <th>Dokumen Faktur</th>
-
-                    <th>Jumlah Rincian</th>
-
-                    <th>Subtotal Belanja</th>
-
-                    <th>Nominal SPJ</th>
-
-                    <th>Selisih Belanja</th>
-
-                    <th>Status Validasi</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody id="ringkasan-dokumen">
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-<!-- =================================
-     PRATINJAU LAPORAN BELANJA
-     PELAJARAN 20D.1
-     ================================= -->
-
-<div class="laporan-belanja">
-
-    <h2>Pratinjau Laporan Belanja Persediaan</h2>
-
-    <p>
-        Laporan otomatis berdasarkan
-        hasil pencarian dan filter transaksi.
-    </p>
-
-
-    <!-- Judul laporan -->
-
-    <div class="judul-laporan-belanja">
-
-        <h3>PEMERINTAH KOTA SALATIGA</h3>
-
-        <h3>
-            BADAN KESATUAN BANGSA DAN POLITIK
-        </h3>
-
-        <hr>
-
-        <h2>LAPORAN BELANJA PERSEDIAAN</h2>
-
-        <p id="periode-laporan-belanja">
-            Seluruh tanggal
-        </p>
-
-    </div>
-
-
-    <!-- Informasi jumlah data -->
-
-    <p id="jumlah-data-laporan" role="status">
-        Jumlah rincian: 0
-    </p>
-
-
-    <!-- Tabel laporan belanja -->
-
-    <div class="tabel-laporan-scroll">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>No.</th>
-
-                    <th>Tanggal Penerimaan</th>
-
-                    <th>Nomor Surat Belanja</th>
-
-                    <th>Dokumen Faktur</th>
-
-                    <th>Dasar Penerimaan</th>
-
-                    <th>Nama Barang</th>
-
-                    <th>Satuan</th>
-
-                    <th>Jumlah</th>
-
-                    <th>Harga Satuan</th>
-
-                    <th>Jumlah Harga</th>
-
-                    <th>Keterangan</th>
-
-                </tr>
-
-            </thead>
-
-
-            <tbody id="data-laporan-belanja">
-
-            </tbody>
-
-
-            <tfoot>
-
-                <tr>
-
-                    <td colspan="9">
-                        TOTAL LAPORAN BELANJA
-                    </td>
-
-                    <td id="total-laporan-belanja">
-                        Rp 0,00
-                    </td>
-
-                    <td></td>
-
-                </tr>
-
-            </tfoot>
-
-        </table>
-
-    </div>
-
-</div>
-
-<!-- Rekonsiliasi total belanja -->
-<div class="rekonsiliasi">
-
-    <h2>Rekonsiliasi Belanja</h2>
-
-    <div class="form-group">
-        <label for="nominal-spj">
-            Nominal SPJ / Invoice (Rp)
-        </label>
-
-        <input type="text" id="nominal-spj"
-            inputmode="decimal"
-            placeholder="Contoh: 4.439.956">
-    </div>
-
-    <div class="hasil-rekonsiliasi">
-
-        <h3>Selisih Belanja</h3>
-
-        <p id="selisih-belanja">Rp 0</p>
-
-        <p id="status-belanja" role="status">
-            Masukkan nominal SPJ
-        </p>
-
-    </div>
-
-</div>
-
-</div>
-<!-- Penutup tabel-persediaan -->
-
-</section>
-
-
-<!-- HALAMAN REKAPITULASI JENIS BARANG -->
-
-<section class="halaman" id="halaman-jenis" hidden>
-
-    <h2>Rekapitulasi Jenis Barang</h2>
-
-    <p class="rekap-jenis-deskripsi">
-        Format resmi Rekapitulasi Persediaan Menurut Jenis Barang
-        (67 kelompok kode barang persediaan).
-    </p>
-
-
-    <!-- 01. PANEL PENGATURAN PERIODE & PENCARIAN -->
-
-    <div class="nusp-panel rj-toolbar-panel">
-
-        <div class="rj-toolbar-header">
-
-            <div>
-                <h3>Pengaturan Periode Laporan</h3>
-                <p>
-                    Pilih rentang tanggal untuk mengubah periode pada
-                    kop dan judul kolom laporan.
-                </p>
-            </div>
-
-            <span class="rj-badge-tahap">
-                TAHAP 1: FORMAT BAKU 11 KOLOM
-            </span>
-
-        </div>
-
-        <div class="rj-filter-grid">
-
-            <div class="form-group">
-                <label for="rj-tanggal-awal">Dari Tanggal</label>
-                <input type="date" id="rj-tanggal-awal" value="2026-01-01">
-            </div>
-
-            <div class="form-group">
-                <label for="rj-tanggal-akhir">Sampai Tanggal</label>
-                <input type="date" id="rj-tanggal-akhir" value="2026-01-31">
-            </div>
-
-            <div class="form-group">
-                <label for="rj-cari">Cari Kode / Jenis Barang</label>
-                <input type="search"
-                    id="rj-cari"
-                    placeholder="Contoh: 1.1.7.01.03 atau Alat Tulis...">
-            </div>
-
-            <div class="form-group rj-aksi-filter">
-                <button type="button"
-                    id="rj-reset-filter"
-                    class="rj-tombol">
-                    Reset Filter
-                </button>
-            </div>
-
-        </div>
-
-        <p id="rj-status-info" class="rj-status-info" role="status">
-            Menampilkan 67 jenis barang persediaan.
-        </p>
-
-    </div>
-
-
-    <!-- 02. LEMBAR FORMAT RESMI REKAPITULASI JENIS BARANG -->
-
-    <div class="rj-kertas-wrapper">
-
-        <div class="rj-kertas" id="rj-area-laporan">
-
-            <!-- KOP LAPORAN -->
-
-            <div class="rj-kop">
-                <div class="rj-kop-judul">
-                    REKAPITULASI PERSEDIAAN MENURUT JENIS BARANG
-                </div>
-                <div class="rj-kop-periode">
-                    PERIODE : <span id="rj-kop-periode-teks">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
-                </div>
-            </div>
-
-            <div class="rj-meta-opd">
-                <span class="rj-meta-label">OPD</span>
-                <span class="rj-meta-titik">:</span>
-                <span class="rj-meta-nilai">BADAN KESATUAN BANGSA DAN POLITIK KOTA SALATIGA</span>
-            </div>
-
-
-            <!-- TABEL 11 KOLOM BERTINGKAT -->
-
-            <div class="rj-tabel-scroll">
-
-                <table class="rj-tabel-resmi">
-
-                    <thead>
-
-                        <tr>
-                            <th rowspan="3" class="rj-col-no">No</th>
-                            <th rowspan="3" class="rj-col-kode">Kode Barang</th>
-                            <th rowspan="3" class="rj-col-jenis">Jenis Barang Persediaan</th>
-                            <th colspan="2" rowspan="2" class="rj-col-grup">
-                                SALDO AWAL<br>
-                                <span id="rj-hdr-awal">01 JANUARI 2026</span>
-                            </th>
-                            <th colspan="4" class="rj-col-grup">
-                                MUTASI <span id="rj-hdr-mutasi">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
-                            </th>
-                            <th colspan="2" rowspan="2" class="rj-col-grup">
-                                SALDO AKHIR<br>
-                                <span id="rj-hdr-akhir">31 JANUARI 2026</span>
-                            </th>
-                        </tr>
-
-                        <tr>
-                            <th colspan="2">TAMBAH</th>
-                            <th colspan="2">KURANG</th>
-                        </tr>
-
-                        <tr>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="rj-tbody">
-                    </tbody>
-
-                    <tfoot>
-                        <tr>
-                            <td colspan="3" class="rj-foot-label">JUMLAH</td>
-                            <td id="rj-tot-awal-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-awal-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-tambah-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-tambah-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-kurang-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-kurang-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-akhir-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-akhir-jumlah" class="rj-angka">-</td>
-                        </tr>
-                    </tfoot>
-
-                </table>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- HALAMAN LAPORAN TRIWULAN -->
-
-<section class="halaman" id="halaman-triwulan" hidden>
-
-    <h2>Laporan Persediaan Triwulan</h2>
-
-    <div class="halaman-placeholder">
-
-        <h3>Rekapitulasi Triwulan I - IV</h3>
-
-        <p>Halaman laporan persediaan
-            berdasarkan periode triwulan.</p>
-
-        <p>Halaman dalam tahap pengembangan.</p>
-
-    </div>
-
-</section>
-
-
-<!-- HALAMAN LAPORAN SEMESTER -->
-
-<section class="halaman" id="halaman-semester" hidden>
-
-    <h2>Laporan Persediaan Semester</h2>
-
-    <div class="halaman-placeholder">
-
-        <h3>Rekapitulasi Semester I - II</h3>
-
-        <p>Halaman laporan persediaan
-            berdasarkan periode semester.</p>
-
-        <p>Halaman dalam tahap pengembangan.</p>
-
-    </div>
-
-</section>
-
-
-<!-- HALAMAN LAPORAN TAHUNAN -->
-
-<section class="halaman" id="halaman-tahunan" hidden>
-
-    <h2>Laporan Persediaan Tahunan</h2>
-
-    <div class="halaman-placeholder">
-
-        <h3>Rekapitulasi Persediaan Tahunan</h3>
-
-        <p>Halaman laporan persediaan
-            selama satu tahun anggaran.</p>
-
-        <p>Halaman dalam tahap pengembangan.</p>
-
-    </div>
-
-</section>
-
-<!-- HALAMAN PENGATURAN -->
-
-<section class="halaman" id="halaman-pengaturan" hidden>
-
-    <h2>Pengaturan SIMPERSEDIAAN</h2>
-
-<!-- =================================
-     UI.10C - PERSONALISASI APLIKASI
-     ================================= -->
-
-<div class="panel-pengaturan">
-
-    <h3>Tampilan Aplikasi</h3>
-
-    <p>
-        Sesuaikan tampilan SIMPERSEDIAAN
-        dengan kebutuhan Anda.
-        Perubahan disimpan secara otomatis.
-    </p>
-
-
-    <!-- 01. TEMA APLIKASI -->
-
-    <div class="baris-pengaturan">
-
-        <div class="info-pengaturan">
-
-            <label for="pengaturan-tema">
-                Tema Aplikasi
-            </label>
-
-            <small>
-                Mengatur warna tampilan aplikasi.
-            </small>
-
-        </div>
-
-        <select id="pengaturan-tema">
-
-            <option value="dark">Dark Mode</option>
-
-            <option value="light">Light Mode</option>
-
-            <option value="system">System Default</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- 02. UKURAN TULISAN -->
-
-    <div class="baris-pengaturan">
-
-        <div class="info-pengaturan">
-
-            <label for="pengaturan-ukuran">
-                Ukuran Tulisan Tabel
-            </label>
-
-            <small>
-                Menyesuaikan ukuran tulisan
-                pada tabel transaksi.
-            </small>
-
-        </div>
-
-        <select id="pengaturan-ukuran">
-
-            <option value="kecil">Kecil</option>
-
-            <option value="normal" selected>Normal</option>
-
-            <option value="besar">Besar</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- 03. KERAPATAN TABEL -->
-
-    <div class="baris-pengaturan">
-
-        <div class="info-pengaturan">
-
-            <label for="pengaturan-kerapatan">
-                Kerapatan Tabel
-            </label>
-
-            <small>
-                Mengatur jarak antarbaris
-                pada tabel transaksi.
-            </small>
-
-        </div>
-
-        <select id="pengaturan-kerapatan">
-
-            <option value="ringkas">Ringkas</option>
-
-            <option value="standar" selected>Standar</option>
-
-            <option value="longgar">Longgar</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- 04. JUMLAH DATA -->
-
-    <div class="baris-pengaturan">
-
-        <div class="info-pengaturan">
-
-            <label for="pengaturan-jumlah-data">
-                Jumlah Data per Halaman
-            </label>
-
-            <small>
-                Mengatur jumlah rincian transaksi
-                yang ditampilkan pada tabel.
-            </small>
-
-        </div>
-
-        <select id="pengaturan-jumlah-data">
-
-            <option value="10" selected>10 data</option>
-
-            <option value="25">25 data</option>
-
-            <option value="50">50 data</option>
-
-            <option value="100">100 data</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- 05. ANIMASI APLIKASI -->
-
-    <div class="baris-pengaturan">
-
-        <div class="info-pengaturan">
-
-            <label for="pengaturan-animasi">
-                Animasi Aplikasi
-            </label>
-
-            <small>
-                Mengaktifkan atau menonaktifkan
-                efek animasi dan transisi.
-            </small>
-
-        </div>
-
-        <select id="pengaturan-animasi">
-
-            <option value="aktif">Aktif</option>
-
-            <option value="nonaktif">Nonaktif</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- 06. STATUS DAN RESET -->
-
-    <div class="footer-pengaturan">
-
-        <span id="status-pengaturan"
-            role="status">
-
-            Perubahan disimpan otomatis.
-
-        </span>
-
-        <button type="button"
-            id="reset-pengaturan-tampilan">
-
-            Reset Pengaturan Tampilan
-
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- Penutup panel-pengaturan -->
-
-</section>
-
-
-<!-- =====================================
-     NUSP.01C.1 FINAL FIX
-     HALAMAN MASTER DATA PERSEDIAAN
-     ===================================== -->
-
-<section class="halaman"
-    id="halaman-master-data"
-    hidden>
-
-    <h2>Master Data Persediaan</h2>
-
-    <p class="deskripsi-master-data">
-
-        Pengelolaan referensi utama
-        administrasi persediaan barang.
-
-    </p>
-
-
-    <div id="master-nusp">
-
-
-        <!-- 01. HEADER MASTER NUSP -->
-
-        <div class="master-nusp-header">
-
-            <div>
-
-                <h3>Master NUSP</h3>
-
-                <p>
-
-                    Referensi kode NUSP,
-                    nama barang, jenis barang,
-                    dan satuan persediaan.
+                    Memuat grafik belanja...
 
                 </p>
 
-            </div>
+            </section>
 
-        </div>
+            <!-- Tabel ringkasan persediaan -->
+            <div class="tabel-persediaan">
 
+                <h2>Ringkasan Persediaan Barang</h2>
 
-        <!-- 02. STATISTIK MASTER NUSP -->
-
-        <div class="nusp-statistik-grid">
-
-
-            <!-- TOTAL MASTER BARANG -->
-
-            <div class="nusp-kartu">
-
-                <span>TOTAL MASTER BARANG</span>
-
-                <strong id="nusp-total-barang">0</strong>
-
-            </div>
-
-
-            <!-- TOTAL JENIS BARANG -->
-
-            <div class="nusp-kartu">
-
-                <span>TOTAL JENIS BARANG</span>
-
-                <strong id="nusp-total-jenis">0</strong>
-
-            </div>
-
-
-            <!-- TOTAL SATUAN BARANG -->
-
-            <div class="nusp-kartu">
-
-                <span>TOTAL SATUAN BARANG</span>
-
-                <strong id="nusp-total-satuan">0</strong>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- =================================
-             03. DAFTAR MASTER NUSP
-             ================================= -->
-
-        <div class="nusp-panel"
-            id="panel-daftar-master-nusp">
-
-            <h3>Daftar Master NUSP</h3>
-
-            <p>
-
-                Referensi utama nama barang,
-                kode rekening, dan satuan
-                persediaan.
-
-            </p>
-
-
-            <!-- PENCARIAN MASTER NUSP -->
-
-            <input type="search"
-                id="cari-master-nusp"
-                aria-label="Cari Master NUSP"
-                placeholder="Cari kode NUSP atau nama barang..."
-                disabled>
-
-
-            <!-- TABEL MASTER NUSP -->
-
-            <div class="nusp-tabel-scroll">
-
-                <table class="nusp-tabel">
-
+                <table>
                     <thead>
-
                         <tr>
-
                             <th>No.</th>
-
-                            <th>Kode NUSP</th>
-
-                            <th>Nama</th>
-
                             <th>Nama Barang</th>
-
                             <th>Satuan</th>
-
-                            <th>Kode Kelompok</th>
-
-                            <th>Jenis Barang</th>
-
+                            <th>Saldo Awal</th>
+                            <th>Penerimaan</th>
+                            <th>Pengeluaran</th>
+                            <th>Saldo Akhir</th>
                         </tr>
-
                     </thead>
 
-
-                    <tbody id="daftar-master-nusp">
-
+                    <tbody>
                         <tr>
-
-                            <td colspan="7"
-                                class="nusp-data-kosong">
-
-                                Belum tersedia data Master NUSP.
-                                Silakan import file Excel
-                                pada bagian bawah halaman.
-
-                            </td>
-
+                            <td>1</td>
+                            <td>Kertas HVS</td>
+                            <td>Rim</td>
+                            <td>3</td>
+                            <td>10</td>
+                            <td>5</td>
+                            <td>8</td>
                         </tr>
 
-                    </tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>Bolpoin</td>
+                            <td>Buah</td>
+                            <td>10</td>
+                            <td>20</td>
+                            <td>12</td>
+                            <td>18</td>
+                        </tr>
 
+                        <tr>
+                            <td>3</td>
+                            <td>Map Arsip</td>
+                            <td>Buah</td>
+                            <td>5</td>
+                            <td>15</td>
+                            <td>8</td>
+                            <td>12</td>
+                        </tr>
+                    </tbody>
                 </table>
 
+                <p>Data simulasi pembelajaran.</p>
             </div>
 
-
-            <!--
-                Pagination akan dibuat otomatis
-                oleh master-nusp.js
-            -->
-
-
-        </div>
-
-        <!-- PENUTUP DAFTAR MASTER NUSP -->
-
+        </section>
 
 
         <!-- =================================
-             04. IMPORT MASTER NUSP
-             POSISI PALING BAWAH
+             HALAMAN LAPORAN BELANJA PERSEDIAAN
              ================================= -->
 
-        <div class="nusp-panel"
-            id="panel-import-master-nusp">
+        <section class="halaman" id="halaman-belanja" hidden>
 
-            <h3>Import Master NUSP</h3>
+            <h2>Laporan Belanja Persediaan</h2>
 
-            <p>
+            <p>Pengelolaan data penerimaan dan belanja barang persediaan.</p>
 
-                Pengelolaan dan pembaruan
-                file referensi
-                NUSP 2023 FINAL SALATIGA.
+            <!-- Formulir penerimaan barang -->
+            <div class="form-persediaan">
+
+                <h2>Input Penerimaan Barang</h2>
+
+                <form class="form-modern-belanja">
+
+                    <fieldset class="bagian-form-belanja">
+
+                        <legend>
+                            <span class="nomor-bagian-form">01</span>
+                            Informasi Dokumen Belanja
+                        </legend>
+
+                        <p class="deskripsi-bagian-form">
+                            Lengkapi identitas dokumen penerimaan barang.
+                        </p>
+
+                        <div class="form-grid grid-dokumen-belanja">
+
+                            <div class="form-group">
+
+                                <label for="tanggal">
+                                    Tanggal Penerimaan
+                                </label>
+
+                                <input type="date" id="tanggal">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="nomor-surat">
+                                    Nomor Surat Belanja
+                                </label>
+
+                                <input type="text"
+                                    id="nomor-surat"
+                                    placeholder="Masukkan nomor surat belanja">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="dokumen-faktur">
+                                    Dokumen Faktur
+                                </label>
+
+                                <input type="text"
+                                    id="dokumen-faktur"
+                                    placeholder="Contoh: INV-20261201-001">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="dasar-penerimaan">
+                                    Dasar Penerimaan
+                                </label>
+
+                                <input type="text"
+                                    id="dasar-penerimaan"
+                                    placeholder="Contoh: BAP-001/XII/2026">
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset class="bagian-form-belanja">
+
+                        <legend>
+                            <span class="nomor-bagian-form">02</span>
+                            Rincian Barang
+                        </legend>
+
+                        <p class="deskripsi-bagian-form">
+                            Masukkan nama, jumlah, satuan dan harga barang.
+                        </p>
+
+                        <div class="form-grid grid-rincian-belanja">
+
+                            <div class="form-group">
+
+                                <label for="nama-barang">
+                                    Nama Barang
+                                </label>
+
+                                <input type="text"
+                                    id="nama-barang"
+                                    placeholder="Masukkan nama barang">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="satuan">Satuan</label>
+
+                                <select id="satuan">
+
+                                    <option value="">Pilih Satuan</option>
+                                    <option>Rim</option>
+                                    <option>Buah</option>
+                                    <option>Unit</option>
+                                    <option>Kotak</option>
+                                    <option>Pak</option>
+                                    <option>Liter</option>
+                                    <option>Meter</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="jumlah">
+                                    Jumlah Barang
+                                </label>
+
+                                <input type="number"
+                                    id="jumlah"
+                                    min="0"
+                                    step="any"
+                                    placeholder="0">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="harga">
+                                    Harga Satuan (Rp)
+                                </label>
+
+                                <input type="text"
+                                    id="harga"
+                                    inputmode="decimal"
+                                    placeholder="Contoh: 50.499,45">
+
+                            </div>
+
+                            <div class="form-group form-lebar-penuh">
+
+                                <label for="keterangan">
+                                    Keterangan
+                                </label>
+
+                                <input type="text"
+                                    id="keterangan"
+                                    placeholder="Masukkan keterangan belanja">
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset class="bagian-form-belanja">
+
+                        <legend>
+                            <span class="nomor-bagian-form">03</span>
+                            Ringkasan Nilai Belanja
+                        </legend>
+
+                        <p class="deskripsi-bagian-form">
+                            Periksa jumlah harga sebelum menyimpan barang.
+                        </p>
+
+                        <div class="ringkasan-nilai-form">
+
+                            <div class="form-group">
+
+                                <label for="total">
+                                    JUMLAH HARGA (Rp)
+                                </label>
+
+                                <input type="text"
+                                    id="total"
+                                    value="Rp 0"
+                                    readonly>
+
+                                <small>
+                                    Jumlah barang × Harga satuan
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-tombol">
+
+                            <button type="button"
+                                class="tombol-simpan">
+
+                                Simpan Barang
+
+                            </button>
+
+                            <button type="reset"
+                                class="tombol-reset">
+
+                                Reset
+
+                            </button>
+
+                        </div>
+
+                    </fieldset>
+
+                </form>
+
+            </div>
+
+            <!-- Daftar penerimaan barang -->
+            <div class="tabel-persediaan">
+
+                <h2>Daftar Penerimaan Barang</h2>
+
+                <div class="filter-belanja">
+
+                    <h3>Pencarian dan Filter Transaksi</h3>
+
+                    <div class="filter-grid">
+
+                        <div class="form-group">
+
+                            <label for="cari-belanja">
+                                Pencarian Transaksi
+                            </label>
+
+                            <input type="search"
+                                id="cari-belanja"
+                                placeholder="Cari barang atau nomor dokumen...">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="filter-tanggal-awal">
+                                Dari Tanggal
+                            </label>
+
+                            <input type="date"
+                                id="filter-tanggal-awal">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="filter-tanggal-akhir">
+                                Sampai Tanggal
+                            </label>
+
+                            <input type="date"
+                                id="filter-tanggal-akhir">
+
+                        </div>
+
+                        <div class="filter-tombol">
+
+                            <button type="button"
+                                id="reset-filter-belanja">
+
+                                Reset Filter
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="informasi-filter">
+
+                        <p id="jumlah-hasil-filter"
+                            role="status">
+
+                            Menampilkan 0 rincian barang
+
+                        </p>
+
+                        <p>
+
+                            Total Hasil Pencarian:
+
+                            <strong id="total-hasil-filter">
+
+                                Rp 0,00
+
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tabel-transaksi-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Tabel penerimaan barang">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No.</th>
+                                <th>Nama Barang</th>
+                                <th>Tanggal Penerimaan</th>
+                                <th>Satuan</th>
+                                <th>Jumlah</th>
+                                <th>Harga Satuan</th>
+                                <th>Jumlah Harga</th>
+                                <th>Nomor Surat Belanja</th>
+                                <th>Dokumen Faktur</th>
+                                <th>Dasar Penerimaan</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="daftar-penerimaan">
+
+                        </tbody>
+
+                        <tfoot>
+
+                            <tr>
+
+                                <td colspan="6">TOTAL BELANJA</td>
+
+                                <td id="total-belanja">Rp 0</td>
+
+                                <td colspan="5"></td>
+
+                            </tr>
+
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION TABEL TRANSAKSI -->
+
+                <div class="pagination-belanja">
+
+                    <div class="pagination-pilihan">
+
+                        <label for="jumlah-data-halaman">
+                            Tampilkan
+                        </label>
+
+                        <select id="jumlah-data-halaman">
+
+                            <option value="10" selected>10</option>
+
+                            <option value="25">25</option>
+
+                            <option value="50">50</option>
+
+                            <option value="100">100</option>
+
+                        </select>
+
+                        <span>data per halaman</span>
+
+                    </div>
+
+                    <div id="informasi-pagination"
+                        class="informasi-pagination"
+                        role="status">
+
+                        Menampilkan 0 rincian barang
+
+                    </div>
+
+                    <nav class="pagination-navigasi"
+                        aria-label="Navigasi halaman transaksi">
+
+                        <button type="button"
+                            id="halaman-sebelumnya"
+                            aria-label="Halaman sebelumnya"
+                            title="Halaman sebelumnya"
+                            disabled>
+
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="m15 18-6-6 6-6"/>
+
+                            </svg>
+
+                        </button>
+
+                        <span id="nomor-halaman-aktif">
+
+                            0 / 0
+
+                        </span>
+
+                        <button type="button"
+                            id="halaman-selanjutnya"
+                            aria-label="Halaman selanjutnya"
+                            title="Halaman selanjutnya"
+                            disabled>
+
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="m9 18 6-6-6-6"/>
+
+                            </svg>
+
+                        </button>
+
+                    </nav>
+
+                </div>
+
+                <!-- Ringkasan dokumen belanja -->
+
+                <div class="ringkasan-dokumen">
+
+                    <h2>Ringkasan Dokumen Belanja</h2>
+
+                    <p>
+                        Pengelompokan transaksi berdasarkan
+                        nomor surat belanja dan dokumen faktur.
+                    </p>
+
+                    <div class="tabel-dokumen-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>No.</th>
+                                    <th>Nomor Surat Belanja</th>
+                                    <th>Dokumen Faktur</th>
+                                    <th>Jumlah Rincian</th>
+                                    <th>Subtotal Belanja</th>
+                                    <th>Nominal SPJ</th>
+                                    <th>Selisih Belanja</th>
+                                    <th>Status Validasi</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="ringkasan-dokumen">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- PRATINJAU LAPORAN BELANJA -->
+
+                <div class="laporan-belanja">
+
+                    <h2>Pratinjau Laporan Belanja Persediaan</h2>
+
+                    <p>
+                        Laporan otomatis berdasarkan
+                        hasil pencarian dan filter transaksi.
+                    </p>
+
+                    <div class="judul-laporan-belanja">
+
+                        <h3>PEMERINTAH KOTA SALATIGA</h3>
+
+                        <h3>
+                            BADAN KESATUAN BANGSA DAN POLITIK
+                        </h3>
+
+                        <hr>
+
+                        <h2>LAPORAN BELANJA PERSEDIAAN</h2>
+
+                        <p id="periode-laporan-belanja">
+                            Seluruh tanggal
+                        </p>
+
+                    </div>
+
+                    <p id="jumlah-data-laporan" role="status">
+                        Jumlah rincian: 0
+                    </p>
+
+                    <div class="tabel-laporan-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>No.</th>
+                                    <th>Tanggal Penerimaan</th>
+                                    <th>Nomor Surat Belanja</th>
+                                    <th>Dokumen Faktur</th>
+                                    <th>Dasar Penerimaan</th>
+                                    <th>Nama Barang</th>
+                                    <th>Satuan</th>
+                                    <th>Jumlah</th>
+                                    <th>Harga Satuan</th>
+                                    <th>Jumlah Harga</th>
+                                    <th>Keterangan</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="data-laporan-belanja">
+
+                            </tbody>
+
+                            <tfoot>
+
+                                <tr>
+
+                                    <td colspan="9">
+                                        TOTAL LAPORAN BELANJA
+                                    </td>
+
+                                    <td id="total-laporan-belanja">
+                                        Rp 0,00
+                                    </td>
+
+                                    <td></td>
+
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Rekonsiliasi total belanja -->
+                <div class="rekonsiliasi">
+
+                    <h2>Rekonsiliasi Belanja</h2>
+
+                    <div class="form-group">
+                        <label for="nominal-spj">
+                            Nominal SPJ / Invoice (Rp)
+                        </label>
+
+                        <input type="text" id="nominal-spj"
+                            inputmode="decimal"
+                            placeholder="Contoh: 4.439.956">
+                    </div>
+
+                    <div class="hasil-rekonsiliasi">
+
+                        <h3>Selisih Belanja</h3>
+
+                        <p id="selisih-belanja">Rp 0</p>
+
+                        <p id="status-belanja" role="status">
+                            Masukkan nominal SPJ
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             HALAMAN REKAPITULASI KARTU PERSEDIAAN
+             ================================= -->
+
+        <section class="halaman" id="halaman-kartu" hidden>
+
+            <h2>Rekapitulasi Kartu Persediaan</h2>
+
+            <p class="kp-deskripsi">
+                Input dan pengelolaan data stok awal, penerimaan/pengadaan,
+                serta pengeluaran/penggunaan barang persediaan per lapisan harga.
+            </p>
+
+            <!-- 01. FORM INPUT KARTU PERSEDIAAN -->
+
+            <div class="nusp-panel kp-panel">
+
+                <div class="kp-panel-header">
+
+                    <div>
+                        <h3 id="kp-judul-form">Input Data Kartu Persediaan</h3>
+                        <p>
+                            Cari barang dari Master NUSP atau isi manual, lalu masukkan
+                            harga satuan dan jumlah unit mutasinya.
+                        </p>
+                    </div>
+
+                    <span id="kp-mode-badge" class="kp-badge">
+                        MODE INPUT BARU
+                    </span>
+
+                </div>
+
+                <form id="kp-form" class="kp-form" autocomplete="off">
+
+                    <!-- BAGIAN A: PERIODE & KELOMPOK JENIS -->
+
+                    <div class="kp-bagian">
+
+                        <div class="kp-bagian-judul">
+                            <span class="kp-nomor">01</span>
+                            Periode & Jenis Barang
+                        </div>
+
+                        <div class="kp-grid-2">
+
+                            <div class="form-group">
+                                <label for="kp-tanggal">Tanggal Pencatatan</label>
+                                <input type="date" id="kp-tanggal" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kp-jenis">Jenis Barang (Kode 6 Segmen)</label>
+                                <select id="kp-jenis" required>
+                                    <option value="">-- Pilih Jenis Barang --</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BAGIAN B: IDENTITAS BARANG (MASTER NUSP) -->
+
+                    <div class="kp-bagian">
+
+                        <div class="kp-bagian-judul">
+                            <span class="kp-nomor">02</span>
+                            Identitas Barang (Permendagri 108 / Master NUSP)
+                        </div>
+
+                        <div class="form-group kp-pencarian-nusp-wrap">
+
+                            <label for="kp-cari-nusp">
+                                Cari Cepat dari Master NUSP (Opsional)
+                            </label>
+
+                            <input type="search"
+                                id="kp-cari-nusp"
+                                placeholder="Ketik nama barang atau kode NUSP, misal: Pertamax, Kertas, Oli...">
+
+                            <div id="kp-hasil-nusp"
+                                class="kp-hasil-nusp"
+                                hidden>
+                            </div>
+
+                            <small class="kp-hint">
+                                Memilih dari Master NUSP akan otomatis mengisi Kode Rekening,
+                                Nama Barang, Satuan, dan Jenis Barang.
+                            </small>
+
+                        </div>
+
+                        <div class="kp-grid-4">
+
+                            <div class="form-group">
+                                <label for="kp-kode-nusp">Kode Rekening (NUSP)</label>
+                                <input type="text"
+                                    id="kp-kode-nusp"
+                                    placeholder="1.1.7.01.01.04.001.001"
+                                    required>
+                            </div>
+
+                            <div class="form-group kp-span-2">
+                                <label for="kp-nama-barang">Nama Barang</label>
+                                <input type="text"
+                                    id="kp-nama-barang"
+                                    placeholder="Contoh: BBM Pertamax"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kp-satuan">Satuan</label>
+                                <input type="text"
+                                    id="kp-satuan"
+                                    placeholder="Liter / Rim / Buah">
+                            </div>
+
+                        </div>
+
+                        <div class="kp-grid-2 kp-jarak-atas">
+
+                            <div class="form-group">
+                                <label for="kp-harga">Harga / Unit (Rp)</label>
+                                <input type="text"
+                                    id="kp-harga"
+                                    inputmode="decimal"
+                                    placeholder="Contoh: 12.350,00"
+                                    required>
+                                <small class="kp-hint">
+                                    Barang dengan harga satuan berbeda dicatat pada baris terpisah.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kp-keterangan">Keterangan / Referensi (Opsional)</label>
+                                <input type="text"
+                                    id="kp-keterangan"
+                                    placeholder="Misal: SPJ Februari / Pemakaian Bidang">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BAGIAN C: STOK AWAL, PENERIMAAN, PENGELUARAN -->
+
+                    <div class="kp-bagian">
+
+                        <div class="kp-bagian-judul">
+                            <span class="kp-nomor">03</span>
+                            Input Mutasi Unit (Stok Awal, Penerimaan, Pengeluaran)
+                        </div>
+
+                        <div class="kp-mutasi-grid">
+
+                            <div class="kp-kartu-input">
+                                <label for="kp-stok-awal">Stok Awal (Unit)</label>
+                                <input type="number"
+                                    id="kp-stok-awal"
+                                    min="0"
+                                    step="any"
+                                    value="0"
+                                    placeholder="0">
+                                <div class="kp-pratinjau-nilai">
+                                    <span>Jumlah:</span>
+                                    <strong id="kp-pratinjau-awal">Rp 0,00</strong>
+                                </div>
+                            </div>
+
+                            <div class="kp-kartu-input">
+                                <label for="kp-terima">Penerimaan / Pengadaan (Unit)</label>
+                                <input type="number"
+                                    id="kp-terima"
+                                    min="0"
+                                    step="any"
+                                    value="0"
+                                    placeholder="0">
+                                <div class="kp-pratinjau-nilai">
+                                    <span>Jumlah:</span>
+                                    <strong id="kp-pratinjau-terima">Rp 0,00</strong>
+                                </div>
+                            </div>
+
+                            <div class="kp-kartu-input">
+                                <label for="kp-keluar">Pengeluaran / Penggunaan (Unit)</label>
+                                <input type="number"
+                                    id="kp-keluar"
+                                    min="0"
+                                    step="any"
+                                    value="0"
+                                    placeholder="0">
+                                <div class="kp-pratinjau-nilai">
+                                    <span>Jumlah:</span>
+                                    <strong id="kp-pratinjau-keluar">Rp 0,00</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- RINGKASAN SALDO OTOMATIS -->
+
+                        <div class="kp-ringkasan-saldo">
+
+                            <div class="kp-saldo-item">
+                                <span>PERKIRAAN SALDO AKHIR (UNIT)</span>
+                                <strong id="kp-saldo-unit">0,00</strong>
+                            </div>
+
+                            <div class="kp-saldo-item">
+                                <span>PERKIRAAN NILAI SALDO AKHIR</span>
+                                <strong id="kp-saldo-jumlah">Rp 0,00</strong>
+                            </div>
+
+                        </div>
+
+                        <p id="kp-peringatan-saldo"
+                            class="kp-peringatan"
+                            hidden>
+                        </p>
+
+                    </div>
+
+                    <!-- TOMBOL SIMPAN & RESET -->
+
+                    <div class="kp-tombol-baris">
+
+                        <button type="submit"
+                            id="kp-tombol-simpan"
+                            class="kp-tombol-utama">
+                            Simpan ke Kartu Persediaan
+                        </button>
+
+                        <button type="button"
+                            id="kp-tombol-reset"
+                            class="kp-tombol-sekunder">
+                            Reset Form
+                        </button>
+
+                    </div>
+
+                    <p id="kp-status-form"
+                        class="kp-status-form"
+                        role="status">
+                        Siap mencatat data Kartu Persediaan.
+                    </p>
+
+                </form>
+
+            </div>
+
+            <!-- 02. DAFTAR DATA INPUT KARTU PERSEDIAAN -->
+
+            <div class="nusp-panel kp-panel">
+
+                <div class="kp-panel-header">
+
+                    <div>
+                        <h3>Daftar Catatan Kartu Persediaan</h3>
+                        <p id="kp-total-catatan">
+                            Belum ada catatan tersimpan.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="kp-filter-grid">
+
+                    <div class="form-group">
+                        <label for="kp-filter-jenis">Filter Jenis Barang</label>
+                        <select id="kp-filter-jenis">
+                            <option value="">Semua Jenis Barang</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kp-filter-cari">Cari Barang / Kode</label>
+                        <input type="search"
+                            id="kp-filter-cari"
+                            placeholder="Cari nama barang, kode, atau keterangan...">
+                    </div>
+
+                    <div class="form-group kp-aksi-filter">
+                        <button type="button"
+                            id="kp-filter-reset"
+                            class="kp-tombol-sekunder">
+                            Reset Filter
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="nusp-tabel-scroll">
+
+                    <table class="kp-tabel-input">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Tanggal</th>
+                                <th>Kode Rekening</th>
+                                <th>Nama Barang</th>
+                                <th>Harga / Unit</th>
+                                <th>Stok Awal</th>
+                                <th>Penerimaan</th>
+                                <th>Pengeluaran</th>
+                                <th>Saldo Akhir</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="kp-tbody">
+                            <tr>
+                                <td colspan="10" class="kp-kosong">
+                                    Belum ada data Kartu Persediaan. Silakan input melalui formulir di atas.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                        <tfoot>
+                            <tr>
+                                <td colspan="5">TOTAL DATA DITAMPILKAN</td>
+                                <td id="kp-foot-awal" class="kp-angka">0,00</td>
+                                <td id="kp-foot-terima" class="kp-angka">0,00</td>
+                                <td id="kp-foot-keluar" class="kp-angka">0,00</td>
+                                <td id="kp-foot-saldo" class="kp-angka">Rp 0,00</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             HALAMAN REKAPITULASI JENIS BARANG
+             ================================= -->
+
+        <section class="halaman" id="halaman-jenis" hidden>
+
+            <h2>Rekapitulasi Jenis Barang</h2>
+
+            <p class="rekap-jenis-deskripsi">
+                Format resmi Rekapitulasi Persediaan Menurut Jenis Barang
+                (67 kelompok kode barang persediaan).
+            </p>
+
+            <!-- 01. PANEL PENGATURAN PERIODE & PENCARIAN -->
+
+            <div class="nusp-panel rj-toolbar-panel">
+
+                <div class="rj-toolbar-header">
+
+                    <div>
+                        <h3>Pengaturan Periode Laporan</h3>
+                        <p>
+                            Pilih rentang tanggal untuk mengubah periode pada
+                            kop dan judul kolom laporan.
+                        </p>
+                    </div>
+
+                    <span class="rj-badge-tahap">
+                        TAHAP 1: FORMAT BAKU 11 KOLOM
+                    </span>
+
+                </div>
+
+                <div class="rj-filter-grid">
+
+                    <div class="form-group">
+                        <label for="rj-tanggal-awal">Dari Tanggal</label>
+                        <input type="date" id="rj-tanggal-awal" value="2026-01-01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rj-tanggal-akhir">Sampai Tanggal</label>
+                        <input type="date" id="rj-tanggal-akhir" value="2026-01-31">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rj-cari">Cari Kode / Jenis Barang</label>
+                        <input type="search"
+                            id="rj-cari"
+                            placeholder="Contoh: 1.1.7.01.03 atau Alat Tulis...">
+                    </div>
+
+                    <div class="form-group rj-aksi-filter">
+                        <button type="button"
+                            id="rj-reset-filter"
+                            class="rj-tombol">
+                            Reset Filter
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="rj-status-info" class="rj-status-info" role="status">
+                    Menampilkan 67 jenis barang persediaan.
+                </p>
+
+            </div>
+
+            <!-- 02. LEMBAR FORMAT RESMI REKAPITULASI JENIS BARANG -->
+
+            <div class="rj-kertas-wrapper">
+
+                <div class="rj-kertas" id="rj-area-laporan">
+
+                    <div class="rj-kop">
+                        <div class="rj-kop-judul">
+                            REKAPITULASI PERSEDIAAN MENURUT JENIS BARANG
+                        </div>
+                        <div class="rj-kop-periode">
+                            PERIODE : <span id="rj-kop-periode-teks">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="rj-meta-opd">
+                        <span class="rj-meta-label">OPD</span>
+                        <span class="rj-meta-titik">:</span>
+                        <span class="rj-meta-nilai">BADAN KESATUAN BANGSA DAN POLITIK KOTA SALATIGA</span>
+                    </div>
+
+                    <div class="rj-tabel-scroll">
+
+                        <table class="rj-tabel-resmi">
+
+                            <thead>
+
+                                <tr>
+                                    <th rowspan="3" class="rj-col-no">No</th>
+                                    <th rowspan="3" class="rj-col-kode">Kode Barang</th>
+                                    <th rowspan="3" class="rj-col-jenis">Jenis Barang Persediaan</th>
+                                    <th colspan="2" rowspan="2" class="rj-col-grup">
+                                        SALDO AWAL<br>
+                                        <span id="rj-hdr-awal">01 JANUARI 2026</span>
+                                    </th>
+                                    <th colspan="4" class="rj-col-grup">
+                                        MUTASI <span id="rj-hdr-mutasi">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
+                                    </th>
+                                    <th colspan="2" rowspan="2" class="rj-col-grup">
+                                        SALDO AKHIR<br>
+                                        <span id="rj-hdr-akhir">31 JANUARI 2026</span>
+                                    </th>
+                                </tr>
+
+                                <tr>
+                                    <th colspan="2">TAMBAH</th>
+                                    <th colspan="2">KURANG</th>
+                                </tr>
+
+                                <tr>
+                                    <th class="rj-col-unit">Unit</th>
+                                    <th class="rj-col-jumlah">Jumlah</th>
+                                    <th class="rj-col-unit">Unit</th>
+                                    <th class="rj-col-jumlah">Jumlah</th>
+                                    <th class="rj-col-unit">Unit</th>
+                                    <th class="rj-col-jumlah">Jumlah</th>
+                                    <th class="rj-col-unit">Unit</th>
+                                    <th class="rj-col-jumlah">Jumlah</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="rj-tbody">
+                            </tbody>
+
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="rj-foot-label">JUMLAH</td>
+                                    <td id="rj-tot-awal-unit" class="rj-angka">-</td>
+                                    <td id="rj-tot-awal-jumlah" class="rj-angka">-</td>
+                                    <td id="rj-tot-tambah-unit" class="rj-angka">-</td>
+                                    <td id="rj-tot-tambah-jumlah" class="rj-angka">-</td>
+                                    <td id="rj-tot-kurang-unit" class="rj-angka">-</td>
+                                    <td id="rj-tot-kurang-jumlah" class="rj-angka">-</td>
+                                    <td id="rj-tot-akhir-unit" class="rj-angka">-</td>
+                                    <td id="rj-tot-akhir-jumlah" class="rj-angka">-</td>
+                                </tr>
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN LAPORAN TRIWULAN -->
+
+        <section class="halaman" id="halaman-triwulan" hidden>
+
+            <h2>Laporan Persediaan Triwulan</h2>
+
+            <div class="halaman-placeholder">
+
+                <h3>Rekapitulasi Triwulan I - IV</h3>
+
+                <p>Halaman laporan persediaan
+                    berdasarkan periode triwulan.</p>
+
+                <p>Halaman dalam tahap pengembangan.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN LAPORAN SEMESTER -->
+
+        <section class="halaman" id="halaman-semester" hidden>
+
+            <h2>Laporan Persediaan Semester</h2>
+
+            <div class="halaman-placeholder">
+
+                <h3>Rekapitulasi Semester I - II</h3>
+
+                <p>Halaman laporan persediaan
+                    berdasarkan periode semester.</p>
+
+                <p>Halaman dalam tahap pengembangan.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN LAPORAN TAHUNAN -->
+
+        <section class="halaman" id="halaman-tahunan" hidden>
+
+            <h2>Laporan Persediaan Tahunan</h2>
+
+            <div class="halaman-placeholder">
+
+                <h3>Rekapitulasi Persediaan Tahunan</h3>
+
+                <p>Halaman laporan persediaan
+                    selama satu tahun anggaran.</p>
+
+                <p>Halaman dalam tahap pengembangan.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN PENGATURAN -->
+
+        <section class="halaman" id="halaman-pengaturan" hidden>
+
+            <h2>Pengaturan SIMPERSEDIAAN</h2>
+
+            <div class="panel-pengaturan">
+
+                <h3>Tampilan Aplikasi</h3>
+
+                <p>
+                    Sesuaikan tampilan SIMPERSEDIAAN
+                    dengan kebutuhan Anda.
+                    Perubahan disimpan secara otomatis.
+                </p>
+
+                <div class="baris-pengaturan">
+
+                    <div class="info-pengaturan">
+
+                        <label for="pengaturan-tema">
+                            Tema Aplikasi
+                        </label>
+
+                        <small>
+                            Mengatur warna tampilan aplikasi.
+                        </small>
+
+                    </div>
+
+                    <select id="pengaturan-tema">
+
+                        <option value="dark">Dark Mode</option>
+
+                        <option value="light">Light Mode</option>
+
+                        <option value="system">System Default</option>
+
+                    </select>
+
+                </div>
+
+                <div class="baris-pengaturan">
+
+                    <div class="info-pengaturan">
+
+                        <label for="pengaturan-ukuran">
+                            Ukuran Tulisan Tabel
+                        </label>
+
+                        <small>
+                            Menyesuaikan ukuran tulisan
+                            pada tabel transaksi.
+                        </small>
+
+                    </div>
+
+                    <select id="pengaturan-ukuran">
+
+                        <option value="kecil">Kecil</option>
+
+                        <option value="normal" selected>Normal</option>
+
+                        <option value="besar">Besar</option>
+
+                    </select>
+
+                </div>
+
+                <div class="baris-pengaturan">
+
+                    <div class="info-pengaturan">
+
+                        <label for="pengaturan-kerapatan">
+                            Kerapatan Tabel
+                        </label>
+
+                        <small>
+                            Mengatur jarak antarbaris
+                            pada tabel transaksi.
+                        </small>
+
+                    </div>
+
+                    <select id="pengaturan-kerapatan">
+
+                        <option value="ringkas">Ringkas</option>
+
+                        <option value="standar" selected>Standar</option>
+
+                        <option value="longgar">Longgar</option>
+
+                    </select>
+
+                </div>
+
+                <div class="baris-pengaturan">
+
+                    <div class="info-pengaturan">
+
+                        <label for="pengaturan-jumlah-data">
+                            Jumlah Data per Halaman
+                        </label>
+
+                        <small>
+                            Mengatur jumlah rincian transaksi
+                            yang ditampilkan pada tabel.
+                        </small>
+
+                    </div>
+
+                    <select id="pengaturan-jumlah-data">
+
+                        <option value="10" selected>10 data</option>
+
+                        <option value="25">25 data</option>
+
+                        <option value="50">50 data</option>
+
+                        <option value="100">100 data</option>
+
+                    </select>
+
+                </div>
+
+                <div class="baris-pengaturan">
+
+                    <div class="info-pengaturan">
+
+                        <label for="pengaturan-animasi">
+                            Animasi Aplikasi
+                        </label>
+
+                        <small>
+                            Mengaktifkan atau menonaktifkan
+                            efek animasi dan transisi.
+                        </small>
+
+                    </div>
+
+                    <select id="pengaturan-animasi">
+
+                        <option value="aktif">Aktif</option>
+
+                        <option value="nonaktif">Nonaktif</option>
+
+                    </select>
+
+                </div>
+
+                <div class="footer-pengaturan">
+
+                    <span id="status-pengaturan"
+                        role="status">
+
+                        Perubahan disimpan otomatis.
+
+                    </span>
+
+                    <button type="button"
+                        id="reset-pengaturan-tampilan">
+
+                        Reset Pengaturan Tampilan
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HALAMAN MASTER DATA PERSEDIAAN
+             ===================================== -->
+
+        <section class="halaman"
+            id="halaman-master-data"
+            hidden>
+
+            <h2>Master Data Persediaan</h2>
+
+            <p class="deskripsi-master-data">
+
+                Pengelolaan referensi utama
+                administrasi persediaan barang.
 
             </p>
 
+            <div id="master-nusp">
 
-            <div class="nusp-area-import">
+                <div class="master-nusp-header">
 
+                    <div>
 
-                <!-- IKON FILE EXCEL -->
+                        <h3>Master NUSP</h3>
 
-                <svg class="nusp-ikon-excel"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
+                        <p>
 
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16
-                        a2 2 0 0 0 2 2h12
-                        a2 2 0 0 0 2-2V8z"/>
+                            Referensi kode NUSP,
+                            nama barang, jenis barang,
+                            dan satuan persediaan.
 
-                    <path d="M14 2v6h6"/>
+                        </p>
 
-                    <path d="M8 12h8M8 16h8M12 12v8"/>
+                    </div>
 
-                </svg>
+                </div>
 
+                <div class="nusp-statistik-grid">
 
-                <strong>
+                    <div class="nusp-kartu">
 
-                    NUSP 2023 FINAL SALATIGA
+                        <span>TOTAL MASTER BARANG</span>
 
-                </strong>
+                        <strong id="nusp-total-barang">0</strong>
 
+                    </div>
 
-                <p>
+                    <div class="nusp-kartu">
 
-                    Format file Excel (.xlsx, .xlsm)
+                        <span>TOTAL JENIS BARANG</span>
 
-                </p>
+                        <strong id="nusp-total-jenis">0</strong>
 
+                    </div>
 
-                <!-- INPUT FILE EXCEL -->
+                    <div class="nusp-kartu">
 
-                <input type="file"
-                    id="file-master-nusp"
-                    accept=".xlsx,.xlsm"
-                    hidden
-                    disabled>
+                        <span>TOTAL SATUAN BARANG</span>
 
+                        <strong id="nusp-total-satuan">0</strong>
 
-                <!-- TOMBOL IMPORT -->
+                    </div>
 
-                <button type="button"
-                    id="tombol-import-nusp"
-                    class="nusp-tombol-import"
-                    disabled>
+                </div>
 
-                    Import Excel
+                <div class="nusp-panel"
+                    id="panel-daftar-master-nusp">
 
-                </button>
+                    <h3>Daftar Master NUSP</h3>
 
+                    <p>
 
-                <p>
+                        Referensi utama nama barang,
+                        kode rekening, dan satuan
+                        persediaan.
 
-                    Gunakan fitur ini untuk mengimpor
-                    atau memperbarui referensi Master NUSP
-                    dari perangkat Anda.
+                    </p>
 
-                </p>
+                    <input type="search"
+                        id="cari-master-nusp"
+                        aria-label="Cari Master NUSP"
+                        placeholder="Cari kode NUSP atau nama barang..."
+                        disabled>
 
+                    <div class="nusp-tabel-scroll">
+
+                        <table class="nusp-tabel">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>No.</th>
+                                    <th>Kode NUSP</th>
+                                    <th>Nama</th>
+                                    <th>Nama Barang</th>
+                                    <th>Satuan</th>
+                                    <th>Kode Kelompok</th>
+                                    <th>Jenis Barang</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="daftar-master-nusp">
+
+                                <tr>
+
+                                    <td colspan="7"
+                                        class="nusp-data-kosong">
+
+                                        Belum tersedia data Master NUSP.
+                                        Silakan import file Excel
+                                        pada bagian bawah halaman.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="nusp-panel"
+                    id="panel-import-master-nusp">
+
+                    <h3>Import Master NUSP</h3>
+
+                    <p>
+
+                        Pengelolaan dan pembaruan
+                        file referensi
+                        NUSP 2023 FINAL SALATIGA.
+
+                    </p>
+
+                    <div class="nusp-area-import">
+
+                        <svg class="nusp-ikon-excel"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16
+                                a2 2 0 0 0 2 2h12
+                                a2 2 0 0 0 2-2V8z"/>
+
+                            <path d="M14 2v6h6"/>
+
+                            <path d="M8 12h8M8 16h8M12 12v8"/>
+
+                        </svg>
+
+                        <strong>
+
+                            NUSP 2023 FINAL SALATIGA
+
+                        </strong>
+
+                        <p>
+
+                            Format file Excel (.xlsx, .xlsm)
+
+                        </p>
+
+                        <input type="file"
+                            id="file-master-nusp"
+                            accept=".xlsx,.xlsm"
+                            hidden
+                            disabled>
+
+                        <button type="button"
+                            id="tombol-import-nusp"
+                            class="nusp-tombol-import"
+                            disabled>
+
+                            Import Excel
+
+                        </button>
+
+                        <p>
+
+                            Gunakan fitur ini untuk mengimpor
+                            atau memperbarui referensi Master NUSP
+                            dari perangkat Anda.
+
+                        </p>
+
+                    </div>
+
+                    <div id="status-master-nusp"
+                        role="status">
+
+                        Belum ada master barang
+                        yang diimpor.
+
+                    </div>
+
+                </div>
 
             </div>
 
-
-            <!-- STATUS IMPORT MASTER -->
-
-            <div id="status-master-nusp"
-                role="status">
-
-                Belum ada master barang
-                yang diimpor.
-
-            </div>
-
-
-        </div>
-
-        <!-- PENUTUP PANEL IMPORT MASTER NUSP -->
-
+        </section>
 
     </div>
-
-    <!-- PENUTUP MASTER NUSP -->
-
-
-</section>
-
-<!-- PENUTUP HALAMAN MASTER DATA -->
-
-
-</div>
-<!-- PENUTUP KONTEN -->
-
+    <!-- PENUTUP KONTEN -->
 
 </div>
 <!-- PENUTUP LAYOUT -->
-
 
 
 <!-- =====================================
@@ -2209,7 +2308,6 @@
 <hr>
 
 <p>Proyek Pembelajaran GitHub 2026</p>
-
 
 
 <!-- =====================================
@@ -2222,14 +2320,9 @@
     aria-labelledby="judul-dialog-hapus"
     aria-describedby="pesan-dialog-hapus">
 
-
     <form method="dialog">
 
-
-        <!-- 01. HEADER DIALOG -->
-
         <div class="dialog-header">
-
 
             <div class="dialog-ikon-hapus">
 
@@ -2242,17 +2335,13 @@
                     aria-hidden="true">
 
                     <path d="M3 6h18"/>
-
                     <path d="M9 6V3h6v3"/>
-
                     <path d="M5 6l1 15h12l1-15"/>
-
                     <path d="M10 10v7M14 10v7"/>
 
                 </svg>
 
             </div>
-
 
             <button type="submit"
                 value="batal"
@@ -2263,18 +2352,13 @@
 
             </button>
 
-
         </div>
-
-
-        <!-- 02. JUDUL DIALOG -->
 
         <h2 id="judul-dialog-hapus">
 
             Hapus transaksi barang?
 
         </h2>
-
 
         <p id="pesan-dialog-hapus">
 
@@ -2283,11 +2367,7 @@
 
         </p>
 
-
-        <!-- 03. INFORMASI BARANG -->
-
         <div class="dialog-detail-barang">
-
 
             <span>Nama Barang</span>
 
@@ -2297,9 +2377,7 @@
 
             </strong>
 
-
             <hr>
-
 
             <div class="dialog-detail-baris">
 
@@ -2313,7 +2391,6 @@
 
             </div>
 
-
             <div class="dialog-detail-baris">
 
                 <span>Dokumen Faktur</span>
@@ -2325,7 +2402,6 @@
                 </strong>
 
             </div>
-
 
             <div class="dialog-detail-baris">
 
@@ -2339,9 +2415,7 @@
 
             </div>
 
-
             <hr>
-
 
             <span>Jumlah Harga</span>
 
@@ -2351,11 +2425,7 @@
 
             </strong>
 
-
         </div>
-
-
-        <!-- 04. PERINGATAN -->
 
         <div class="dialog-peringatan">
 
@@ -2364,11 +2434,7 @@
 
         </div>
 
-
-        <!-- 05. TOMBOL KONFIRMASI -->
-
         <div class="dialog-tombol">
-
 
             <button type="submit"
                 value="batal"
@@ -2379,7 +2445,6 @@
 
             </button>
 
-
             <button type="submit"
                 value="hapus"
                 class="dialog-konfirmasi-hapus">
@@ -2388,23 +2453,15 @@
 
             </button>
 
-
         </div>
 
-
     </form>
-
 
 </dialog>
 
 
-
-
-
-
 <!-- =====================================
      PEMANGGILAN JAVASCRIPT
-     NUSP.03E.02
      ===================================== -->
 
 <!-- 01. JAVASCRIPT UTAMA -->
@@ -2451,7 +2508,7 @@
 
 <script src="filter-nusp-belanja.js?v=3"></script>
 
-    
+
 <!-- 10. REKAPITULASI JENIS BARANG -->
 
 <script src="rekap-jenis-barang.js?v=2"></script>
