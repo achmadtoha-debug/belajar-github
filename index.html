@@ -59,11 +59,14 @@
     <!-- 08. REKAPITULASI JENIS BARANG -->
 
     <link rel="stylesheet"
-        href="rekap-jenis-barang.css?v=2">
+        href="rekap-jenis-barang.css?v=3">
 
+    <!-- 09. KARTU PERSEDIAAN -->
 
+    <link rel="stylesheet"
+        href="kartu-persediaan.css?v=1">
+    
     <!-- 09. PENGATURAN TEMA -->
-
     <script src="theme.js?v=2"></script>
 
 
@@ -1485,176 +1488,334 @@
 
     <h2>Rekapitulasi Kartu Persediaan</h2>
 
-    <div class="halaman-placeholder">
-
-        <h3>Kartu Persediaan Barang</h3>
-
-        <p>Pencatatan saldo awal, penerimaan,
-            pengeluaran, dan saldo akhir barang.</p>
-
-        <p>Halaman dalam tahap pengembangan.</p>
-
-    </div>
-
-</section>
-
-
-<!-- HALAMAN REKAPITULASI JENIS BARANG -->
-
-<section class="halaman" id="halaman-jenis" hidden>
-
-    <h2>Rekapitulasi Jenis Barang</h2>
-
-    <p class="rekap-jenis-deskripsi">
-        Format resmi Rekapitulasi Persediaan Menurut Jenis Barang
-        (67 kelompok kode barang persediaan).
+    <p class="kp-deskripsi">
+        Input dan pengelolaan data stok awal, penerimaan/pengadaan,
+        serta pengeluaran/penggunaan barang persediaan per lapisan harga.
     </p>
 
 
-    <!-- 01. PANEL PENGATURAN PERIODE & PENCARIAN -->
+    <!-- 01. FORM INPUT KARTU PERSEDIAAN -->
 
-    <div class="nusp-panel rj-toolbar-panel">
+    <div class="nusp-panel kp-panel">
 
-        <div class="rj-toolbar-header">
+        <div class="kp-panel-header">
 
             <div>
-                <h3>Pengaturan Periode Laporan</h3>
+                <h3 id="kp-judul-form">Input Data Kartu Persediaan</h3>
                 <p>
-                    Pilih rentang tanggal untuk mengubah periode pada
-                    kop dan judul kolom laporan.
+                    Cari barang dari Master NUSP atau isi manual, lalu masukkan
+                    harga satuan dan jumlah unit mutasinya.
                 </p>
             </div>
 
-            <span class="rj-badge-tahap">
-                TAHAP 1: FORMAT BAKU 11 KOLOM
+            <span id="kp-mode-badge" class="kp-badge">
+                MODE INPUT BARU
             </span>
 
         </div>
 
-        <div class="rj-filter-grid">
+        <form id="kp-form" class="kp-form" autocomplete="off">
 
-            <div class="form-group">
-                <label for="rj-tanggal-awal">Dari Tanggal</label>
-                <input type="date" id="rj-tanggal-awal" value="2026-01-01">
+            <!-- BAGIAN A: PERIODE & KELOMPOK JENIS -->
+
+            <div class="kp-bagian">
+
+                <div class="kp-bagian-judul">
+                    <span class="kp-nomor">01</span>
+                    Periode & Jenis Barang
+                </div>
+
+                <div class="kp-grid-2">
+
+                    <div class="form-group">
+                        <label for="kp-tanggal">Tanggal Pencatatan</label>
+                        <input type="date" id="kp-tanggal" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kp-jenis">Jenis Barang (Kode 6 Segmen)</label>
+                        <select id="kp-jenis" required>
+                            <option value="">-- Pilih Jenis Barang --</option>
+                        </select>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="rj-tanggal-akhir">Sampai Tanggal</label>
-                <input type="date" id="rj-tanggal-akhir" value="2026-01-31">
+
+            <!-- BAGIAN B: IDENTITAS BARANG (MASTER NUSP) -->
+
+            <div class="kp-bagian">
+
+                <div class="kp-bagian-judul">
+                    <span class="kp-nomor">02</span>
+                    Identitas Barang (Permendagri 108 / Master NUSP)
+                </div>
+
+                <div class="form-group kp-pencarian-nusp-wrap">
+
+                    <label for="kp-cari-nusp">
+                        Cari Cepat dari Master NUSP (Opsional)
+                    </label>
+
+                    <input type="search"
+                        id="kp-cari-nusp"
+                        placeholder="Ketik nama barang atau kode NUSP, misal: Pertamax, Kertas, Oli...">
+
+                    <div id="kp-hasil-nusp"
+                        class="kp-hasil-nusp"
+                        hidden>
+                    </div>
+
+                    <small class="kp-hint">
+                        Memilih dari Master NUSP akan otomatis mengisi Kode Rekening,
+                        Nama Barang, Satuan, dan Jenis Barang.
+                    </small>
+
+                </div>
+
+                <div class="kp-grid-4">
+
+                    <div class="form-group">
+                        <label for="kp-kode-nusp">Kode Rekening (NUSP)</label>
+                        <input type="text"
+                            id="kp-kode-nusp"
+                            placeholder="1.1.7.01.01.04.001.001"
+                            required>
+                    </div>
+
+                    <div class="form-group kp-span-2">
+                        <label for="kp-nama-barang">Nama Barang</label>
+                        <input type="text"
+                            id="kp-nama-barang"
+                            placeholder="Contoh: BBM Pertamax"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kp-satuan">Satuan</label>
+                        <input type="text"
+                            id="kp-satuan"
+                            placeholder="Liter / Rim / Buah">
+                    </div>
+
+                </div>
+
+                <div class="kp-grid-2 kp-jarak-atas">
+
+                    <div class="form-group">
+                        <label for="kp-harga">Harga / Unit (Rp)</label>
+                        <input type="text"
+                            id="kp-harga"
+                            inputmode="decimal"
+                            placeholder="Contoh: 12.350,00"
+                            required>
+                        <small class="kp-hint">
+                            Barang dengan harga satuan berbeda dicatat pada baris terpisah.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kp-keterangan">Keterangan / Referensi (Opsional)</label>
+                        <input type="text"
+                            id="kp-keterangan"
+                            placeholder="Misal: SPJ Februari / Pemakaian Bidang">
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="form-group">
-                <label for="rj-cari">Cari Kode / Jenis Barang</label>
-                <input type="search"
-                    id="rj-cari"
-                    placeholder="Contoh: 1.1.7.01.03 atau Alat Tulis...">
+
+            <!-- BAGIAN C: STOK AWAL, PENERIMAAN, PENGELUARAN -->
+
+            <div class="kp-bagian">
+
+                <div class="kp-bagian-judul">
+                    <span class="kp-nomor">03</span>
+                    Input Mutasi Unit (Stok Awal, Penerimaan, Pengeluaran)
+                </div>
+
+                <div class="kp-mutasi-grid">
+
+                    <div class="kp-kartu-input">
+                        <label for="kp-stok-awal">Stok Awal (Unit)</label>
+                        <input type="number"
+                            id="kp-stok-awal"
+                            min="0"
+                            step="any"
+                            value="0"
+                            placeholder="0">
+                        <div class="kp-pratinjau-nilai">
+                            <span>Jumlah:</span>
+                            <strong id="kp-pratinjau-awal">Rp 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="kp-kartu-input">
+                        <label for="kp-terima">Penerimaan / Pengadaan (Unit)</label>
+                        <input type="number"
+                            id="kp-terima"
+                            min="0"
+                            step="any"
+                            value="0"
+                            placeholder="0">
+                        <div class="kp-pratinjau-nilai">
+                            <span>Jumlah:</span>
+                            <strong id="kp-pratinjau-terima">Rp 0,00</strong>
+                        </div>
+                    </div>
+
+                    <div class="kp-kartu-input">
+                        <label for="kp-keluar">Pengeluaran / Penggunaan (Unit)</label>
+                        <input type="number"
+                            id="kp-keluar"
+                            min="0"
+                            step="any"
+                            value="0"
+                            placeholder="0">
+                        <div class="kp-pratinjau-nilai">
+                            <span>Jumlah:</span>
+                            <strong id="kp-pratinjau-keluar">Rp 0,00</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RINGKASAN SALDO OTOMATIS -->
+
+                <div class="kp-ringkasan-saldo">
+
+                    <div class="kp-saldo-item">
+                        <span>PERKIRAAN SALDO AKHIR (UNIT)</span>
+                        <strong id="kp-saldo-unit">0,00</strong>
+                    </div>
+
+                    <div class="kp-saldo-item">
+                        <span>PERKIRAAN NILAI SALDO AKHIR</span>
+                        <strong id="kp-saldo-jumlah">Rp 0,00</strong>
+                    </div>
+
+                </div>
+
+                <p id="kp-peringatan-saldo"
+                    class="kp-peringatan"
+                    hidden>
+                </p>
+
             </div>
 
-            <div class="form-group rj-aksi-filter">
+
+            <!-- TOMBOL SIMPAN & RESET -->
+
+            <div class="kp-tombol-baris">
+
+                <button type="submit"
+                    id="kp-tombol-simpan"
+                    class="kp-tombol-utama">
+                    Simpan ke Kartu Persediaan
+                </button>
+
                 <button type="button"
-                    id="rj-reset-filter"
-                    class="rj-tombol">
+                    id="kp-tombol-reset"
+                    class="kp-tombol-sekunder">
+                    Reset Form
+                </button>
+
+            </div>
+
+            <p id="kp-status-form"
+                class="kp-status-form"
+                role="status">
+                Siap mencatat data Kartu Persediaan.
+            </p>
+
+        </form>
+
+    </div>
+
+
+    <!-- 02. DAFTAR DATA INPUT KARTU PERSEDIAAN -->
+
+    <div class="nusp-panel kp-panel">
+
+        <div class="kp-panel-header">
+
+            <div>
+                <h3>Daftar Catatan Kartu Persediaan</h3>
+                <p id="kp-total-catatan">
+                    Belum ada catatan tersimpan.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="kp-filter-grid">
+
+            <div class="form-group">
+                <label for="kp-filter-jenis">Filter Jenis Barang</label>
+                <select id="kp-filter-jenis">
+                    <option value="">Semua Jenis Barang</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="kp-filter-cari">Cari Barang / Kode</label>
+                <input type="search"
+                    id="kp-filter-cari"
+                    placeholder="Cari nama barang, kode, atau keterangan...">
+            </div>
+
+            <div class="form-group kp-aksi-filter">
+                <button type="button"
+                    id="kp-filter-reset"
+                    class="kp-tombol-sekunder">
                     Reset Filter
                 </button>
             </div>
 
         </div>
 
-        <p id="rj-status-info" class="rj-status-info" role="status">
-            Menampilkan 67 jenis barang persediaan.
-        </p>
+        <div class="nusp-tabel-scroll">
 
-    </div>
+            <table class="kp-tabel-input">
 
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Tanggal</th>
+                        <th>Kode Rekening</th>
+                        <th>Nama Barang</th>
+                        <th>Harga / Unit</th>
+                        <th>Stok Awal</th>
+                        <th>Penerimaan</th>
+                        <th>Pengeluaran</th>
+                        <th>Saldo Akhir</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
 
-    <!-- 02. LEMBAR FORMAT RESMI REKAPITULASI JENIS BARANG -->
+                <tbody id="kp-tbody">
+                    <tr>
+                        <td colspan="10" class="kp-kosong">
+                            Belum ada data Kartu Persediaan. Silakan input melalui formulir di atas.
+                        </td>
+                    </tr>
+                </tbody>
 
-    <div class="rj-kertas-wrapper">
+                <tfoot>
+                    <tr>
+                        <td colspan="5">TOTAL DATA DITAMPILKAN</td>
+                        <td id="kp-foot-awal" class="kp-angka">0,00</td>
+                        <td id="kp-foot-terima" class="kp-angka">0,00</td>
+                        <td id="kp-foot-keluar" class="kp-angka">0,00</td>
+                        <td id="kp-foot-saldo" class="kp-angka">Rp 0,00</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
 
-        <div class="rj-kertas" id="rj-area-laporan">
-
-            <!-- KOP LAPORAN -->
-
-            <div class="rj-kop">
-                <div class="rj-kop-judul">
-                    REKAPITULASI PERSEDIAAN MENURUT JENIS BARANG
-                </div>
-                <div class="rj-kop-periode">
-                    PERIODE : <span id="rj-kop-periode-teks">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
-                </div>
-            </div>
-
-            <div class="rj-meta-opd">
-                <span class="rj-meta-label">OPD</span>
-                <span class="rj-meta-titik">:</span>
-                <span class="rj-meta-nilai">BADAN KESATUAN BANGSA DAN POLITIK KOTA SALATIGA</span>
-            </div>
-
-
-            <!-- TABEL 11 KOLOM BERTINGKAT -->
-
-            <div class="rj-tabel-scroll">
-
-                <table class="rj-tabel-resmi">
-
-                    <thead>
-
-                        <tr>
-                            <th rowspan="3" class="rj-col-no">No</th>
-                            <th rowspan="3" class="rj-col-kode">Kode Barang</th>
-                            <th rowspan="3" class="rj-col-jenis">Jenis Barang Persediaan</th>
-                            <th colspan="2" rowspan="2" class="rj-col-grup">
-                                SALDO AWAL<br>
-                                <span id="rj-hdr-awal">01 JANUARI 2026</span>
-                            </th>
-                            <th colspan="4" class="rj-col-grup">
-                                MUTASI <span id="rj-hdr-mutasi">01 - JANUARI - 2026 S/D 31 - JANUARI - 2026</span>
-                            </th>
-                            <th colspan="2" rowspan="2" class="rj-col-grup">
-                                SALDO AKHIR<br>
-                                <span id="rj-hdr-akhir">31 JANUARI 2026</span>
-                            </th>
-                        </tr>
-
-                        <tr>
-                            <th colspan="2">TAMBAH</th>
-                            <th colspan="2">KURANG</th>
-                        </tr>
-
-                        <tr>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                            <th class="rj-col-unit">Unit</th>
-                            <th class="rj-col-jumlah">Jumlah</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="rj-tbody">
-                        <!-- 67 baris jenis barang dirender otomatis oleh rekap-jenis-barang.js -->
-                    </tbody>
-
-                    <tfoot>
-                        <tr>
-                            <td colspan="3" class="rj-foot-label">JUMLAH</td>
-                            <td id="rj-tot-awal-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-awal-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-tambah-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-tambah-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-kurang-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-kurang-jumlah" class="rj-angka">-</td>
-                            <td id="rj-tot-akhir-unit" class="rj-angka">-</td>
-                            <td id="rj-tot-akhir-jumlah" class="rj-angka">-</td>
-                        </tr>
-                    </tfoot>
-
-                </table>
-
-            </div>
+            </table>
 
         </div>
 
