@@ -56,8 +56,13 @@
     <link rel="stylesheet"
         href="tampilan-nusp-belanja.css?v=2">
 
+    <!-- 08. REKAPITULASI JENIS BARANG -->
 
-    <!-- 08. PENGATURAN TEMA -->
+    <link rel="stylesheet"
+        href="rekap-jenis-barang.css?v=1">
+
+
+    <!-- 09. PENGATURAN TEMA -->
 
     <script src="theme.js?v=2"></script>
 
@@ -1500,19 +1505,333 @@
 
     <h2>Rekapitulasi Jenis Barang</h2>
 
-    <div class="halaman-placeholder">
+    <p class="rekap-jenis-deskripsi">
+        Rekapitulasi nilai belanja persediaan berdasarkan
+        kelompok kode rekening Master NUSP (6 segmen).
+    </p>
 
-        <h3>Rekapitulasi Berdasarkan Jenis Barang</h3>
 
-        <p>Rekapitulasi persediaan berdasarkan
-            kelompok kode rekening NUSP.</p>
+    <!-- 01. STATISTIK RINGKASAN -->
 
-        <p>Halaman dalam tahap pengembangan.</p>
+    <div class="nusp-statistik-grid rekap-jenis-stat-grid">
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL JENIS BARANG</span>
+
+            <strong id="rekap-jenis-total-kelompok">0</strong>
+
+            <small>Kelompok rekening terpakai</small>
+
+        </div>
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL RINCIAN BELANJA</span>
+
+            <strong id="rekap-jenis-total-rincian">0</strong>
+
+            <small>Item transaksi pada periode ini</small>
+
+        </div>
+
+        <div class="nusp-kartu">
+
+            <span>TOTAL NILAI BELANJA</span>
+
+            <strong id="rekap-jenis-total-nilai">Rp 0,00</strong>
+
+            <small>Akumulasi seluruh jenis barang</small>
+
+        </div>
+
+        <div class="nusp-kartu">
+
+            <span>TERHUBUNG MASTER NUSP</span>
+
+            <strong id="rekap-jenis-persen-nusp">0%</strong>
+
+            <small id="rekap-jenis-info-nusp">0 dari 0 rincian</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- 02. PANEL FILTER REKAPITULASI -->
+
+    <div class="nusp-panel rekap-jenis-panel">
+
+        <h3>Filter Periode & Pencarian</h3>
+
+        <div class="rekap-jenis-filter-grid">
+
+            <div class="form-group">
+
+                <label for="rekap-jenis-cari">
+                    Cari Jenis Barang / Kode
+                </label>
+
+                <input type="search"
+                    id="rekap-jenis-cari"
+                    placeholder="Cari kode kelompok atau jenis barang...">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="rekap-jenis-tahun">
+                    Tahun Anggaran
+                </label>
+
+                <select id="rekap-jenis-tahun">
+
+                    <option value="">Semua Tahun</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="rekap-jenis-periode">
+                    Periode Laporan
+                </label>
+
+                <select id="rekap-jenis-periode">
+
+                    <option value="">Seluruh Periode</option>
+
+                    <optgroup label="Semester">
+                        <option value="S1">Semester I (Jan–Jun)</option>
+                        <option value="S2">Semester II (Jul–Des)</option>
+                    </optgroup>
+
+                    <optgroup label="Triwulan">
+                        <option value="TW1">Triwulan I (Jan–Mar)</option>
+                        <option value="TW2">Triwulan II (Apr–Jun)</option>
+                        <option value="TW3">Triwulan III (Jul–Sep)</option>
+                        <option value="TW4">Triwulan IV (Okt–Des)</option>
+                    </optgroup>
+
+                    <optgroup label="Bulanan">
+                        <option value="M01">Januari</option>
+                        <option value="M02">Februari</option>
+                        <option value="M03">Maret</option>
+                        <option value="M04">April</option>
+                        <option value="M05">Mei</option>
+                        <option value="M06">Juni</option>
+                        <option value="M07">Juli</option>
+                        <option value="M08">Agustus</option>
+                        <option value="M09">September</option>
+                        <option value="M10">Oktober</option>
+                        <option value="M11">November</option>
+                        <option value="M12">Desember</option>
+                    </optgroup>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="rekap-jenis-status">
+                    Status Integrasi NUSP
+                </label>
+
+                <select id="rekap-jenis-status">
+
+                    <option value="">Semua Transaksi</option>
+                    <option value="terhubung">Hanya Terhubung NUSP</option>
+                    <option value="belum">Belum Terhubung NUSP</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group rekap-jenis-aksi-filter">
+
+                <button type="button"
+                    id="rekap-jenis-reset"
+                    class="rekap-jenis-tombol-sekunder">
+
+                    Reset Filter
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="rekap-jenis-ringkasan-filter"
+            class="rekap-jenis-status-teks"
+            role="status">
+
+            Memuat data rekapitulasi jenis barang...
+
+        </p>
+
+    </div>
+
+
+    <!-- 03. TABEL REKAPITULASI JENIS BARANG -->
+
+    <div class="nusp-panel rekap-jenis-panel">
+
+        <div class="rekap-jenis-panel-header">
+
+            <div>
+
+                <h3>Tabel Rekapitulasi per Jenis Barang</h3>
+
+                <p id="rekap-jenis-label-periode">
+                    Periode: Semua Tahun — Seluruh Periode
+                </p>
+
+            </div>
+
+            <span class="rekap-jenis-badge-sumber">
+                SUMBER: LAPORAN BELANJA
+            </span>
+
+        </div>
+
+        <div class="nusp-tabel-scroll">
+
+            <table class="nusp-tabel rekap-jenis-tabel">
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+                        <th>Kode Kelompok</th>
+                        <th>Jenis Barang</th>
+                        <th>Jumlah Rincian</th>
+                        <th>Total Nilai Belanja</th>
+                        <th>Porsi (%)</th>
+                        <th>Detail</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="rekap-jenis-tbody">
+
+                    <tr>
+
+                        <td colspan="7" class="nusp-data-kosong">
+                            Belum ada data transaksi belanja.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+
+                        <td colspan="3">TOTAL REKAPITULASI</td>
+
+                        <td id="rekap-jenis-foot-rincian">0</td>
+
+                        <td id="rekap-jenis-foot-total">Rp 0,00</td>
+
+                        <td id="rekap-jenis-foot-persen">0,0%</td>
+
+                        <td></td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+        <p id="rekap-jenis-catatan-peringatan"
+            class="rekap-jenis-peringatan"
+            hidden>
+        </p>
+
+    </div>
+
+
+    <!-- 04. PANEL RINCIAN BARANG PER KELOMPOK -->
+
+    <div id="rekap-jenis-panel-detail"
+        class="nusp-panel rekap-jenis-panel"
+        hidden>
+
+        <div class="rekap-jenis-panel-header">
+
+            <div>
+
+                <h3 id="rekap-jenis-detail-judul">
+                    Rincian Jenis Barang
+                </h3>
+
+                <p id="rekap-jenis-detail-subjudul">
+                    Daftar transaksi pada kelompok terpilih.
+                </p>
+
+            </div>
+
+            <button type="button"
+                id="rekap-jenis-detail-tutup"
+                class="rekap-jenis-tombol-sekunder">
+
+                Tutup Rincian
+
+            </button>
+
+        </div>
+
+        <div class="nusp-tabel-scroll">
+
+            <table class="nusp-tabel rekap-jenis-tabel">
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+                        <th>Tanggal</th>
+                        <th>Kode NUSP</th>
+                        <th>Nama Barang</th>
+                        <th>Satuan</th>
+                        <th>Jumlah</th>
+                        <th>Dokumen Faktur</th>
+                        <th>Jumlah Harga</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="rekap-jenis-detail-tbody">
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+
+                        <td colspan="7">SUBTOTAL KELOMPOK</td>
+
+                        <td id="rekap-jenis-detail-total">Rp 0,00</td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
 
     </div>
 
 </section>
-
 
 <!-- HALAMAN LAPORAN TRIWULAN -->
 
@@ -2321,6 +2640,10 @@
 
 <script src="filter-nusp-belanja.js?v=3"></script>
 
+    
+<!-- 10. REKAPITULASI JENIS BARANG -->
+
+<script src="rekap-jenis-barang.js?v=1"></script>
 
 </body>
 </html>
