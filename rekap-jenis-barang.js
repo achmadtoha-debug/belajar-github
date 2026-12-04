@@ -1,12 +1,15 @@
 // =====================================
 // SIMPERSEDIAAN
 // REKAP.01 - REKAPITULASI JENIS BARANG
-// TAHAP 1: FORMAT BAKU 11 KOLOM & 67 JENIS
+// TAHAP 2: TERHUBUNG OTOMATIS KE KARTU PERSEDIAAN
 // =====================================
 
 (function () {
 
     "use strict";
+
+    const KUNCI_KARTU =
+        "belajar-github:simpersediaan:kartu-persediaan:v1";
 
     const ambil = id =>
         document.getElementById(id);
@@ -102,35 +105,27 @@
 
     // 02. MENGAMBIL ELEMEN HTML
 
-    const inputAwal =
-        ambil("rj-tanggal-awal");
+    const inputAwal = ambil("rj-tanggal-awal");
+    const inputAkhir = ambil("rj-tanggal-akhir");
+    const inputCari = ambil("rj-cari");
+    const tombolReset = ambil("rj-reset-filter");
+    const statusInfo = ambil("rj-status-info");
+    const kopPeriode = ambil("rj-kop-periode-teks");
+    const hdrAwal = ambil("rj-hdr-awal");
+    const hdrMutasi = ambil("rj-hdr-mutasi");
+    const hdrAkhir = ambil("rj-hdr-akhir");
+    const tbody = ambil("rj-tbody");
 
-    const inputAkhir =
-        ambil("rj-tanggal-akhir");
+    const totAwalUnit = ambil("rj-tot-awal-unit");
+    const totAwalJumlah = ambil("rj-tot-awal-jumlah");
+    const totTambahUnit = ambil("rj-tot-tambah-unit");
+    const totTambahJumlah = ambil("rj-tot-tambah-jumlah");
+    const totKurangUnit = ambil("rj-tot-kurang-unit");
+    const totKurangJumlah = ambil("rj-tot-kurang-jumlah");
+    const totAkhirUnit = ambil("rj-tot-akhir-unit");
+    const totAkhirJumlah = ambil("rj-tot-akhir-jumlah");
 
-    const inputCari =
-        ambil("rj-cari");
-
-    const tombolReset =
-        ambil("rj-reset-filter");
-
-    const statusInfo =
-        ambil("rj-status-info");
-
-    const kopPeriode =
-        ambil("rj-kop-periode-teks");
-
-    const hdrAwal =
-        ambil("rj-hdr-awal");
-
-    const hdrMutasi =
-        ambil("rj-hdr-mutasi");
-
-    const hdrAkhir =
-        ambil("rj-hdr-akhir");
-
-    const tbody =
-        ambil("rj-tbody");
+    const badgeTahap = document.querySelector("#halaman-jenis .rj-badge-tahap");
 
 
     // 03. MEMERIKSA KELENGKAPAN ELEMEN
@@ -145,7 +140,15 @@
         !hdrAwal ||
         !hdrMutasi ||
         !hdrAkhir ||
-        !tbody
+        !tbody ||
+        !totAwalUnit ||
+        !totAwalJumlah ||
+        !totTambahUnit ||
+        !totTambahJumlah ||
+        !totKurangUnit ||
+        !totKurangJumlah ||
+        !totAkhirUnit ||
+        !totAkhirJumlah
     ) {
 
         console.error(
@@ -157,7 +160,31 @@
     }
 
 
-    // 04. FORMAT TANGGAL RESMI INDONESIA
+    if (badgeTahap) {
+
+        badgeTahap.textContent = "TERHUBUNG OTOMATIS: KARTU PERSEDIAAN";
+
+    }
+
+
+    // 04. UTILITAS TANGGAL & FORMAT ANGKA RESMI
+
+    function rentangBulanBerjalan() {
+
+        const sekarang = new Date();
+        const tahun = sekarang.getFullYear();
+        const bulan = sekarang.getMonth() + 1;
+        const akhirHari = new Date(tahun, bulan, 0).getDate();
+
+        const mm = String(bulan).padStart(2, "0");
+        const ddAkhir = String(akhirHari).padStart(2, "0");
+
+        return {
+            awal: tahun + "-" + mm + "-01",
+            akhir: tahun + "-" + mm + "-" + ddAkhir
+        };
+
+    }
 
     function formatTanggal(nilai, pakaiStrip) {
 
@@ -177,25 +204,262 @@
 
     }
 
+    function formatUnitResmi(nilai) {
 
-    // 05. MEMPERBARUI KOP DAN HEADER PERIODE
+        const bersih = Math.round((Number(nilai) || 0) * 100) / 100;
+
+        if (bersih === 0) return "-";
+
+        return bersih.toLocaleString("id-ID", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+    function formatJumlahResmi(sen) {
+
+        const nilaiSen = Math.round(Number(sen) || 0);
+
+        if (nilaiSen === 0) return "-";
+
+        return (nilaiSen / 100).toLocaleString("id-ID", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+    function ekstrakKodeKelompok(item) {
+
+        if (item.kodeKelompok && String(item.kodeKelompok).trim()) {
+
+            return String(item.kodeKelompok).trim();
+
+        }
+
+        const bagian = String(item.kodeNusp || "")
+            .trim()
+            .split(".")
+            .filter(Boolean);
+
+        return bagian.length >= 6
+            ? bagian.slice(0, 6).join(".")
+            : "";
+
+    }
+
+
+    // 05. MEMBACA DATA DARI KARTU PERSEDIAAN
+
+    function ambilDataKartu() {
+
+        if (
+            window.SimpKartuPersediaan &&
+            typeof window.SimpKartuPersediaan.daftarData === "function"
+        ) {
+
+            return window.SimpKartuPersediaan.daftarData();
+
+        }
+
+        try {
+
+            const mentah = localStorage.getItem(KUNCI_KARTU);
+
+            if (!mentah) return [];
+
+            const terurai = JSON.parse(mentah);
+
+            return terurai && Array.isArray(terurai.data)
+                ? terurai.data
+                : [];
+
+        } catch (error) {
+
+            console.error(
+                "REKAP.01 gagal membaca data Kartu Persediaan:",
+                error
+            );
+
+            return [];
+
+        }
+
+    }
+
+
+    // 06. MENGHITUNG REKAPITULASI PER 67 JENIS BARANG
+
+    function hitungRekapitulasi(opsi = {}) {
+
+        const mulai = String(opsi.mulai ?? inputAwal.value ?? "").trim();
+        const selesai = String(opsi.selesai ?? inputAkhir.value ?? "").trim();
+        const kataKunci = String(opsi.kataKunci ?? inputCari.value ?? "")
+            .trim()
+            .toLowerCase();
+
+        const rentangValid = !(mulai && selesai && mulai > selesai);
+
+        const semuaCatatan = ambilDataKartu();
+
+        const peta = new Map();
+
+        DAFTAR_JENIS_BAKU.forEach((item, index) => {
+
+            peta.set(item[0], {
+                no: index + 1,
+                kode: item[0],
+                nama: item[1],
+                awalUnit: 0,
+                awalSen: 0,
+                tambahUnit: 0,
+                tambahSen: 0,
+                kurangUnit: 0,
+                kurangSen: 0,
+                akhirUnit: 0,
+                akhirSen: 0,
+                jumlahCatatan: 0
+            });
+
+        });
+
+        let catatanMasukPeriode = 0;
+        let catatanKodeLain = 0;
+
+        if (rentangValid) {
+
+            for (const item of semuaCatatan) {
+
+                const tanggal = String(item.tanggal || "").trim();
+
+                if (mulai && (!tanggal || tanggal < mulai)) {
+
+                    continue;
+
+                }
+
+                if (selesai && (!tanggal || tanggal > selesai)) {
+
+                    continue;
+
+                }
+
+                catatanMasukPeriode++;
+
+                const kodeKelompok = ekstrakKodeKelompok(item);
+                const baris = peta.get(kodeKelompok);
+
+                if (!baris) {
+
+                    catatanKodeLain++;
+                    continue;
+
+                }
+
+                const hargaSen = Number(item.hargaSen) || 0;
+                const unitAwal = Number(item.stokAwalUnit) || 0;
+                const unitTambah = Number(item.penerimaanUnit) || 0;
+                const unitKurang = Number(item.pengeluaranUnit) || 0;
+
+                const senAwal = Math.round(unitAwal * hargaSen);
+                const senTambah = Math.round(unitTambah * hargaSen);
+                const senKurang = Math.round(unitKurang * hargaSen);
+
+                baris.awalUnit =
+                    Math.round((baris.awalUnit + unitAwal) * 100) / 100;
+                baris.awalSen += senAwal;
+
+                baris.tambahUnit =
+                    Math.round((baris.tambahUnit + unitTambah) * 100) / 100;
+                baris.tambahSen += senTambah;
+
+                baris.kurangUnit =
+                    Math.round((baris.kurangUnit + unitKurang) * 100) / 100;
+                baris.kurangSen += senKurang;
+
+                baris.akhirUnit =
+                    Math.round(
+                        (baris.awalUnit + baris.tambahUnit - baris.kurangUnit) * 100
+                    ) / 100;
+                baris.akhirSen =
+                    baris.awalSen + baris.tambahSen - baris.kurangSen;
+
+                baris.jumlahCatatan++;
+
+            }
+
+        }
+
+        const semuaBaris = Array.from(peta.values());
+
+        const barisTampil = kataKunci
+            ? semuaBaris.filter(b =>
+                b.kode.toLowerCase().includes(kataKunci) ||
+                b.nama.toLowerCase().includes(kataKunci)
+            )
+            : semuaBaris;
+
+        const total = {
+            awalUnit: 0,
+            awalSen: 0,
+            tambahUnit: 0,
+            tambahSen: 0,
+            kurangUnit: 0,
+            kurangSen: 0,
+            akhirUnit: 0,
+            akhirSen: 0
+        };
+
+        let kelompokTerisi = 0;
+
+        for (const b of barisTampil) {
+
+            if (b.jumlahCatatan > 0) kelompokTerisi++;
+
+            total.awalUnit =
+                Math.round((total.awalUnit + b.awalUnit) * 100) / 100;
+            total.awalSen += b.awalSen;
+
+            total.tambahUnit =
+                Math.round((total.tambahUnit + b.tambahUnit) * 100) / 100;
+            total.tambahSen += b.tambahSen;
+
+            total.kurangUnit =
+                Math.round((total.kurangUnit + b.kurangUnit) * 100) / 100;
+            total.kurangSen += b.kurangSen;
+
+            total.akhirUnit =
+                Math.round((total.akhirUnit + b.akhirUnit) * 100) / 100;
+            total.akhirSen += b.akhirSen;
+
+        }
+
+        return {
+            mulai,
+            selesai,
+            rentangValid,
+            semuaCatatanCount: semuaCatatan.length,
+            catatanMasukPeriode,
+            catatanKodeLain,
+            kelompokTerisi,
+            barisTampil,
+            total
+        };
+
+    }
+
+
+    // 07. MEMPERBARUI KOP DAN HEADER PERIODE
 
     function perbaruiHeaderPeriode() {
 
-        const teksAwalStrip =
-            formatTanggal(inputAwal.value, true);
+        const teksAwalStrip = formatTanggal(inputAwal.value, true);
+        const teksAkhirStrip = formatTanggal(inputAkhir.value, true);
+        const teksAwalSpasi = formatTanggal(inputAwal.value, false);
+        const teksAkhirSpasi = formatTanggal(inputAkhir.value, false);
 
-        const teksAkhirStrip =
-            formatTanggal(inputAkhir.value, true);
-
-        const teksAwalSpasi =
-            formatTanggal(inputAwal.value, false);
-
-        const teksAkhirSpasi =
-            formatTanggal(inputAkhir.value, false);
-
-        const rentangResmi =
-            teksAwalStrip + " S/D " + teksAkhirStrip;
+        const rentangResmi = teksAwalStrip + " S/D " + teksAkhirStrip;
 
         kopPeriode.textContent = rentangResmi;
         hdrAwal.textContent = teksAwalSpasi;
@@ -205,67 +469,28 @@
     }
 
 
-    // 06. MERENDER 67 BARIS FORMAT BAKU
+    // 08. MERENDER 67 BARIS DENGAN DATA OTOMATIS
 
     function renderTabelBaku() {
 
-        const kataKunci =
-            inputCari.value.trim().toLowerCase();
+        perbaruiHeaderPeriode();
 
-        const fragment =
-            document.createDocumentFragment();
+        const hasil = hitungRekapitulasi();
 
-        let jumlahTampil = 0;
+        const fragment = document.createDocumentFragment();
 
-        DAFTAR_JENIS_BAKU.forEach((item, index) => {
-
-            const kode = item[0];
-            const nama = item[1];
-
-            if (kataKunci) {
-
-                const cocok =
-                    kode.toLowerCase().includes(kataKunci) ||
-                    nama.toLowerCase().includes(kataKunci);
-
-                if (!cocok) return;
-
-            }
-
-            jumlahTampil++;
+        if (!hasil.rentangValid) {
 
             const tr = document.createElement("tr");
-            tr.dataset.kodeBarang = kode;
-
-            const tdNo = document.createElement("td");
-            tdNo.className = "rj-tengah";
-            tdNo.textContent = index + 1;
-
-            const tdKode = document.createElement("td");
-            tdKode.className = "rj-kode";
-            tdKode.textContent = kode;
-
-            const tdJenis = document.createElement("td");
-            tdJenis.className = "rj-jenis";
-            tdJenis.textContent = nama;
-
-            tr.append(tdNo, tdKode, tdJenis);
-
-            // 8 kolom angka: Saldo Awal (2), Tambah (2), Kurang (2), Saldo Akhir (2)
-            for (let i = 0; i < 8; i++) {
-
-                const tdAngka = document.createElement("td");
-                tdAngka.className = "rj-angka";
-                tdAngka.textContent = "-";
-                tr.appendChild(tdAngka);
-
-            }
-
+            const td = document.createElement("td");
+            td.colSpan = 11;
+            td.className = "rj-kosong";
+            td.textContent =
+                "Tanggal awal tidak boleh melebihi tanggal akhir.";
+            tr.appendChild(td);
             fragment.appendChild(tr);
 
-        });
-
-        if (jumlahTampil === 0) {
+        } else if (hasil.barisTampil.length === 0) {
 
             const tr = document.createElement("tr");
             const td = document.createElement("td");
@@ -276,63 +501,197 @@
             tr.appendChild(td);
             fragment.appendChild(tr);
 
+        } else {
+
+            for (const b of hasil.barisTampil) {
+
+                const tr = document.createElement("tr");
+                tr.dataset.kodeBarang = b.kode;
+
+                if (b.jumlahCatatan > 0) {
+
+                    tr.style.fontWeight = "600";
+                    tr.style.backgroundColor = "#f0fdf4";
+
+                }
+
+                const tdNo = document.createElement("td");
+                tdNo.className = "rj-tengah";
+                tdNo.textContent = b.no;
+
+                const tdKode = document.createElement("td");
+                tdKode.className = "rj-kode";
+                tdKode.textContent = b.kode;
+
+                const tdJenis = document.createElement("td");
+                tdJenis.className = "rj-jenis";
+                tdJenis.textContent = b.nama;
+
+                const nilaiKolom = [
+                    formatUnitResmi(b.awalUnit),
+                    formatJumlahResmi(b.awalSen),
+                    formatUnitResmi(b.tambahUnit),
+                    formatJumlahResmi(b.tambahSen),
+                    formatUnitResmi(b.kurangUnit),
+                    formatJumlahResmi(b.kurangSen),
+                    formatUnitResmi(b.akhirUnit),
+                    formatJumlahResmi(b.akhirSen)
+                ];
+
+                tr.append(tdNo, tdKode, tdJenis);
+
+                for (const isi of nilaiKolom) {
+
+                    const tdAngka = document.createElement("td");
+                    tdAngka.className = "rj-angka";
+                    tdAngka.textContent = isi;
+                    tr.appendChild(tdAngka);
+
+                }
+
+                fragment.appendChild(tr);
+
+            }
+
         }
 
         tbody.replaceChildren(fragment);
 
-        statusInfo.textContent =
-            "Menampilkan " +
-            jumlahTampil +
-            " dari " +
-            DAFTAR_JENIS_BAKU.length +
-            " jenis barang persediaan.";
+        // Memperbarui baris JUMLAH di bawah tabel
+
+        totAwalUnit.textContent = formatUnitResmi(hasil.total.awalUnit);
+        totAwalJumlah.textContent = formatJumlahResmi(hasil.total.awalSen);
+        totTambahUnit.textContent = formatUnitResmi(hasil.total.tambahUnit);
+        totTambahJumlah.textContent = formatJumlahResmi(hasil.total.tambahSen);
+        totKurangUnit.textContent = formatUnitResmi(hasil.total.kurangUnit);
+        totKurangJumlah.textContent = formatJumlahResmi(hasil.total.kurangSen);
+        totAkhirUnit.textContent = formatUnitResmi(hasil.total.akhirUnit);
+        totAkhirJumlah.textContent = formatJumlahResmi(hasil.total.akhirSen);
+
+        // Pesan status yang informatif
+
+        if (!hasil.rentangValid) {
+
+            statusInfo.textContent =
+                "Rentang tanggal tidak valid: Dari Tanggal melebihi Sampai Tanggal.";
+
+        } else if (hasil.semuaCatatanCount === 0) {
+
+            statusInfo.textContent =
+                "Menampilkan " +
+                hasil.barisTampil.length +
+                " dari " +
+                DAFTAR_JENIS_BAKU.length +
+                " jenis barang. Belum ada data di Kartu Persediaan.";
+
+        } else if (hasil.catatanMasukPeriode === 0) {
+
+            statusInfo.textContent =
+                "Belum ada catatan Kartu Persediaan pada rentang tanggal ini (ada " +
+                hasil.semuaCatatanCount +
+                " catatan di tanggal lain — ubah Dari Tanggal / Sampai Tanggal untuk menampilkannya).";
+
+        } else {
+
+            let teks =
+                "Menampilkan " +
+                hasil.barisTampil.length +
+                " jenis barang | " +
+                hasil.kelompokTerisi +
+                " jenis terisi dari " +
+                hasil.catatanMasukPeriode +
+                " catatan Kartu Persediaan pada periode ini.";
+
+            if (hasil.catatanKodeLain > 0) {
+
+                teks +=
+                    " (" +
+                    hasil.catatanKodeLain +
+                    " catatan memiliki kode kelompok di luar 67 jenis baku.)";
+
+            }
+
+            statusInfo.textContent = teks;
+
+        }
 
     }
 
 
-    // 07. EVENT PERUBAHAN FILTER
+    // 09. EVENT PERUBAHAN FILTER & SINKRONISASI OTOMATIS
 
-    inputAwal.addEventListener("change", perbaruiHeaderPeriode);
+    inputAwal.addEventListener("change", renderTabelBaku);
 
-    inputAkhir.addEventListener("change", perbaruiHeaderPeriode);
+    inputAkhir.addEventListener("change", renderTabelBaku);
 
     inputCari.addEventListener("input", renderTabelBaku);
 
     tombolReset.addEventListener("click", function () {
 
-        inputAwal.value = "2026-01-01";
-        inputAkhir.value = "2026-01-31";
+        const bulanIni = rentangBulanBerjalan();
+        inputAwal.value = bulanIni.awal;
+        inputAkhir.value = bulanIni.akhir;
         inputCari.value = "";
 
-        perbaruiHeaderPeriode();
         renderTabelBaku();
 
     });
 
+    // Otomatis memperbarui begitu ada data disimpan/diedit/dihapus di Kartu Persediaan
 
-    // 08. INISIALISASI
+    window.addEventListener(
+        "simpersediaan:kartu-diperbarui",
+        renderTabelBaku
+    );
 
-    perbaruiHeaderPeriode();
+    const tombolMenuJenis = document.querySelector(
+        '[data-target="halaman-jenis"]'
+    );
+
+    tombolMenuJenis?.addEventListener("click", renderTabelBaku);
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", renderTabelBaku);
+
+    }
+
+
+    // 10. INISIALISASI
+
+    const bulanAwal = rentangBulanBerjalan();
+    inputAwal.value = bulanAwal.awal;
+    inputAkhir.value = bulanAwal.akhir;
+
     renderTabelBaku();
 
     window.SimpRekapJenis = Object.freeze({
 
         daftarBaku() {
+
             return DAFTAR_JENIS_BAKU.map(item => ({
                 kode: item[0],
                 nama: item[1]
             }));
+
+        },
+
+        hitungRekap(opsi) {
+
+            return hitungRekapitulasi(opsi);
+
         },
 
         perbarui() {
-            perbaruiHeaderPeriode();
+
             renderTabelBaku();
+
         }
 
     });
 
     console.log(
-        "REKAP.01 FORMAT BAKU 67 JENIS BARANG AKTIF."
+        "REKAP.01 FORMAT BAKU 67 JENIS BARANG AKTIF (TERHUBUNG KARTU PERSEDIAAN)."
     );
 
 })();
