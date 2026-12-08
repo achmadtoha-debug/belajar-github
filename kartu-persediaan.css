@@ -519,7 +519,7 @@
 
 #halaman-kartu .kp-tabel-resmi {
     width: 100%;
-    min-width: 1320px;
+    min-width: 1380px;
     border-collapse: collapse;
     table-layout: fixed;
     background: #ffffff;
@@ -543,11 +543,11 @@
 }
 
 #halaman-kartu .kp-col-no { width: 38px; }
-#halaman-kartu .kp-col-kode { width: 148px; }
-#halaman-kartu .kp-col-nama { width: 185px; }
-#halaman-kartu .kp-col-unit { width: 60px; }
-#halaman-kartu .kp-col-harga { width: 84px; }
-#halaman-kartu .kp-col-jumlah { width: 96px; }
+#halaman-kartu .kp-col-kode { width: 178px; }
+#halaman-kartu .kp-col-nama { width: 190px; }
+#halaman-kartu .kp-col-unit { width: 62px; }
+#halaman-kartu .kp-col-harga { width: 86px; }
+#halaman-kartu .kp-col-jumlah { width: 98px; }
 
 #halaman-kartu .kp-tabel-resmi tbody td {
     padding: 5px 6px;
@@ -580,6 +580,8 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.74rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 #halaman-kartu .kp-resmi-nama {
