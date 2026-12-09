@@ -1,72 +1,1188 @@
-// =====================================
-// SIMPERSEDIAAN
-// DATA.01 - LAPISAN DATA BELANJA (SKEMA VERSI 2)
-// Sumber data yang bisa dibaca modul lain tanpa
-// bergantung pada tabel di layar.
-// =====================================
-(function () {
-    "use strict";
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-    // Kunci lama dipertahankan agar modul lain tidak putus;
-    // versi skema dibedakan lewat field "versi" di dalam data.
-    const KUNCI = "belajar-github:sim-persediaan:v1";
-    const VERSI = 2;
+/* Pengaturan dasar website */
+* {
+    box-sizing: border-box;
+}
 
-    // Field tambahan sesuai Buku Penerimaan di Excel (diisi di Tahap 2).
-    const EKSTRA_BAKU = {
-        tanggalFaktur: "",
-        tanggalDasar: "",
-        kontrakSp: "",
-        baPemeriksaan: "",
-        baSerahTerima: "",
-        buktiPenerimaan: ""
-    };
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+}
 
-    function buatId() {
-        return "bl-" + Date.now().toString(36) + "-" +
-            Math.random().toString(36).slice(2, 7);
+/* Pengaturan font judul */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* Judul utama */
+h1 {
+    background-color: #1e40af;
+    color: white;
+    padding: 25px;
+    margin: 0;
+    border-radius: 10px 10px 0 0;
+    font-size: 26px;
+    text-align: center;
+}
+/* Judul kedua */
+h2 {
+    color: #104b47;
+    font-size: 20px;
+}
+
+/* Subjudul */
+h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Paragraf */
+p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Garis pemisah */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #d1d5db;
+    margin: 25px 0;
+}
+
+/* Daftar menu */
+ul {
+    list-style: none;
+    padding: 0;
+    width: 260px;
+    max-width: 100%;
+}
+
+/* Desain setiap menu */
+li {
+    background-color: #104b47;
+    color: white;
+    padding: 13px 13px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    border-left: 12px solid #d9bb73;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* Desain menu aktif */
+.menu-aktif {
+    background-color: #1e40af;
+    font-weight: 600;
+}
+
+/* Efek saat kursor diarahkan */
+li:hover {
+    background-color: #28736c;
+    transform: translateX(5px);
+}
+
+/* Tampilan perangkat kecil */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
     }
 
-    function normalisasi(rekaman) {
-        return Object.assign({}, rekaman, {
-            id: rekaman.id || buatId(),
-            ekstra: Object.assign({}, EKSTRA_BAKU, rekaman.ekstra || {})
-        });
+    h1 {
+        font-size: 20px;
     }
 
-    // Menyalin data versi 1 apa adanya, sekali saja, sebelum ditulis ulang.
-    function cadangkanV1(teks) {
-        try {
-            const kunci = KUNCI + ":cadangan-v1";
-            if (localStorage.getItem(kunci) === null) {
-                localStorage.setItem(kunci, teks);
-            }
-        } catch (error) {
-            console.warn("DATA.01: cadangan versi 1 gagal dibuat.", error);
-        }
+    ul {
+        width: 100%;
+    }
+}
+
+/* Pengaturan tata letak utama */
+.layout {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Pengaturan sidebar */
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.sidebar ul {
+    width: 100%;
+}
+
+/* Pengaturan isi dashboard */
+.konten {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 600px) {
+    .layout {
+        flex-direction: column;
     }
 
-    function tulis(barang, spj) {
-        const data = {
-            versi: VERSI,
-            barang: barang.map(normalisasi),
-            spj: String(spj ?? "")
-        };
-        localStorage.setItem(KUNCI, JSON.stringify(data));
-        return data;
+    .sidebar,
+    .konten {
+        width: 100%;
+    }
+}
+
+/* Susunan kartu dashboard */
+.kartu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Desain setiap kartu */
+.kartu {
+    background-color: #f1f5f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #104b47;
+}
+
+/* Judul kartu */
+.kartu h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Nilai informasi kartu */
+.kartu p {
+    font-size: 20px;
+    font-weight: 600;
+    color: #104b47;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan pada layar kecil */
+@media (max-width: 1000px) {
+    .kartu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Pengaturan periode laporan */
+.periode {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* Wadah masing-masing pilihan */
+.pilihan-periode {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Judul pilihan */
+.pilihan-periode label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #104b47;
+}
+
+/* Desain dropdown */
+.pilihan-periode select {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    padding: 3px 15px;
+    width: 180px;
+    max-width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 15px;
+    color: #334155;
+    cursor: pointer;
+}
+
+/* Wadah tabel persediaan */
+.tabel-persediaan {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+/* Pengaturan tabel */
+.tabel-persediaan table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Judul kolom tabel */
+.tabel-persediaan th {
+    background-color: #104b47;
+    color: white;
+    padding: 3px;
+    text-align: center;
+}
+
+/* Isi tabel */
+.tabel-persediaan td {
+    padding: 3px;
+    border-bottom: none solid #cbd5e1;
+    text-align: center;
+}
+
+/* Warna baris genap */
+.tabel-persediaan tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+/* Efek ketika kursor diarahkan */
+.tabel-persediaan tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+/* Perataan nama barang */
+.tabel-persediaan td:nth-child(2) {
+    text-align: left;
+}
+
+/* Wadah formulir persediaan */
+.form-persediaan {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+}
+
+/* Susunan kolom formulir */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Kelompok isian */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Judul kolom isian */
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #104b47;
+}
+
+/* Desain kolom input dan dropdown */
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: white;
+    color: #334155;
+}
+
+/* Efek ketika kolom dipilih */
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #28736c;
+    border-color: #104b47;
+}
+
+/* Wadah tombol */
+.form-tombol {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* Tombol simpan */
+.tombol-simpan {
+    background-color: #104b47;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tombol-simpan:hover {
+    background-color: #28736c;
+}
+
+/* Tombol reset */
+.tombol-reset {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 1000px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Desain total belanja */
+.tabel-persediaan tfoot td {
+    background-color: #104b47;
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+}
+
+#total-belanja {
+    text-align: right;
+}
+
+/* Desain tombol hapus */
+.tombol-hapus {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Efek tombol hapus */
+.tombol-hapus:hover {
+    background-color: #991b1b;
+}
+
+/* Desain tombol edit */
+.tombol-edit {
+    background-color: #1e40af;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 5px;
+    margin-bottom: 3px;
+}
+
+/* Efek tombol edit */
+.tombol-edit:hover {
+    background-color: #1e3a8a;
+}
+
+/* Wadah rekonsiliasi belanja */
+.rekonsiliasi {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Kolom nominal SPJ */
+#nominal-spj {
+    max-width: 350px;
+    font-weight: 500;
+}
+
+/* Wadah hasil rekonsiliasi */
+.hasil-rekonsiliasi {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    border-left: 4px solid #104b47;
+}
+
+/* Nilai selisih belanja */
+#selisih-belanja {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #104b47;
+    margin: 10px 0;
+}
+
+/* Status validasi */
+#status-belanja {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================================
+   NAVIGASI MENU SIMPERSEDIAAN
+   ===================================== */
+
+
+/* Daftar menu navigasi */
+
+.menu-navigasi {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Wadah menu */
+
+.sidebar .menu-navigasi li {
+    padding: 0;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+
+/* Tombol navigasi */
+
+.menu-navigasi button {
+    width: 100%;
+    display: block;
+    padding: 13px 15px;
+
+    background-color: transparent;
+    color: #ffffff;
+
+    border: none;
+    border-left: 4px solid transparent;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* Efek ketika kursor diarahkan */
+
+.menu-navigasi button:hover {
+    background-color: #19635e;
+}
+
+
+/* Menu yang sedang aktif */
+
+.sidebar .menu-navigasi li.menu-aktif {
+    background-color: #1e40af;
+}
+
+
+/* Tampilan tombol aktif */
+
+.menu-navigasi .menu-aktif button {
+    background-color: #1e40af;
+    border-left: 4px solid #d9bb73;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+/* Fokus navigasi keyboard */
+
+.menu-navigasi button:focus-visible {
+    outline: 2px solid #d9bb73;
+    outline-offset: -3px;
+}
+
+
+/* =====================================
+   HALAMAN APLIKASI
+   ===================================== */
+
+
+/* Halaman yang ditampilkan */
+
+.halaman {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Menyembunyikan halaman tidak aktif */
+
+.halaman[hidden] {
+    display: none !important;
+}
+
+
+/* Halaman sementara */
+
+.halaman-placeholder {
+    margin-top: 20px;
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* Judul halaman sementara */
+
+.halaman-placeholder h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #104b47;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+
+/* Isi halaman sementara */
+
+.halaman-placeholder p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   RINGKASAN DOKUMEN BELANJA
+   ===================================== */
+
+.ringkasan-dokumen {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+}
+
+.ringkasan-dokumen h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #104b47;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.ringkasan-dokumen p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.tabel-dokumen-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ringkasan-dokumen table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 13px;
+}
+
+.ringkasan-dokumen th {
+    background-color: #104b47;
+    color: #ffffff;
+    padding: 12px;
+    text-align: center;
+}
+
+.ringkasan-dokumen td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.ringkasan-dokumen tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.ringkasan-dokumen td:last-child {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #104b47;
+}
+
+/* =====================================
+   INPUT NOMINAL SPJ PER DOKUMEN
+   ===================================== */
+
+.ringkasan-dokumen table {
+    min-width: 850px;
+}
+
+.input-spj-dokumen {
+    width: 100%;
+    min-width: 150px;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #104b47;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+/* Tampilan ketika kolom dipilih */
+
+.input-spj-dokumen:focus {
+    outline: none;
+    border-color: #104b47;
+    box-shadow: 0 0 0 2px rgba(16, 75, 71, 0.15);
+}
+
+
+/* Dokumen belum lengkap */
+
+.input-spj-dokumen:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+    text-align: center;
+    font-size: 11px;
+}
+
+
+/* Nominal tidak valid */
+
+.input-spj-dokumen[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+
+/* Tampilan subtotal belanja */
+
+.ringkasan-dokumen td:nth-child(5) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #104b47;
+}
+
+/* =====================================
+   PELAJARAN 20B.3
+   VALIDASI SPJ PER DOKUMEN
+   ===================================== */
+
+
+/* Lebar tabel ringkasan */
+
+.ringkasan-dokumen table {
+    min-width: 1100px;
+}
+
+
+/* Kolom selisih belanja */
+
+.ringkasan-dokumen td:nth-child(7) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #104b47;
+}
+
+
+/* Kolom status validasi */
+
+.ringkasan-dokumen td.status-dokumen {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: normal;
+    min-width: 130px;
+}
+
+
+/* Status nominal sesuai */
+
+.ringkasan-dokumen td.status-sesuai {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* Status terdapat selisih */
+
+.ringkasan-dokumen td.status-selisih {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* Status belum diisi atau belum disimpan */
+
+.ringkasan-dokumen td.status-netral {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+
+/* Mencegah nominal rupiah terpotong */
+
+#total-belanja {
+    white-space: nowrap;
+}
+
+#daftar-penerimaan td:nth-child(6),
+#daftar-penerimaan td:nth-child(7) {
+    white-space: nowrap;
+}
+
+
+/* Memberikan ruang untuk tabel penerimaan */
+
+.form-persediaan .tabel-persediaan {
+    overflow-x: auto;
+}
+
+/* =====================================
+   PELAJARAN 20C
+   PENCARIAN DAN FILTER TRANSAKSI
+   ===================================== */
+
+
+/* Wadah utama filter */
+
+.filter-belanja {
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    margin-top: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* Judul filter */
+
+.filter-belanja h3 {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #104b47;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* Susunan kolom filter */
+
+.filter-grid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr auto;
+
+    gap: 15px;
+
+    align-items: end;
+
+}
+
+
+/* Kolom pencarian dan tanggal */
+
+.filter-grid input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 6px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    background-color: #ffffff;
+
+    color: #334155;
+
+}
+
+
+/* Efek ketika kolom dipilih */
+
+.filter-grid input:focus {
+
+    outline: none;
+
+    border-color: #104b47;
+
+    box-shadow: 0 0 0 2px rgba(16, 75, 71, 0.15);
+
+}
+
+
+/* Tombol reset filter */
+
+#reset-filter-belanja {
+
+    background-color: #e2e8f0;
+
+    color: #334155;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 6px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+
+#reset-filter-belanja:hover {
+
+    background-color: #cbd5e1;
+
+}
+
+
+/* Informasi hasil pencarian */
+
+.informasi-filter {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background-color: #f1f5f9;
+
+    border-radius: 6px;
+
+}
+
+
+.informasi-filter p {
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    margin: 0;
+
+}
+
+
+#total-hasil-filter {
+
+    color: #104b47;
+
+    font-weight: 700;
+
+}
+
+
+/* Menyembunyikan baris yang tidak sesuai */
+
+#daftar-penerimaan tr[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Penyesuaian untuk layar lebih kecil */
+
+@media (max-width: 1200px) {
+
+    .filter-grid {
+
+        grid-template-columns: 1fr 1fr;
+
     }
 
-    // Daftar transaksi Belanja langsung dari penyimpanan.
-    function daftar() {
-        const teks = localStorage.getItem(KUNCI);
-        if (teks === null) return [];
-        const data = JSON.parse(teks);
-        return data && Array.isArray(data.barang)
-            ? data.barang.map(normalisasi)
-            : [];
+}
+
+
+@media (max-width: 600px) {
+
+    .filter-grid {
+
+        grid-template-columns: 1fr;
+
     }
 
-    window.SimpBelanja = Object.freeze({
-        KUNCI, VERSI, EKSTRA_BAKU, buatId, normalisasi, cadangkanV1, tulis, daftar
-    });
-})();
+}
+
+/* =====================================
+   PELAJARAN 20D.1
+   PRATINJAU LAPORAN BELANJA
+   ===================================== */
+
+
+/* Wadah laporan */
+
+.laporan-belanja {
+
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 25px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+}
+
+
+/* Judul utama laporan */
+
+.laporan-belanja h2 {
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #104b47;
+
+}
+
+
+/* Keterangan laporan */
+
+.laporan-belanja p {
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+
+    color: #64748b;
+
+}
+
+
+/* Kop laporan */
+
+.judul-laporan-belanja {
+
+    text-align: center;
+
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 20px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+
+}
+
+
+.judul-laporan-belanja h3 {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 16px;
+
+    color: #104b47;
+
+    margin: 5px 0;
+
+}
+
+
+.judul-laporan-belanja hr {
+
+    border: none;
+    border-top: 3px solid #104b47;
+
+    margin: 15px 0;
+
+}
+
+
+/* Wadah tabel dengan scroll horizontal */
+
+.tabel-laporan-scroll {
+
+    width: 100%;
+    overflow-x: auto;
+
+}
+
+
+/* Tabel laporan */
+
+.laporan-belanja table {
+
+    width: 100%;
+    min-width: 1400px;
+
+    border-collapse: collapse;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+
+}
+
+
+/* Kepala tabel */
+
+.laporan-belanja th {
+
+    background-color: #104b47;
+    color: #ffffff;
+
+    border: 1px solid #cbd5e1;
+
+    padding: 12px;
+
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+
+/* Isi tabel */
+
+.laporan-belanja td {
+
+    border: 1px solid #cbd5e1;
+
+    padding: 10px;
+
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+
+/* Kolom dokumen, nama dan keterangan */
+
+#data-laporan-belanja td:nth-child(3),
+#data-laporan-belanja td:nth-child(4),
+#data-laporan-belanja td:nth-child(5),
+#data-laporan-belanja td:nth-child(6),
+#data-laporan-belanja td:nth-child(11) {
+
+    text-align: left;
+
+}
+
+
+/* Kolom nominal rupiah */
+
+#data-laporan-belanja td:nth-child(9),
+#data-laporan-belanja td:nth-child(10) {
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* Warna baris bergantian */
+
+.laporan-belanja tbody tr:nth-child(even) {
+
+    background-color: #f1f5f9;
+
+}
+
+
+/* Total laporan */
+
+.laporan-belanja tfoot td {
+
+    background-color: #104b47;
+    color: #ffffff;
+
+    font-weight: 700;
+
+    padding: 15px;
+
+}
+
+
+#total-laporan-belanja {
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+/* Informasi jumlah rincian */
+
+#jumlah-data-laporan {
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+
+}
