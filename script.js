@@ -1,4 +1,3 @@
-
 // SIMPERSEDIAAN - Pelajaran 20B.2
 console.log("JavaScript SIMPERSEDIAAN berhasil terhubung");
 
@@ -927,6 +926,21 @@ function gagalPenyimpanan(pesan, error) {
 // NUSP.03D - PENYIMPANAN LOCALSTORAGE
 // =====================================
 
+function idBarisBelanja(baris) {
+    if (!baris.dataset.idBelanja) {
+        baris.dataset.idBelanja = SimpBelanja.buatId();
+    }
+    return baris.dataset.idBelanja;
+}
+
+function ekstraBaris(baris) {
+    try {
+        return JSON.parse(baris.dataset.ekstraBelanja || "{}");
+    } catch (error) {
+        return {};
+    }
+}
+
 function simpanDataLokal() {
 
     if (!penyimpananAktif) {
@@ -976,6 +990,8 @@ function simpanDataLokal() {
 
             // IDENTITAS MASTER NUSP
 
+            id: idBarisBelanja(baris),
+            ekstra: ekstraBaris(baris),
             kodeNusp:
                 baris.dataset.kodeNusp || "",
 
@@ -1010,13 +1026,7 @@ function simpanDataLokal() {
 
     try {
 
-        localStorage.setItem(
-
-            KUNCI_STORAGE,
-
-            JSON.stringify(data)
-
-        );
+        SimpBelanja.tulis(data.barang, data.spj);
 
         return true;
 
@@ -1080,7 +1090,7 @@ function muatDataLokal() {
         const data = JSON.parse(teks);
 
         if (!data ||
-            data.versi !== 1 ||
+            ![1, 2].includes(data.versi) ||
             !Array.isArray(data.barang) ||
             !data.barang.every(dataBarangValid) ||
             typeof data.spj !== "string") {
@@ -1091,10 +1101,16 @@ function muatDataLokal() {
 
         }
 
+        if (data.versi === 1) {
+            SimpBelanja.cadangkanV1(teks);
+        }
+
         for (const barang of data.barang) {
-
-            tampilkanBarang(barang);
-
+            const baris = tampilkanBarang(barang);
+            baris.dataset.idBelanja =
+                barang.id || SimpBelanja.buatId();
+            baris.dataset.ekstraBelanja =
+                JSON.stringify(barang.ekstra || {});
         }
 
         nominalSPJ.value = data.spj;
